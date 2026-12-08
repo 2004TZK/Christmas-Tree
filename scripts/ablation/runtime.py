@@ -57,6 +57,8 @@ def environment(run: Path, observer: Path, *, judge: bool = False):
         'ABLATION_TRACE_DIR': str(run / 'trace'),
         'ABLATION_JUDGE': '1' if judge else '0',
         'CHROME_PATH': 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+        'ALBUM_PREVIEW_PORT': str(4200 + sum(run.name.encode()) * 2),
+        'ALBUM_DEVELOPMENT_PORT': str(5200 + sum(run.name.encode()) * 2),
     })
     return env
 

@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 test('production artifact loads offline, shares control state, reverses transitions and resizes', async ({ page }) => {
+  const base = `http://127.0.0.1:${process.env.ALBUM_PREVIEW_PORT ?? '4175'}/`;
   const errors: string[] = [];
   const external: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   await page.route('**/*', async (route) => {
-    if (!/^(http:\/\/127\.0\.0\.1:4175\/|data:|blob:)/.test(route.request().url())) {
+    if (!route.request().url().startsWith(base) && !/^(data:|blob:)/.test(route.request().url())) {
       external.push(route.request().url());
       await route.abort();
     } else await route.continue();
@@ -42,7 +43,7 @@ test('production artifact loads offline, shares control state, reverses transiti
 });
 
 test('scene lifecycle preserves animation continuity, rotation preference and independent snow', async ({ page }) => {
-  await page.goto('http://127.0.0.1:5175/');
+  await page.goto(`http://127.0.0.1:${process.env.ALBUM_DEVELOPMENT_PORT ?? '5175'}/`);
   await expect(page.locator('#app')).toHaveAttribute('data-ready', 'true');
   const result = await page.evaluate(async () => {
     const sceneModule = '/src/scene/christmas-scene.ts';
