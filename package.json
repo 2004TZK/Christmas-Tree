@@ -7,7 +7,12 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "assets:download": "node scripts/download-demo-assets.mjs"
+    "assets:download": "node scripts/download-demo-assets.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "test:task": "node --import tsx scripts/ablation/probe.ts",
+    "check": "npm run lint && npm test && npm run test:browser"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -16,7 +21,10 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
     "@types/three": "0.187.0",
+    "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vite": "8.4.1"
   }

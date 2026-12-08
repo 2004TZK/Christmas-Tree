@@ -1,23 +1,9 @@
 import { SRGBColorSpace, TextureLoader } from 'three';
 import { assetUrl } from '../config';
 import type { LoadedPhoto, PhotoSource } from '../types';
+import catalog from './catalog.json';
 
-const entries = [
-  ['winter-lights', '冬日灯火'],
-  ['christmas-morning', '圣诞清晨'],
-  ['little-gifts', '小小心意'],
-  ['golden-season', '金色时节'],
-  ['december-evening', '十二月的夜'],
-  ['festive-details', '节日片刻'],
-  ['holiday-wishes', '温暖祝愿'],
-  ['quiet-moments', '安静时光'],
-  ['evergreen', '常青之森'],
-  ['into-the-woods', '走进森林'],
-  ['the-long-way-home', '回家的路'],
-  ['a-place-to-remember', '记忆中的地方'],
-] as const;
-
-export const DEFAULT_PHOTOS: PhotoSource[] = entries.map(([id, title]) => ({
+export const DEFAULT_PHOTOS: PhotoSource[] = catalog.map(({ id, title }) => ({
   id,
   title,
   filename: `${id}.jpg`,

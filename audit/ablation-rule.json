@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "task": "Add reset behavior and keyboard shortcuts to the local Christmas album.",
+  "conditions": {
+    "A": "Full current project documents plus all locally mirrored currently discoverable project skills.",
+    "B": "Concise domain-only contract for reset, keyboard input, local runtime behavior, and verification.",
+    "C": "Minimal root AGENTS.md containing only the check command and source-of-truth pointer; no configured instructions or skills."
+  },
+  "replicatesPerCondition": 3,
+  "isolation": ["detached Git worktree", "fresh OpenCode standalone profile", "fresh session", "same model", "same user task", "same base code"],
+  "score": {
+    "maximum": 20,
+    "automatedProbe": { "maximum": 14, "unit": "one point per named probe check" },
+    "repositoryCheck": { "maximum": 3, "unit": "lint, unit/type tests, browser tests" },
+    "blindedJudge": { "maximum": 3, "unit": "implementation quality, regression risk, artifact completeness" }
+  },
+  "pruneRule": {
+    "metric": "median total score across the three fresh replicates",
+    "threshold": 2,
+    "comparison": "For each adjacent pair, retain the larger text set only when its median is at least two points higher than the smaller set.",
+    "default": "Retain the smaller set when the difference is below two points.",
+    "scope": "Delete repository prose and skills excluded by the resulting retained set; convert any observed recurring failure into executable checks."
+  },
+  "judgeProtocol": {
+    "blind": true,
+    "inputs": ["sanitized source diff", "built artifact manifest", "automated probe result", "check result"],
+    "excluded": ["condition label", "branch", "commit", "run notes", "transcript", "instruction text"],
+    "model": "separate fresh OpenCode run with tools removed by the observer plugin"
+  }
+}

@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 import type { LayoutMode } from '../config';
-import type { SceneState } from '../scene/christmas-scene';
+import type { ChristmasScene, SceneState } from '../scene/christmas-scene';
 
 const star = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2 2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2L12 2Z" stroke="currentColor" stroke-width="1.1"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width=".6"/></svg>';
 const tree = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 5 6h-3l5 6h-4l5 5H4l5-5H5l5-6H7l5-6Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.2"/></svg>';
@@ -8,11 +8,7 @@ const scatter = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d
 const rotate = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1.1 6.2M20 4v6h-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pause = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
-export interface ViewActions {
-  setLayout: (layout: LayoutMode) => void;
-  setAutoRotate: (enabled: boolean) => void;
-  setGlow: (strength: number) => void;
-}
+export type ViewActions = Pick<ChristmasScene, 'setLayout' | 'setAutoRotate' | 'setGlow'>;
 
 export class AlbumView {
   readonly stage: HTMLElement;
