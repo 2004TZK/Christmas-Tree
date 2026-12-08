@@ -32,7 +32,7 @@ def git(*args, cwd=ROOT, binary=False):
 
 
 def prepare():
-    experiment = SCRATCH / 'experiment'
+    experiment = SCRATCH / 'experiment-v1'
     if experiment.exists():
         raise RuntimeError('Experiment already exists; use a new scratch root, never overwrite replicates')
     experiment.mkdir(parents=True)
@@ -83,7 +83,7 @@ def prepare():
         text[condition] = {'commit': commit, 'tree': tree_id, 'files': [p for p in current if p.endswith('.md')],
                            'bytes': sum(len(git('show', f'{commit}:{p}', binary=True)) for p in current if p.endswith('.md'))}
     for condition in ['B', 'C']:
-        changed = git('diff', '--name-only', text['A']['commit'], text[condition]['commit']).splitlines()
+        changed = [p for p in git('diff', '--name-only', '-z', text['A']['commit'], text[condition]['commit']).split('\0') if p]
         assert all(p.endswith('.md') for p in changed), changed
     order = [(condition, replicate) for replicate in range(1, 4) for condition in ['A', 'B', 'C']]
     random.Random(20261208).shuffle(order)
