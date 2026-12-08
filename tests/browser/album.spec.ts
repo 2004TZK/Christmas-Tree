@@ -84,10 +84,22 @@ test('scene lifecycle preserves animation continuity, rotation preference and in
     scene.onVisibilityChange();
     cancelAnimationFrame(scene.animationId);
     const visibilityReset = scene.previousTime === 0;
+    // Fifteen foreground FPS must not stretch a 0.65-second interaction to seconds.
+    scene.previousTime = timestamp;
+    scene.setLayout('SCATTER');
+    for (let i = 0; i < 24; i++) { scene.animate(timestamp += 1000 / 15); cancelAnimationFrame(scene.animationId); }
+    const lowFpsLayout = !scene.state.transitioning && scene.progress === 1;
+    scene.focusPhoto(scene.photoIds[0]);
+    for (let i = 0; i < 11; i++) { scene.animate(timestamp += 1000 / 15); cancelAnimationFrame(scene.animationId); }
+    const lowFpsFocus = !scene.state.photoAnimating && scene.state.photoMode === 'FOCUS';
+    scene.returnPhoto();
+    for (let i = 0; i < 11; i++) { scene.animate(timestamp += 1000 / 15); cancelAnimationFrame(scene.animationId); }
+    const lowFpsReturn = !scene.state.photoAnimating && !scene.state.focusId;
     scene.dispose();
     const disposed = target.querySelector('canvas') === null;
     target.remove();
-    return { continuous, settled, rotationOff, paused, resumed, snowIndependent, boundedDelta, visibilityReset, disposed };
+    return { continuous, settled, rotationOff, paused, resumed, snowIndependent, boundedDelta, visibilityReset,
+      lowFpsLayout, lowFpsFocus, lowFpsReturn, disposed };
   });
   for (const [name, passed] of Object.entries(result)) expect(passed, name).toBe(true);
 });

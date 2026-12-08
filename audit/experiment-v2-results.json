@@ -282,7 +282,7 @@
   "judge": {
     "status": "blocked",
     "requirement": "independent model distinct from the worker model",
-    "tested": "Big Pickle and Tinsel Alpha Free returned provider free-limit HTTP 429; configured model inventory exposes only the worker model on the paid provider.",
+    "tested": "Big Pickle, Tinsel Alpha, SubQ Savant, Seaglass Alpha, and DeepSeek Flash connectivity checks all returned provider free-limit HTTP 429; model inventory exposes only the worker model on the configured non-free provider.",
     "judgeScorecard": null
   },
   "automatedMedian": {

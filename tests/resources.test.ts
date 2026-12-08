@@ -50,10 +50,13 @@ test('cards preserve extreme image aspects, front-only textures and owned resour
 test('local-only lint rejects direct, property, computed, dependency and module-boundary violations', () => {
   for (const text of ["fetch('/upload')", "window.fetch('/upload')", "navigator['sendBeacon']('/upload')",
     "navigator.mediaDevices.getUserMedia({video:true})", "new WebSocket('wss://example.com')",
-    "import x from 'https://cdn.example.com/x'", "const image = 'C:/personal/photo.jpg'", "import x from 'express'"]) {
+    "import x from 'https://cdn.example.com/x'", "const image = 'C:/personal/photo.jpg'", "import x from 'express'",
+    "await import('express')", "await import(`express`)", "const image = `https://cdn.example.com/x.png`"]) {
     assert.ok(lintSource('src/main.ts', text).length, text);
   }
   assert.ok(lintSource('src/ui/view.ts', "import { ChristmasScene } from '../scene/christmas-scene'").length);
   assert.equal(lintSource('src/ui/view.ts', "import type { SceneState } from '../scene/christmas-scene'").length, 0);
   assert.ok(lintSource('src/scene/layouts.ts', "import { view } from '../ui/view'").length);
+  assert.equal(lintSource('src/gesture/landmarker.worker.ts', "type Hook = { import: (url: string) => Promise<void> }; worker.import = async (url) => { await import(url); const state = 'close'; };").length, 0);
+  assert.equal(lintSource('src/main.ts', "await import('./config'); const state = 'close';").length, 0);
 });

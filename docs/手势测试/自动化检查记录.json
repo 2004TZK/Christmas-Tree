@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-08",
+  "parameterVersion": "p0-2026-12-08.1",
+  "dependency": "@mediapipe/tasks-vision@0.10.32",
+  "model": "hand_landmarker/float16/1",
+  "boundary": "Automated logic and fake-camera validation only; no real participants, visible-window performance or 20-minute acceptance claims.",
+  "chrome": {
+    "version": "158.0.8127.108",
+    "command": "npm run check",
+    "exitCode": 0,
+    "lint": "passed",
+    "unit": { "passed": 26, "failed": 0, "todo": 2 },
+    "browser": { "passed": 19, "failed": 0 },
+    "typecheck": "passed",
+    "build": "passed",
+    "rendering": "headless software rendering",
+    "camera": "fake media device"
+  },
+  "edge": {
+    "version": "158.0.4370.61",
+    "command": "CHROME_PATH=<installed Edge executable> npm run check",
+    "exitCode": 0,
+    "lint": "passed",
+    "unit": { "passed": 26, "failed": 0, "todo": 2 },
+    "browser": { "passed": 19, "failed": 0 },
+    "typecheck": "passed",
+    "build": "passed",
+    "rendering": "headless software rendering",
+    "camera": "fake media device",
+    "note": "An earlier concurrent run had one photo-animation wait timeout; the latest full run was isolated and all 19 tests passed."
+  },
+  "buildResources": {
+    "verified": 7,
+    "totalBytes": 30739823,
+    "sizeAndSha256": "all match public/mediapipe/resources.json",
+    "licenseMatches": true,
+    "bundledGestureWorkers": 1,
+    "warning": "Existing main application chunk exceeds 500 kB after minification"
+  },
+  "testSources": [
+    "tests/gestures.test.ts",
+    "tests/browser/gestures.spec.ts",
+    "tests/browser/album.spec.ts",
+    "tests/browser/interaction.spec.ts",
+    "tests/browser/photos.spec.ts"
+  ],
+  "additionalValidation": {
+    "finalLintAndNodeTests": "passed after tightening literal dynamic-import checks; 26 passed, 2 real-camera TODOs",
+    "productionCpuGpuProbe": "docs/手势测试/Worker-生产预览.json; 30 blank frames per delegate; both actual delegates match the request",
+    "measurementFunctionSmoke": "docs/手势测试/采样脚本自检.json; both profiles collected session-matched fake-camera samples and stopped all tracks"
+  },
+  "pendingAcceptance": [
+    "G12: real participants and left/right-hand accuracy",
+    "G13: 10-minute unintended-action measurement",
+    "G14: visible-window rendering, feedback latency, 20-minute stability and 20 camera cycles",
+    "Physical camera, OS permission and disconnection scenarios",
+    "30-60 second real-hand demonstration recording"
+  ]
+}

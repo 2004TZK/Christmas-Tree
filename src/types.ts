@@ -11,6 +11,7 @@ export interface LoadedPhoto extends PhotoSource {
   texture: Texture;
   width: number;
   height: number;
+  blob?: Blob;
 }
 
 export interface LayoutAnchor {

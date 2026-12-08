@@ -1,0 +1,15 @@
+{
+  "status": "pending-real-camera-visible-window-measurement",
+  "parameterVersion": "p0-2026-12-08.7",
+  "dependency": "@mediapipe/tasks-vision@0.10.32",
+  "model": "hand_landmarker/float16/1",
+  "cpu": "AMD Ryzen 7 7840H with Radeon 780M Graphics (8 cores, 16 logical processors)",
+  "gpusAvailable": ["NVIDIA GeForce RTX 4060 Laptop GPU", "AMD Radeon 780M", "OrayIddDriver Device"],
+  "ramGiBApprox": 15.2,
+  "osVersion": "Windows 11 10.0.26300",
+  "cameraDevicesAvailable": ["Integrated Camera", "FF-Camera"],
+  "realCameraOpenedByAutomatedTests": false,
+  "runs": [],
+  "runFields": ["browser", "camera", "actualCaptureSize", "inputSize", "delegate", "quality", "inferenceHz", "warmupSeconds", "sampleSeconds", "meanFps", "p95FrameMs", "longFrames", "p95PipelineMs", "p95VisibleFeedbackMs", "p95DiscreteResponseMs", "skippedRatio", "startupMs", "memoryStart", "memoryEnd", "stabilityMinutes", "startStopCycles", "activeTracksAfterStop", "evidence"],
+  "note": "设备清单仅用于标识开发环境，不代表已完成真人识别、实际使用的GPU或持续性能验收。"
+}

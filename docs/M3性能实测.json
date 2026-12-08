@@ -1,0 +1,536 @@
+{
+  "date": "2026-12-08T06:50:32.650Z",
+  "address": "http://127.0.0.1:4176",
+  "readyMs": 1711,
+  "graphics": {
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) 780M (0x000015BF) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "visible": "visible",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "devicePixelRatio": 1,
+    "browserZoom": 1
+  },
+  "browser": "158.0.8127.108",
+  "stabilitySeconds": 601.746,
+  "operationCycles": 574,
+  "phases": {
+    "STANDARD-WARM": {
+      "frames": 1776,
+      "seconds": 10.0405,
+      "averageFps": 176.88362133359894,
+      "p95FrameMs": 9.900000000001455,
+      "framesOver100Ms": 0
+    },
+    "STANDARD": {
+      "frames": 21411,
+      "seconds": 120.9324,
+      "averageFps": 177.0493267312978,
+      "p95FrameMs": 9.89999999999418,
+      "framesOver100Ms": 4
+    },
+    "LOW-WARM": {
+      "frames": 1758,
+      "seconds": 9.280399999999995,
+      "averageFps": 189.43149002198194,
+      "p95FrameMs": 5.100000000005821,
+      "framesOver100Ms": 0
+    },
+    "LOW": {
+      "frames": 23144,
+      "seconds": 120.27740000000003,
+      "averageFps": 192.42185148664666,
+      "p95FrameMs": 5.100000000005821,
+      "framesOver100Ms": 0
+    },
+    "STABILITY": {
+      "frames": 65395,
+      "seconds": 340.426,
+      "averageFps": 192.097548365871,
+      "p95FrameMs": 5.100000000034925,
+      "framesOver100Ms": 0
+    }
+  },
+  "memory": [
+    {
+      "elapsed": 7,
+      "heapUsedMiB": 10.227783203125,
+      "domNodes": 424
+    },
+    {
+      "elapsed": 13,
+      "heapUsedMiB": 10.215782165527344,
+      "domNodes": 425
+    },
+    {
+      "elapsed": 20,
+      "heapUsedMiB": 10.319255828857422,
+      "domNodes": 426
+    },
+    {
+      "elapsed": 27,
+      "heapUsedMiB": 11.610599517822266,
+      "domNodes": 436
+    },
+    {
+      "elapsed": 34,
+      "heapUsedMiB": 13.005252838134766,
+      "domNodes": 446
+    },
+    {
+      "elapsed": 40,
+      "heapUsedMiB": 11.289554595947266,
+      "domNodes": 430
+    },
+    {
+      "elapsed": 47,
+      "heapUsedMiB": 11.444061279296875,
+      "domNodes": 430
+    },
+    {
+      "elapsed": 54,
+      "heapUsedMiB": 11.3494873046875,
+      "domNodes": 430
+    },
+    {
+      "elapsed": 61,
+      "heapUsedMiB": 11.594497680664062,
+      "domNodes": 436
+    },
+    {
+      "elapsed": 67,
+      "heapUsedMiB": 11.01626205444336,
+      "domNodes": 430
+    },
+    {
+      "elapsed": 74,
+      "heapUsedMiB": 12.389896392822266,
+      "domNodes": 446
+    },
+    {
+      "elapsed": 81,
+      "heapUsedMiB": 12.170539855957031,
+      "domNodes": 442
+    },
+    {
+      "elapsed": 87,
+      "heapUsedMiB": 12.359867095947266,
+      "domNodes": 446
+    },
+    {
+      "elapsed": 94,
+      "heapUsedMiB": 11.31912612915039,
+      "domNodes": 430
+    },
+    {
+      "elapsed": 100,
+      "heapUsedMiB": 12.561958312988281,
+      "domNodes": 446
+    },
+    {
+      "elapsed": 107,
+      "heapUsedMiB": 12.555877685546875,
+      "domNodes": 445
+    },
+    {
+      "elapsed": 114,
+      "heapUsedMiB": 12.292949676513672,
+      "domNodes": 442
+    },
+    {
+      "elapsed": 120,
+      "heapUsedMiB": 12.186813354492188,
+      "domNodes": 442
+    },
+    {
+      "elapsed": 127,
+      "heapUsedMiB": 12.72555160522461,
+      "domNodes": 446
+    },
+    {
+      "elapsed": 134,
+      "heapUsedMiB": 12.244705200195312,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 140,
+      "heapUsedMiB": 11.907661437988281,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 146,
+      "heapUsedMiB": 11.946365356445312,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 152,
+      "heapUsedMiB": 11.925121307373047,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 158,
+      "heapUsedMiB": 11.843273162841797,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 165,
+      "heapUsedMiB": 11.919586181640625,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 171,
+      "heapUsedMiB": 11.979961395263672,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 177,
+      "heapUsedMiB": 12.045108795166016,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 183,
+      "heapUsedMiB": 12.188213348388672,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 189,
+      "heapUsedMiB": 11.992671966552734,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 195,
+      "heapUsedMiB": 12.082691192626953,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 202,
+      "heapUsedMiB": 12.065425872802734,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 208,
+      "heapUsedMiB": 11.857994079589844,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 214,
+      "heapUsedMiB": 11.912361145019531,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 220,
+      "heapUsedMiB": 12.198368072509766,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 226,
+      "heapUsedMiB": 11.950439453125,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 233,
+      "heapUsedMiB": 12.341777801513672,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 239,
+      "heapUsedMiB": 12.256206512451172,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 245,
+      "heapUsedMiB": 12.035270690917969,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 251,
+      "heapUsedMiB": 12.01348876953125,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 257,
+      "heapUsedMiB": 12.195110321044922,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 263,
+      "heapUsedMiB": 12.174602508544922,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 270,
+      "heapUsedMiB": 12.355506896972656,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 276,
+      "heapUsedMiB": 12.33480453491211,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 282,
+      "heapUsedMiB": 12.222496032714844,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 288,
+      "heapUsedMiB": 12.290664672851562,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 294,
+      "heapUsedMiB": 12.417587280273438,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 300,
+      "heapUsedMiB": 12.220958709716797,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 307,
+      "heapUsedMiB": 12.413822174072266,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 313,
+      "heapUsedMiB": 12.19985580444336,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 319,
+      "heapUsedMiB": 12.560966491699219,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 325,
+      "heapUsedMiB": 12.507442474365234,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 331,
+      "heapUsedMiB": 12.31915283203125,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 337,
+      "heapUsedMiB": 12.393779754638672,
+      "domNodes": 445
+    },
+    {
+      "elapsed": 343,
+      "heapUsedMiB": 12.39413833618164,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 349,
+      "heapUsedMiB": 12.401714324951172,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 356,
+      "heapUsedMiB": 12.404247283935547,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 362,
+      "heapUsedMiB": 12.629413604736328,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 368,
+      "heapUsedMiB": 12.398635864257812,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 374,
+      "heapUsedMiB": 12.67727279663086,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 380,
+      "heapUsedMiB": 12.643035888671875,
+      "domNodes": 446
+    },
+    {
+      "elapsed": 386,
+      "heapUsedMiB": 12.440792083740234,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 393,
+      "heapUsedMiB": 12.547313690185547,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 399,
+      "heapUsedMiB": 12.704750061035156,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 405,
+      "heapUsedMiB": 12.803401947021484,
+      "domNodes": 446
+    },
+    {
+      "elapsed": 411,
+      "heapUsedMiB": 12.471603393554688,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 417,
+      "heapUsedMiB": 11.878936767578125,
+      "domNodes": 431
+    },
+    {
+      "elapsed": 423,
+      "heapUsedMiB": 12.757431030273438,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 429,
+      "heapUsedMiB": 12.521591186523438,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 436,
+      "heapUsedMiB": 12.789878845214844,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 442,
+      "heapUsedMiB": 12.123329162597656,
+      "domNodes": 431
+    },
+    {
+      "elapsed": 448,
+      "heapUsedMiB": 12.720672607421875,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 454,
+      "heapUsedMiB": 13.130382537841797,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 460,
+      "heapUsedMiB": 13.105655670166016,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 466,
+      "heapUsedMiB": 12.85467529296875,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 473,
+      "heapUsedMiB": 13.144035339355469,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 479,
+      "heapUsedMiB": 12.833724975585938,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 485,
+      "heapUsedMiB": 12.866954803466797,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 491,
+      "heapUsedMiB": 13.125091552734375,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 497,
+      "heapUsedMiB": 12.290695190429688,
+      "domNodes": 431
+    },
+    {
+      "elapsed": 503,
+      "heapUsedMiB": 13.207351684570312,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 509,
+      "heapUsedMiB": 12.314502716064453,
+      "domNodes": 431
+    },
+    {
+      "elapsed": 515,
+      "heapUsedMiB": 12.923160552978516,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 522,
+      "heapUsedMiB": 13.08156967163086,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 528,
+      "heapUsedMiB": 13.095901489257812,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 534,
+      "heapUsedMiB": 13.50244140625,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 540,
+      "heapUsedMiB": 13.100887298583984,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 546,
+      "heapUsedMiB": 13.166301727294922,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 553,
+      "heapUsedMiB": 13.349498748779297,
+      "domNodes": 445
+    },
+    {
+      "elapsed": 559,
+      "heapUsedMiB": 13.440071105957031,
+      "domNodes": 447
+    },
+    {
+      "elapsed": 565,
+      "heapUsedMiB": 13.305587768554688,
+      "domNodes": 445
+    },
+    {
+      "elapsed": 571,
+      "heapUsedMiB": 12.208396911621094,
+      "domNodes": 744
+    },
+    {
+      "elapsed": 577,
+      "heapUsedMiB": 13.142925262451172,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 583,
+      "heapUsedMiB": 13.118061065673828,
+      "domNodes": 443
+    },
+    {
+      "elapsed": 590,
+      "heapUsedMiB": 12.958110809326172,
+      "domNodes": 437
+    },
+    {
+      "elapsed": 596,
+      "heapUsedMiB": 13.409446716308594,
+      "domNodes": 447
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

@@ -1,14 +1,15 @@
 {
-  "milestone": "M1",
+  "milestone": "G4-validation",
   "referenceVideo": "b142fee40cf73634906676b50f7bf706.mp4",
   "priority": ["visual-atmosphere", "focus-return-continuity", "input-stability", "local-import"],
   "scope": {
     "runtime": "local-browser",
     "browsers": ["chrome", "edge"],
     "viewport": { "minimum": [1280, 720], "reference": [1920, 1080] },
-    "deferred": ["camera", "gestures", "cloud-deployment", "accounts", "collaboration", "sync", "folders", "append-album", "music", "depth-of-field", "export"]
+    "deferred": ["dual-hand-zoom", "swipe-photos", "gesture-calibration", "cloud-deployment", "accounts", "collaboration", "sync", "folders", "append-album", "music", "depth-of-field", "export"],
+    "gestures": { "enabledByDefault": false, "videoOnly": true, "inference": "local-worker", "dependency": "@mediapipe/tasks-vision@0.10.32", "defaultDelegate": "GPU", "fallbackDelegate": "CPU", "hardwareAcceptancePending": true }
   },
-  "pending": [
+  "completed": [
     { "id": "M2-01", "dependsOn": ["M1"], "contract": { "layout": ["TREE", "SCATTER"], "photo": ["BROWSE", "HOVER", "FOCUS", "RETURNING"], "initial": ["TREE", "BROWSE"], "maxFocused": 1, "sharedActions": ["focusPhoto", "returnPhoto", "setLayout", "rotate", "zoom", "reset"] } },
     { "id": "M2-02", "dependsOn": ["M2-01"], "contract": { "pickCoordinates": "canvas-css-bounds", "pickSurface": "nearest-visible-photo-front", "exclude": ["occluded", "gold-back"], "hoverDuring": ["BROWSE"], "hoverSuspendedDuring": ["drag", "layout-transition", "RETURNING"] } },
     { "id": "M2-03", "dependsOn": ["M2-02"], "contract": { "dragThresholdCssPixels": 5, "rotation": ["yaw", "bounded-pitch"], "zoom": "bounded-browse-only", "endDragOn": ["pointerup", "pointercancel", "lost-capture", "blur"], "dragClicksPhoto": false, "autoRotatePreferencePreserved": true } },
@@ -25,8 +26,22 @@
     { "id": "M3-05", "dependsOn": ["M3-04"], "contract": { "releaseOnReplace": ["texture", "material", "bitmap", "ObjectURL"], "releaseOnDispose": ["render-target", "geometry", "animation", "listeners"], "sharedResourceOwnership": true, "unboundedGrowth": false, "staleAnimationReferences": false } },
     { "id": "M3-06", "dependsOn": ["M3-05"], "contract": { "standard": { "particles": 6000, "snow": 800, "dprMax": 1 }, "low": { "particles": 2500, "snow": 300, "renderScale": 0.75, "bloom": "reduced-or-disabled" }, "photoLimitBothModes": 24, "preserveOnQualityChange": ["album", "layout", "interaction"], "automaticQuality": false } },
     { "id": "M3-07", "dependsOn": ["M3-06"], "contract": { "errors": ["partial-photo-failure", "no-photos", "webgl2-unavailable", "context-lost"], "retryAvailable": true, "background": "pause-or-throttle", "resume": ["reset-delta", "clear-drag", "preserve-rotation-preference"] } },
-    { "id": "M3-08", "dependsOn": ["M3-07"], "contract": { "commands": ["npm ci", "npm run build", "npm run preview"], "testBoth": ["dev", "preview"], "externalRuntimeRequests": 0, "mediaPermissionRequests": 0, "workflow": ["default-album", "local-import", "rotate", "zoom", "layout", "focus", "return", "fullscreen"] } },
+    { "id": "M3-08", "dependsOn": ["M3-07"], "contract": { "commands": ["npm ci", "npm run build", "npm run preview"], "testBoth": ["dev", "preview"], "externalRuntimeRequests": 0, "mediaPermissionRequestsWhenGesturesOff": 0, "workflow": ["default-album", "local-import", "rotate", "zoom", "layout", "focus", "return", "fullscreen"] } },
     { "id": "M3-09", "dependsOn": ["M3-08"], "contract": { "environment": ["cpu", "gpu", "memory", "os", "browser", "canvas", "quality"], "browserZoom": 1, "warmupSeconds": 10, "sampleSeconds": 120, "stabilitySeconds": 600, "startupTargetSeconds": 5, "standardTargetFps": 60, "lowTargetFps": 30, "hardwareMeasurementRequired": true, "softwareRendererProvesHardwareFps": false } },
-    { "id": "M3-10", "dependsOn": ["M3-09"], "contract": { "acceptance": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"], "evidence": ["environment", "actual-results", "tree", "scatter", "focus", "personal-import"], "legal": ["photos", "font", "dependencies"], "optionalSettings": { "storage": "localStorage", "projectKey": true, "failureFallsBack": true, "photosPersisted": false } } }
-  ]
+    { "id": "M3-10", "dependsOn": ["M3-09"], "contract": { "acceptance": ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"], "evidence": ["environment", "actual-results", "tree", "scatter", "focus", "personal-import"], "legal": ["photos", "font", "dependencies"], "optionalSettings": { "storage": "localStorage", "projectKey": true, "failureFallsBack": true, "photosPersisted": false } } },
+    { "id": "G0-01", "dependsOn": ["M3-10"], "contract": { "worker": "module-ImageBitmap", "delegates": ["CPU", "GPU"], "defaultDelegate": "GPU", "fallbackDelegate": "CPU", "warmupBeforeReady": true, "localAssets": "public/mediapipe/resources.json", "probeLimit": "blank/reference-video inference probes; recognition accuracy and visible performance require separate acceptance" } },
+    { "id": "G1-01", "dependsOn": ["G0-01"], "contract": { "defaultOff": true, "audio": false, "cancelLateStream": true, "maxInFlight": 1, "cadence": "latest-frame-at-rate-deadline", "cancelRateTimerOnStop": true, "preview": "reuse-bones-skip-hidden", "staleResultMs": 200, "hiddenStopsTracks": true, "manualRecovery": true, "mirrorOnce": true } },
+    { "id": "G2-01", "dependsOn": ["G1-01"], "contract": { "candidateDwellMs": 150, "pinchLockMs": 250, "pinchLockLimits": "pinch-start", "pinchConfirmationMs": 100, "requiresReleaseBeforePinch": true, "ownership": "photo-id-and-session", "lossReturnMs": 800, "manualPauseMs": 2000, "releaseInterruptsFocusAnimation": true } },
+    { "id": "G3-01", "dependsOn": ["G2-01"], "contract": { "OPEN": "SCATTER", "FIST": "TREE", "singleTriggerPerEntry": true, "acquisitionAndLayoutEvidence": "parallel", "layoutEvidence": "strong-only-with-at-most-150ms-near-boundary-pause", "motionFilter": "speed-adaptive-one-euro", "rotation": "accumulated-palm-delta-bounded-pitch", "reacquire": "baseline-only", "layoutAfterTrackingLoss": "fresh-stable-pose-without-pointing", "layoutRequiresPinchRelease": false, "multiHand": "association-or-pause", "releaseConsumed": true, "releaseRearm": ["neutral-200ms", "confirmed-no-hand-200ms", "fresh-opposite-layout-pose-after-return"], "animationPosesQueued": false } }
+  ],
+  "pending": [
+    { "id": "G4-01", "dependsOn": ["G3-01"], "contract": { "acceptance": ["G12", "G13"], "participants": 3, "perActionSuccess": "57/60", "photoWorkflowSuccess": "54/60", "unintentionalSeconds": 600, "record": "docs/手势验收记录.md", "status": "requires-real-camera-participants" } },
+    { "id": "G4-02", "dependsOn": ["G4-01"], "contract": { "acceptance": ["G14"], "visibleWindow": true, "bothBrowsers": ["Chrome", "Edge"], "stabilityMinutes": 20, "startStopCycles": 20, "demoSeconds": [30, 60], "status": "requires-hardware-measurement-and-live-demo" } }
+  ],
+  "verification": {
+    "automated": ["tests/layouts.test.ts", "tests/resources.test.ts", "tests/photos.test.ts", "tests/gestures.test.ts", "tests/browser/album.spec.ts", "tests/browser/interaction.spec.ts", "tests/browser/photos.spec.ts", "tests/browser/gestures.spec.ts"],
+    "gestureAcceptance": "docs/手势验收记录.md",
+    "acceptance": "docs/验收记录.md",
+    "hardwareMeasurement": "docs/M3性能实测.json"
+  }
 }

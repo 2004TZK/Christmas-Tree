@@ -37,7 +37,10 @@ def extract_json(text):
             value = json.loads(match)
         except json.JSONDecodeError:
             continue
-        if all(isinstance(value.get(key), int) for key in ['implementation', 'regression', 'artifact', 'total']):
+        dimensions = ['implementation', 'regression', 'artifact']
+        scores = [value.get(key) for key in [*dimensions, 'total']]
+        if (all(type(score) is int and score in (0, 1) for score in scores)
+                and value['total'] == sum(value[key] for key in dimensions)):
             return value
     return None
 

@@ -53,5 +53,6 @@ export class Snowfall {
 
   update(time: number) { this.points.material.uniforms.uTime.value = time; }
   resize(scale: number) { this.points.material.uniforms.uScale.value = scale; }
+  setCount(count: number) { this.points.geometry.setDrawRange(0, count); }
   dispose() { this.points.geometry.dispose(); this.points.material.dispose(); }
 }

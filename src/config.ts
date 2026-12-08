@@ -1,4 +1,6 @@
 export type LayoutMode = 'TREE' | 'SCATTER';
+export type QualityMode = 'STANDARD' | 'LOW';
+export type PhotoMode = 'BROWSE' | 'HOVER' | 'FOCUS' | 'RETURNING';
 
 export const CONFIG = {
   colors: {
@@ -17,6 +19,13 @@ export const CONFIG = {
   animation: { transition: 1.2, autoRotate: 0.075, maxDelta: 0.05 },
   bloom: { strength: 0.5, radius: 0.35, threshold: 1.2 },
   renderer: { maxPixelRatio: 1, exposure: 1.08 },
+  interaction: { dragThreshold: 5, rotateSpeed: 0.006, maxPitch: 0.55,
+    minZoom: 0.78, maxZoom: 1.6, resumeDelay: 1.2, focusDuration: 0.65 },
+  images: { limit: 24, thumbnail: 512, lowThumbnail: 256, focus: 2048, lowFocus: 1024, cacheSize: 3 },
+  quality: {
+    STANDARD: { particles: 6000, snow: 800, renderScale: 1 },
+    LOW: { particles: 2500, snow: 300, renderScale: 0.75 },
+  },
 } as const;
 
 export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;

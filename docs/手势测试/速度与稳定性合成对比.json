@@ -1,0 +1,56 @@
+{
+  "recordedAt": "2026-12-08T15:12:20.482Z",
+  "parameterVersion": "p0-2026-12-08.7",
+  "mode": "deterministic synthetic replay; no camera, model inference or visible-window measurements",
+  "baseline": "Version .6 serial acquisition/dwell rules and fixed cursor 50ms / palm 65ms exponential filters",
+  "intervalMs": 50,
+  "initialLayout": [
+    {
+      "pose": "OPEN",
+      "baselineMs": 600,
+      "currentMs": 300
+    },
+    {
+      "pose": "FIST",
+      "baselineMs": 650,
+      "currentMs": 350
+    }
+  ],
+  "isolatedBoundarySample": [
+    {
+      "pose": "OPEN",
+      "baselineMs": 500,
+      "currentMs": 400
+    },
+    {
+      "pose": "FIST",
+      "baselineMs": 550,
+      "currentMs": 450
+    }
+  ],
+  "motionFilters": [
+    {
+      "kind": "cursor",
+      "baselineTauMs": 50,
+      "baselineRms": 0.0009242343145251399,
+      "currentRms": 0.00050693201974426,
+      "rmsReductionPercent": 45.15113626735279,
+      "baselineFirstStepError": 0.04448553974371017,
+      "currentFirstStepError": 0.006520006962804192,
+      "baselineSamplesTo90Percent": 3,
+      "currentSamplesTo90Percent": 1
+    },
+    {
+      "kind": "palm",
+      "baselineTauMs": 65,
+      "baselineRms": 0.0007334178812347099,
+      "currentRms": 0.0004102441239658147,
+      "rmsReductionPercent": 44.0640684577845,
+      "baselineFirstStepError": 0.05594416768852761,
+      "currentFirstStepError": 0.010760902011652917,
+      "baselineSamplesTo90Percent": 4,
+      "currentSamplesTo90Percent": 1
+    }
+  ],
+  "limitation": "These traces isolate decision timing and filtering. They do not measure real-camera accuracy, cross-person success, model inference speed or visible feedback latency."
+}

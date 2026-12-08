@@ -13,7 +13,7 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${previewPort}`,
     viewport: { width: 1280, height: 720 },
     launchOptions: { ...(existsSync(chrome) ? { executablePath: chrome } : {}),
-      args: ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--use-angle=swiftshader'] },
+      args: ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--use-fake-device-for-media-stream'] },
   },
   webServer: [
     { command: `npm run build && npm run preview -- --port ${previewPort} --strictPort`, url: `http://127.0.0.1:${previewPort}`, reuseExistingServer: false },

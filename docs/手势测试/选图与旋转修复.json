@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "parameterVersion": "p0-2026-12-08.4",
+  "priorNaturalOpenFix": {
+    "version": "p0-2026-12-08.3",
+    "localDiagnosticSamples": 202,
+    "beforeOpenSamples": 0,
+    "afterOpenSamples": 100,
+    "longestContinuousOpenMs": 3680.4,
+    "pinchAndFistClassificationPreserved": true,
+    "userReportedOpenAndFistWorking": true
+  },
+  "reportedSymptom": "Open and fist now work; photo selection and scene rotation remain difficult or unavailable.",
+  "diagnosticEvidence": {
+    "source": "User-provided local .3 diagnostic; original file and private screenshot are not stored in this repository",
+    "inputAllowed": true,
+    "rotationCommands": 3,
+    "focusCommands": 0,
+    "recentValidSamples": 240,
+    "recentPointSamples": 0,
+    "existingOpenFistAndPinchClassificationPreservedByVersion4": true
+  },
+  "changes": [
+    "Distinguish naturally folded pointing fingers from the tighter curl required for a fist, while checking reach relative to the index",
+    "Preserve a confirmed candidate for up to 250ms while leaving the point pose, then start the separate 250ms pinch lock only below the approach-distance threshold; reject stale approaches and revalidate the original visible ray before focusing",
+    "Preserve continuous open-pose readiness during layout animation and establish the rotation baseline immediately when it finishes",
+    "Allow a held fist to rotate the settled tree; a held open hand rotates the scattered layout",
+    "Show actionable point, approach, rotation and active-area feedback; save bounded per-result decisions without camera images or landmark arrays"
+  ],
+  "validation": {
+    "newRegressionTestsFailBeforeFix": 4,
+    "node": { "passed": 34, "failed": 0, "todo": 2 },
+    "lint": "passed",
+    "typecheckAndBuild": "passed",
+    "chromeBrowser": { "passed": 22, "failed": 0, "finalExpiryTargetedCheck": { "passed": 2, "failed": 0 } },
+    "edgeBrowser": { "passed": 16, "failed": 6, "failures": ["preview-worker-startup", "frame-transfer-test-page-startup", "runtime-acquisition", "keyboard-focus-transition", "photo-return-timing", "import-test-page-reload"] }
+  },
+  "subsequentUserFeedback": "Version .4 still has unstable recognition, slow layout changes, and no photo focus. Addressed by the version .5 follow-up; .4 is not human-accepted.",
+  "acceptanceBoundary": "Synthetic geometry, fake-camera browser regression and replay of diagnostic feature values do not establish real-user accuracy, end-to-end visible feedback latency, hardware performance or 20-minute stability. Full human acceptance remains pending."
+}

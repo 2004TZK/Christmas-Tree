@@ -98,6 +98,8 @@ export class TreeParticles {
     this.points.material.uniforms.uScale.value = projectionScale;
   }
 
+  setCount(count: number) { this.points.geometry.setDrawRange(0, count); }
+
   dispose() {
     this.points.geometry.dispose();
     this.points.material.dispose();

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-08",
+  "parameterVersion": "p0-2026-12-08.2",
+  "reportedSymptom": "Recognized OPEN pose is displayed, but the scene does not respond.",
+  "reproductions": [
+    {
+      "issue": "Watchdog repeatedly erases gesture dwell while a valid next result is still in flight",
+      "sampleIntervalMs": 140,
+      "deliveryMs": 120,
+      "originalObservedCommands": [],
+      "originalDisplayedPose": "OPEN",
+      "originalDisplayedTracking": "TRACKING",
+      "fix": "Use receipt time for watchdog silence, retain sample timestamps for continuity and the 200ms stale-result rejection"
+    },
+    {
+      "issue": "Completed settings retain focus and remain indefinitely blocked as form editing",
+      "controls": ["#glow", "#auto-rotate", "#quality"],
+      "originalAllowedAfterTenSeconds": false,
+      "fix": "Separate retained control focus from active editing, pointer holds and open select menus; retain manual pause and neutral handover"
+    }
+  ],
+  "validation": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "unit": { "passed": 28, "failed": 0, "todo": 2 },
+    "targetedChromeBrowser": { "passed": 2, "failed": 0 },
+    "fullChromeBrowser": { "passed": 21, "failed": 0, "parameterVersion": "p0-2026-12-08.2" },
+    "edgeGestureBrowser": { "status": "superseded-by-version4-checks" },
+    "testInfrastructure": "Existing photo and interaction tests now import the document's actual entry URL, preserving Vite hot-update timestamps and avoiding duplicate main-module execution. The rotation test waits for baseline readiness before moving the hand."
+  },
+  "boundary": "Deterministic geometry and fake-camera/synthetic-worker regression only. No real camera is opened by these tests, and no human recognition or hardware performance acceptance is claimed."
+}

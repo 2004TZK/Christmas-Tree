@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-08",
+  "parameterVersion": "p0-2026-12-08.6",
+  "reportedSymptom": "In Chrome, open palm and fist work on the first use but stop switching layouts on subsequent attempts.",
+  "diagnosticEvidence": {
+    "source": "User-provided gesture-diagnostics-2026-12-08T14-16-44.968Z.json from version .5; only aggregate decision data retained here, without personal photos, device identifiers, images or landmarks",
+    "browser": "Chrome/158",
+    "delegate": "GPU",
+    "inputAllowed": true,
+    "recentValidHandSamples": 240,
+    "recentHandWindowMsApprox": 14791,
+    "poses": { "OPEN": 117, "FIST": 107, "UNKNOWN": 16 },
+    "samplesBlockedByControllerNeutralGate": 240,
+    "feedback": { "neutralRequired": 231, "acquiring": 9 },
+    "longestContinuousOpenMsApprox": 5106,
+    "longestContinuousFistMsApprox": 4798,
+    "fistSamplesWithPinchRatioAtLeastExit": 2,
+    "fistPinchRatioMedianApprox": 0.091,
+    "rollingTimingSamples": 600,
+    "sampleIntervalMedianMsApprox": 50.4,
+    "sampleIntervalP95MsApprox": 59.9,
+    "sampleIntervalsOver150Ms": 0,
+    "inferenceMedianMsApprox": 48.6,
+    "inferenceP95MsApprox": 53.7,
+    "pipelineP95MsApprox": 54.5,
+    "staleResults": 0,
+    "pageCommandHistory": { "SCATTER": 1, "TREE": 1, "focus": 8, "return": 8 },
+    "limitation": "Rolling hand and timing windows and cumulative page command history have different scopes; these values do not establish session-wide rates or visible feedback performance"
+  },
+  "rootCauses": [
+    "Ordinary hand loss sets the same controller neutral gate as photo release, while only a separated POINT or UNKNOWN pose can clear it; recognized OPEN and FIST poses remain blocked",
+    "Layout changes incorrectly require the pinch-release preparation flag, despite a clearly classified closed fist naturally having a small thumb-index distance"
+  ],
+  "changes": [
+    "Ordinary tracking loss clears pending decisions and pinch preparation, then reacquires a stable control hand without requiring an intermediate point for layouts",
+    "Keep pinch preparation separate from OPEN/FIST layout confirmation; a fist never arms a pinch merely because it can change the layout",
+    "Remember the consumed photo release pose, block its continued hold, and accept a fresh opposite layout pose after return only after 200ms of continuous preparation and the original layout dwell",
+    "Confirm a completed withdrawal only from continuous, accepted no-hand samples for at least 200ms; invalid, ambiguous, stale or interrupted input cannot satisfy that timer",
+    "Continue consuming layout poses entered during animations without queuing them",
+    "Treat a lost owned hand as the previous pinch when safety return has already cleared tracking; a fresh stable layout pose can prepare recovery without reopening a held pinch",
+    "Retain 150ms continuity, 200ms result expiry, target checks, focus ownership and the two-second manual handover",
+    "Expose consumed release pose, layout latch and pinch-release preparation in bounded local diagnostics"
+  ],
+  "validation": {
+    "newRegressionTestsFailedBeforeFix": 6,
+    "failureVerification": "Five cases failed before the main recovery fix; the stopped-result safety-return case failed before its additional missing-hand fallback fix",
+    "newRegressionTestsPassedAfterFix": 6,
+    "syntheticLayoutRoundTrips": 20,
+    "node": { "passed": 45, "failed": 0, "todo": 2 },
+    "lint": "passed",
+    "typecheck": "passed",
+    "chromeBrowser": { "version": "158.0.8127.108", "passed": 25, "failed": 0, "durationMinutesApprox": 4.8, "mode": "headless software rendering; fake camera and synthetic landmarks for intended actions", "layoutRoundTripsInNewRuntimeTest": 3, "note": "Full suite passed before the final stopped-result safety-return fallback; the final code is then rebuilt and the two affected browser workflows repeated separately" },
+    "chromeRepeatedWorkflows": { "passed": 6, "failed": 0, "durationMinutesApprox": 2, "repeatsPerWorkflow": 3, "workflows": ["Three open/fist round trips with confirmed hand withdrawal between poses, without pointing or restarting", "Tree rotation, natural-point and C-shaped photo focus/return, consumed open release, then fresh fist/open/fist layouts"], "finalSafetyReturnFallbackIncluded": true },
+    "build": "passed; final code rebuilt by the repeated-workflow regression webServer",
+    "distributionResources": { "matchedFiles": 7, "totalBytes": 30739823, "sizesAndSha256": "passed", "licenseMatchesSource": true, "separateWorkerBundle": true },
+    "developmentAndDistributionVersion": "p0-2026-12-08.6",
+    "edgeBrowser": "not-run-for-this-fix; user uses Chrome; historical compatibility results retained separately"
+  },
+  "acceptanceBoundary": "Deterministic tests and fake-camera browser regression verify recovery logic. Version .6 still requires the user's real-camera retest; no cross-person accuracy, visible-window performance, 20-minute stability or live-demo acceptance is claimed."
+}

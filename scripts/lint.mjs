@@ -7,24 +7,34 @@ const capabilities = new Set(['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSour
   'getUserMedia', 'getDisplayMedia', 'sendBeacon']);
 
 export function lintSource(filename, text) {
+  const normalized = filename.replaceAll('\\', '/');
   const failures = [];
   const report = (position, message) => failures.push(`${filename}:${text.slice(0, position).split('\n').length}: ${message}`);
   const scanner = createScanner(true, undefined, text);
   let token;
   let importStart = -1;
   let typeOnly = false;
+  let previousToken;
   while ((token = scanner.scan()) !== SyntaxKind.EndOfFile) {
     const value = scanner.getTokenValue() || scanner.getTokenText();
     const position = scanner.getTokenStart();
-    if (capabilities.has(value)) report(position, `browser capability ${value} is outside the local album contract`);
-    if (token === SyntaxKind.StringLiteral && /^(?:https?:|\/\/|[A-Za-z]:[\\/])/.test(value)) {
+    const stringLiteral = token === SyntaxKind.StringLiteral || token === SyntaxKind.NoSubstitutionTemplateLiteral;
+    if (capabilities.has(value) && !(value === 'getUserMedia' && normalized === 'src/gesture/camera.ts')) {
+      report(position, `browser capability ${value} is outside the local album contract`);
+    }
+    if (stringLiteral && /^(?:https?:|\/\/|[A-Za-z]:[\\/])/.test(value)) {
       report(position, 'runtime resources must use project, data, or blob URLs');
     }
-    if (token === SyntaxKind.ImportKeyword) { importStart = position; typeOnly = false; }
+    if (token === SyntaxKind.ImportKeyword && previousToken !== SyntaxKind.DotToken
+      && !/^\s*[:.=]/.test(text.slice(position + 6))) { importStart = position; typeOnly = false; }
+    // A computed dynamic import ends at its call, so later status strings are
+    // not mistaken for module specifiers. Literal dynamic imports are checked.
+    if (importStart >= 0 && token === SyntaxKind.CloseParenToken) importStart = -1;
     if (importStart >= 0 && token === SyntaxKind.TypeKeyword) typeOnly = true;
-    if (importStart >= 0 && token === SyntaxKind.StringLiteral) {
+    if (importStart >= 0 && stringLiteral) {
       const specifier = value;
-      if (!specifier.startsWith('.') && specifier !== 'three' && !specifier.startsWith('three/')) {
+      if (!specifier.startsWith('.') && specifier !== 'three' && !specifier.startsWith('three/')
+        && !(specifier === '@mediapipe/tasks-vision' && normalized === 'src/gesture/landmarker.worker.ts')) {
         report(position, `unapproved runtime import: ${specifier}`);
       }
       if (filename.replaceAll('\\', '/').includes('/scene/') && specifier.includes('/ui/')) {
@@ -35,6 +45,7 @@ export function lintSource(filename, text) {
       }
       importStart = -1;
     }
+    previousToken = token;
   }
   return failures;
 }
@@ -59,7 +70,8 @@ export function lintProject(root = process.cwd()) {
   if (pkg.type !== 'module' || !compiler.compilerOptions.strict || !compiler.compilerOptions.noEmit) {
     failures.push('strict TypeScript ESM compilation is required');
   }
-  if (Object.keys(pkg.dependencies).some((name) => name !== 'three')) failures.push('new runtime dependencies require updating the contract checks');
+  if (Object.keys(pkg.dependencies).some((name) => !['three', '@mediapipe/tasks-vision'].includes(name))) failures.push('new runtime dependencies require updating the contract checks');
+  if (pkg.dependencies['@mediapipe/tasks-vision'] !== '0.10.32') failures.push('gesture dependency must remain pinned to verified version 0.10.32');
   return failures;
 }
 

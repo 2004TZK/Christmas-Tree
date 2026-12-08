@@ -1,0 +1,39 @@
+{
+  "recordedAt": "2026-12-08T10:40:17.261Z",
+  "mode": "measurement-function-smoke-test",
+  "input": "Chrome fake camera; 10-second warmup and 1-second sample per profile; not hardware performance acceptance",
+  "realCameraOpened": false,
+  "results": [
+    {
+      "quality": "STANDARD",
+      "valid": true,
+      "samplesCollected": 2,
+      "profile": {
+        "longEdge": 640,
+        "hz": 24
+      },
+      "input": {
+        "width": 640,
+        "height": 480
+      },
+      "interrupted": false,
+      "finalState": "RUNNING"
+    },
+    {
+      "quality": "LOW",
+      "valid": true,
+      "samplesCollected": 4,
+      "profile": {
+        "longEdge": 480,
+        "hz": 15
+      },
+      "input": {
+        "width": 480,
+        "height": 360
+      },
+      "interrupted": false,
+      "finalState": "RUNNING"
+    }
+  ],
+  "tracksEnded": true
+}

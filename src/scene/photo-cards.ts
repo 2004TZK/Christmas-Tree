@@ -9,6 +9,9 @@ export interface PhotoCard {
   face: Mesh<PlaneGeometry, MeshBasicMaterial>;
   anchor: PhotoAnchor;
   photo: LoadedPhoto;
+  frame: MeshStandardMaterial;
+  width: number;
+  height: number;
 }
 
 export class PhotoCards {
@@ -27,7 +30,8 @@ export class PhotoCards {
       const group = new Group();
       group.name = `photo-${photo.id}`;
       group.userData.photoId = photo.id;
-      const backing = new Mesh(new BoxGeometry(width + border * 2, height + border * 2, thickness), this.gold);
+      const frame = this.gold.clone();
+      const backing = new Mesh(new BoxGeometry(width + border * 2, height + border * 2, thickness), frame);
       const mat = new Mesh(new PlaneGeometry(width + 0.035, height + 0.035), this.mat);
       mat.position.z = thickness / 2 + 0.002;
       const face = new Mesh(new PlaneGeometry(width, height), new MeshBasicMaterial({ map: photo.texture }));
@@ -35,19 +39,28 @@ export class PhotoCards {
       face.userData.photoId = photo.id;
       group.add(backing, mat, face);
       this.group.add(group);
-      return { id: photo.id, group, face, anchor: anchors[index], photo };
+      return { id: photo.id, group, face, anchor: anchors[index], photo, frame,
+        width: width + border * 2, height: height + border * 2 };
     });
     this.group.name = 'photo-cards';
     this.update(0, 0);
   }
 
-  update(progress: number, time: number) {
+  update(progress: number, time: number, skipId?: string | null) {
     for (const card of this.cards) {
+      if (card.id === skipId) continue;
       const { anchor, group } = card;
       const t = layoutProgress(progress, anchor.phase);
       group.position.lerpVectors(anchor.tree, anchor.scatter, t);
       group.position.y += Math.sin(time * 0.45 + anchor.phase) * 0.04;
       group.quaternion.slerpQuaternions(anchor.treeRotation, anchor.scatterRotation, t);
+    }
+  }
+
+  highlight(id: string | null) {
+    for (const card of this.cards) {
+      card.frame.emissive.set(id === card.id ? '#deb967' : '#000000');
+      card.frame.emissiveIntensity = id === card.id ? 0.65 : 0;
     }
   }
 
@@ -57,6 +70,7 @@ export class PhotoCards {
         if (object instanceof Mesh) object.geometry.dispose();
       });
       card.face.material.dispose();
+      card.frame.dispose();
       card.photo.texture.dispose();
     }
     this.gold.dispose();

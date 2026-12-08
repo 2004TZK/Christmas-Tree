@@ -27,7 +27,7 @@ Automated medians are A=17, B=17, C=17 (differences A–B=0 and B–C=0). These 
 ## Isolation, blinding, and limitations
 
 - All nine skill-advertisement validations passed. A exposed `kwai`, `opencode`, and `report`; B/C exposed none. No worker explicitly loaded a skill. Every run used one session, had zero outside-workspace read paths, and triggered zero potential-leak markers.
-- No independent judge session has started. Available free judge models returned HTTP 429 usage-limit errors, while the only configured paid model is the worker model. The 3-point judge component and total scores therefore remain unknown.
+- No independent judge session has started. Big Pickle, Tinsel Alpha, SubQ Savant, Seaglass Alpha, and DeepSeek Flash connectivity checks all returned HTTP 429 usage-limit errors. The only configured non-free model is the worker model. The 3-point judge component and total scores therefore remain unknown.
 - The first grading attempt used a probe with a `tsx`/esbuild callback-serialization defect and is invalid. Its scorecard remains preserved separately. The corrected probe is hash-recorded in `audit/probe-correction.json`, passed all 14 checks in a direct validation, and was used consistently to regrade all nine artifacts.
 - Predictable packet IDs derived from run labels were detected before any judge saw a packet. Those packets are preserved as invalidated; current packets use independent random IDs in `experiment-v2/judge-packets-corrected`.
 - No condition-level result should be interpreted as proof that a particular prose source caused the score difference. In particular, the corrected automated medians are tied, and A's skill advertisements were not explicitly loaded by workers.
@@ -48,4 +48,4 @@ The original repository inventory contains 11 files totaling 68,206 bytes, all w
 
 Current M1 behavior is enforced by lint/tests/CI, with `spec/roadmap.json` retaining 19 pending M2/M3 items. The main checkout remains the M1 implementation; experimental reset/shortcut changes were not merged. The last recorded `npm run check` passed lint, 7 active tests (19 TODO), and 2 browser tests. No repository prose pruning has been applied.
 
-The original baseline remains `audit/original` at `f5a2ac1`; the work is on the audit branch and recorded through commit `c0538f2`.
+The original baseline remains `audit/original` at `f5a2ac1`; the audit branch and its commits are preserved in Git history.
