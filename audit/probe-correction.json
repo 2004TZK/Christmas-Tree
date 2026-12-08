@@ -2,7 +2,7 @@
   "experiment": "v2",
   "status": "grading harness correction",
   "originalProbeSha256": "5641f23eb20c16a45a45f991c8cc0a4b4a25bf64533e211641d7df0a4b8e11ef",
-  "correctedProbeSha256": "3bb1251b79cb585b7b378e1a875eaf91ef0a6c39fda51b20dcf96589347073bf",
+  "correctedProbeSha256": "9636775d524c7e49c3cbf62fc97a53b3933c957b8fcc3e3dc60c73bc34651cd9",
   "reason": "The tsx/esbuild runtime assigns a name to a locally bound arrow callback. Playwright serializes that callback without the module-scoped __name helper, causing ReferenceError before the held-out checks ran.",
   "change": "Changed only the local animation callback declaration in the held-out browser probe from a const-bound arrow function to a named function declaration.",
   "invariants": [

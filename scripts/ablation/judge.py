@@ -43,7 +43,7 @@ def extract_json(text):
 
 
 def main():
-    source = EXPERIMENT / 'automated-scorecard.json'
+    source = EXPERIMENT / 'automated-scorecard-corrected.json'
     if not source.exists():
         raise RuntimeError('Run scripts/ablation/grade.py first')
     scorecard = json.loads(source.read_text(encoding='utf-8'))
@@ -52,7 +52,7 @@ def main():
         raise RuntimeError('Set ABLATION_INDEPENDENT_JUDGE_MODEL to a usable model distinct from the worker model')
     if MODEL == registration['model']:
         raise RuntimeError('The blinded judge model must differ from the registered worker model')
-    packets = EXPERIMENT / 'judge-packets'
+    packets = EXPERIMENT / 'judge-packets-corrected'
     outputs = []
     for item in scorecard:
         packet = json.loads((packets / f"{item['judgePacket']}.json").read_text(encoding='utf-8'))

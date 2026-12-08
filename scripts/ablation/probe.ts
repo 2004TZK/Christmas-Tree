@@ -38,15 +38,15 @@ try {
     const { loadDefaultPhotos } = await import(photoModule);
     const host = document.createElement('div');
     host.style.cssText = 'width:320px;height:240px'; document.body.append(host);
-    const { photos } = await loadDefaultPhotos(() => {});
-    const scene = new ChristmasScene(host, photos, () => {});
+    const { photos } = await loadDefaultPhotos(function () {});
+    const scene = new ChristmasScene(host, photos, function () {});
     cancelAnimationFrame(scene.animationId);
     if (typeof scene.reset !== 'function') { scene.dispose(); host.remove(); return { api: false }; }
     let timestamp = 1000;
     scene.setAutoRotate(false); scene.setLayout('SCATTER');
     for (let i = 0; i < 15; i++) { scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId); }
     const before = scene.progress;
-    const textureIds = scene.photos.cards.map((card: any) => card.photo.texture.uuid).join();
+    const textureIds = scene.photos.cards.map(function (card: any) { return card.photo.texture.uuid; }).join();
     scene.subject.rotation.set(0.2, 1.3, 0.1);
     scene.reset();
     const continuous = Math.abs(scene.progress - before) < 1e-12;
@@ -54,9 +54,9 @@ try {
     for (let i = 0; i < 240; i++) { scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId); }
     const result = { api: true, continuous, immediateFeedback,
       settled: scene.progress === 0 && !scene.state.transitioning,
-      defaultPose: scene.subject.rotation.toArray().slice(0, 3).every((n: number) => Math.abs(n) < 1e-6),
+      defaultPose: scene.subject.rotation.toArray().slice(0, 3).every(function (n: number) { return Math.abs(n) < 1e-6; }),
       preservedPreference: scene.state.autoRotate === false,
-      preservedAlbum: textureIds === scene.photos.cards.map((card: any) => card.photo.texture.uuid).join() };
+      preservedAlbum: textureIds === scene.photos.cards.map(function (card: any) { return card.photo.texture.uuid; }).join() };
     for (let i = 0; i < 50; i++) {
       scene.setLayout(i % 2 ? 'SCATTER' : 'TREE');
       scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId);
@@ -73,7 +73,7 @@ try {
   record('reset-preserves-album-and-stress', !!api.preservedAlbum && !!(api as any).resetStress);
 
   const stage = page.locator('.stage');
-  const layout = () => page.locator('#app').getAttribute('data-layout');
+  function layout() { return page.locator('#app').getAttribute('data-layout'); }
   await stage.click({ position: { x: 100, y: 300 } });
   await page.keyboard.press('Space');
   record('space-toggles-layout', await layout() === 'SCATTER');

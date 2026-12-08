@@ -145,7 +145,7 @@ def grade():
         correction = json.loads((ROOT / 'audit/probe-correction.json').read_text(encoding='utf-8'))
         if correction['originalProbeSha256'] != registration['probeSha256'] or correction['correctedProbeSha256'] != probe_hash:
             raise RuntimeError('Probe hash does not match the registration or its recorded correction')
-    judge_packets = EXPERIMENT / 'judge-packets'
+    judge_packets = EXPERIMENT / 'judge-packets-corrected'
     judge_packets.mkdir(exist_ok=True)
     records = []
     candidate_paths = registration['conditions']['A']['files']
@@ -160,7 +160,8 @@ def grade():
                     'ALBUM_PREVIEW_PORT': str(4200 + sum(run.name.encode()) * 2),
                     'ALBUM_DEVELOPMENT_PORT': str(5200 + sum(run.name.encode()) * 2)})
         result = {'id': record['id'], 'condition': record['condition'], 'replicate': record['replicate'],
-                  'workerExit': json.loads((run / 'worker-result.json').read_text())['exit'], 'checks': {}}
+                  'workerExit': json.loads((run / 'worker-result.json').read_text())['exit'],
+                  'probeSha256': probe_hash, 'checks': {}}
         for name, command in [('lint', ['node', 'scripts/lint.mjs']),
                               ('unit', ['node', '--import', 'tsx', '--test', *[str(p.relative_to(workspace)) for p in (workspace / 'tests').glob('*.test.ts')]]),
                               ('browser', ['node', 'node_modules/@playwright/test/cli.js', 'test'])]:
@@ -193,7 +194,7 @@ def grade():
             shutil.copy2(run / 'probe.png', judge_packets / f'{packet_id}.png')
         result['judgePacket'] = packet_id
         records.append(result)
-        (EXPERIMENT / 'automated-scorecard.json').write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding='utf-8')
+        (EXPERIMENT / 'automated-scorecard-corrected.json').write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding='utf-8')
         print(json.dumps({'id': record['id'], 'condition': record['condition'], 'automatedScore': result['automatedScore'], 'checks': result['checks'], 'failedProbes': [name for name, ok in result['probe'].items() if not ok], 'potentialLeakMarkerCount': result['leakAudit']['potentialLeakMarkerCount']}), flush=True)
     return records
 
