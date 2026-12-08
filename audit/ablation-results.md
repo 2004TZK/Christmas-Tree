@@ -48,4 +48,4 @@ The original repository inventory contains 11 files totaling 68,206 bytes, all w
 
 Current M1 behavior is enforced by lint/tests/CI, with `spec/roadmap.json` retaining 19 pending M2/M3 items. The main checkout remains the M1 implementation; experimental reset/shortcut changes were not merged. The last recorded `npm run check` passed lint, 7 active tests (19 TODO), and 2 browser tests. No repository prose pruning has been applied.
 
-The original baseline remains `audit/original` at `f5a2ac1`; the work is on the audit branch and recorded through commit `bbb585e`.
+The original baseline remains `audit/original` at `f5a2ac1`; the work is on the audit branch and recorded through commit `c0538f2`.
