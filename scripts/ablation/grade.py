@@ -45,7 +45,7 @@ def strings(value):
 def working_diff(workspace):
     """Create a sanitized patch containing all source/config changes, including untracked files."""
     tracked = subprocess.run(
-        ['git', 'diff', '--no-ext-diff', '--binary', '--'],
+        ['git', 'diff', 'HEAD', '--no-ext-diff', '--binary', '--'],
         cwd=workspace, capture_output=True, text=True, encoding='utf-8', check=True,
     ).stdout
     ignored_prefixes = ('.git/', 'node_modules/', 'dist/', 'test-results/', 'coverage/')
