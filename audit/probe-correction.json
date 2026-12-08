@@ -1,0 +1,14 @@
+{
+  "experiment": "v2",
+  "status": "grading harness correction",
+  "originalProbeSha256": "5641f23eb20c16a45a45f991c8cc0a4b4a25bf64533e211641d7df0a4b8e11ef",
+  "correctedProbeSha256": "3bb1251b79cb585b7b378e1a875eaf91ef0a6c39fda51b20dcf96589347073bf",
+  "reason": "The tsx/esbuild runtime assigns a name to a locally bound arrow callback. Playwright serializes that callback without the module-scoped __name helper, causing ReferenceError before the held-out checks ran.",
+  "change": "Changed only the local animation callback declaration in the held-out browser probe from a const-bound arrow function to a named function declaration.",
+  "invariants": [
+    "No probe IDs, assertions, weights, worker prompts, condition texts, task code, or pruning criteria changed.",
+    "All nine worker artifacts are regraded with the same corrected probe; earlier automated scores are superseded as invalid grading output.",
+    "The original registration and its hash remain preserved; this correction and the changed probe hash are recorded rather than represented as preregistered originally."
+  ],
+  "pruningDecision": "blocked pending corrected automated scorecard and an independent judge model"
+}

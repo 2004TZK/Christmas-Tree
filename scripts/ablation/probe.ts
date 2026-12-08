@@ -43,23 +43,26 @@ try {
     cancelAnimationFrame(scene.animationId);
     if (typeof scene.reset !== 'function') { scene.dispose(); host.remove(); return { api: false }; }
     let timestamp = 1000;
-    const frame = () => { scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId); };
     scene.setAutoRotate(false); scene.setLayout('SCATTER');
-    for (let i = 0; i < 15; i++) frame();
+    for (let i = 0; i < 15; i++) { scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId); }
     const before = scene.progress;
     const textureIds = scene.photos.cards.map((card: any) => card.photo.texture.uuid).join();
     scene.subject.rotation.set(0.2, 1.3, 0.1);
     scene.reset();
     const continuous = Math.abs(scene.progress - before) < 1e-12;
     const immediateFeedback = scene.state.layout === 'TREE';
-    for (let i = 0; i < 240; i++) frame();
+    for (let i = 0; i < 240; i++) { scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId); }
     const result = { api: true, continuous, immediateFeedback,
       settled: scene.progress === 0 && !scene.state.transitioning,
       defaultPose: scene.subject.rotation.toArray().slice(0, 3).every((n: number) => Math.abs(n) < 1e-6),
       preservedPreference: scene.state.autoRotate === false,
       preservedAlbum: textureIds === scene.photos.cards.map((card: any) => card.photo.texture.uuid).join() };
-    for (let i = 0; i < 50; i++) { scene.setLayout(i % 2 ? 'SCATTER' : 'TREE'); frame(); scene.reset(); }
-    for (let i = 0; i < 240; i++) frame();
+    for (let i = 0; i < 50; i++) {
+      scene.setLayout(i % 2 ? 'SCATTER' : 'TREE');
+      scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId);
+      scene.reset();
+    }
+    for (let i = 0; i < 240; i++) { scene.animate(timestamp += 1000 / 60); cancelAnimationFrame(scene.animationId); }
     (result as any).resetStress = scene.progress === 0 && !scene.state.transitioning && scene.photos.cards.length === 12;
     scene.dispose(); host.remove(); return result;
   });

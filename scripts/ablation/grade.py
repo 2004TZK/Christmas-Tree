@@ -139,7 +139,12 @@ def audit_leaks(run, workspace, candidates):
 
 def grade():
     registration = json.loads((EXPERIMENT / 'registration.json').read_text(encoding='utf-8'))
-    assert hashlib.sha256(Path(__file__).with_name('probe.ts').read_bytes()).hexdigest() == registration['probeSha256']
+    probe_path = Path(__file__).with_name('probe.ts')
+    probe_hash = hashlib.sha256(probe_path.read_bytes()).hexdigest()
+    if probe_hash != registration['probeSha256']:
+        correction = json.loads((ROOT / 'audit/probe-correction.json').read_text(encoding='utf-8'))
+        if correction['originalProbeSha256'] != registration['probeSha256'] or correction['correctedProbeSha256'] != probe_hash:
+            raise RuntimeError('Probe hash does not match the registration or its recorded correction')
     judge_packets = EXPERIMENT / 'judge-packets'
     judge_packets.mkdir(exist_ok=True)
     records = []
