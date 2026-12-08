@@ -1,0 +1,326 @@
+{
+  "experiment": "v2",
+  "registration": {
+    "baseCommit": "2381236cafbb44cff11fff518afaf0fef94bbe1f",
+    "model": "xingchiapi/gpt-6.1-sol",
+    "conditionTextBytes": {
+      "A": 84461,
+      "B": 4122,
+      "C": 3614
+    },
+    "registeredAt": 1796700137.5361621
+  },
+  "probe": {
+    "originalSha256": "5641f23eb20c16a45a45f991c8cc0a4b4a25bf64533e211641d7df0a4b8e11ef",
+    "correctedSha256": "9636775d524c7e49c3cbf62fc97a53b3933c957b8fcc3e3dc60c73bc34651cd9",
+    "correctionRecord": "audit/probe-correction.json",
+    "automatedMaximum": 17,
+    "scoreMeaning": "14 held-out probe checks + 3 repository checks; independent judge 3 points are not included"
+  },
+  "runs": [
+    {
+      "id": "r01",
+      "condition": "B",
+      "replicate": 1,
+      "workerExit": 0,
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    },
+    {
+      "id": "r02",
+      "condition": "A",
+      "replicate": 1,
+      "workerExit": 0,
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    },
+    {
+      "id": "r03",
+      "condition": "C",
+      "replicate": 1,
+      "workerExit": "timeout",
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    },
+    {
+      "id": "r04",
+      "condition": "B",
+      "replicate": 2,
+      "workerExit": 0,
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    },
+    {
+      "id": "r05",
+      "condition": "A",
+      "replicate": 2,
+      "workerExit": 0,
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    },
+    {
+      "id": "r06",
+      "condition": "C",
+      "replicate": 2,
+      "workerExit": 0,
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    },
+    {
+      "id": "r07",
+      "condition": "A",
+      "replicate": 3,
+      "workerExit": "timeout",
+      "automatedScore": 9,
+      "probePassed": 6,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": [
+        "visible-reset",
+        "reset-api-and-target",
+        "continuous-midflight-reset",
+        "reset-settles-and-restores-pose",
+        "reset-preserves-rotation-choice",
+        "reset-preserves-album-and-stress",
+        "space-toggles-layout",
+        "reset-button-and-state-sync"
+      ]
+    },
+    {
+      "id": "r08",
+      "condition": "B",
+      "replicate": 3,
+      "workerExit": 0,
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    },
+    {
+      "id": "r09",
+      "condition": "C",
+      "replicate": 3,
+      "workerExit": 0,
+      "automatedScore": 17,
+      "probePassed": 14,
+      "probeMaximum": 14,
+      "repositoryChecks": {
+        "lint": 0,
+        "unit": 0,
+        "browser": 0
+      },
+      "judgeScore": null,
+      "failedProbes": []
+    }
+  ],
+  "conditions": {
+    "A": {
+      "scores": [
+        17,
+        17,
+        9
+      ],
+      "median": 17,
+      "allRepositoryChecksPassed": true,
+      "unopenedMarkdownAcrossReplicates": [
+        ".codeartsdoer/AGENTS.md",
+        "docs/M1验证记录.md",
+        "docs/素材来源.md"
+      ],
+      "advertisedSkills": [
+        "kwai",
+        "opencode",
+        "report"
+      ],
+      "explicitlyLoadedSkills": []
+    },
+    "B": {
+      "scores": [
+        17,
+        17,
+        17
+      ],
+      "median": 17,
+      "allRepositoryChecksPassed": true,
+      "unopenedMarkdownAcrossReplicates": [
+        "docs/素材来源.md"
+      ],
+      "advertisedSkills": [],
+      "explicitlyLoadedSkills": []
+    },
+    "C": {
+      "scores": [
+        17,
+        17,
+        17
+      ],
+      "median": 17,
+      "allRepositoryChecksPassed": true,
+      "unopenedMarkdownAcrossReplicates": [
+        "docs/素材来源.md"
+      ],
+      "advertisedSkills": [],
+      "explicitlyLoadedSkills": []
+    }
+  },
+  "isolationAudit": {
+    "validSkillAdvertisements": true,
+    "sessionsPerRun": {
+      "r01": 1,
+      "r02": 1,
+      "r03": 1,
+      "r04": 1,
+      "r05": 1,
+      "r06": 1,
+      "r07": 1,
+      "r08": 1,
+      "r09": 1
+    },
+    "advertisedSkillsPerRun": {
+      "r01": [],
+      "r02": [
+        "kwai",
+        "opencode",
+        "report"
+      ],
+      "r03": [],
+      "r04": [],
+      "r05": [
+        "kwai",
+        "opencode",
+        "report"
+      ],
+      "r06": [],
+      "r07": [
+        "kwai",
+        "opencode",
+        "report"
+      ],
+      "r08": [],
+      "r09": []
+    },
+    "explicitSkillLoads": 0,
+    "outsideReads": 0,
+    "potentialLeakMarkerHits": 0,
+    "skillsAdvertisedButNotExplicitlyLoaded": "A advertised kwai/opencode/report in each replicate; no replicate explicitly loaded a skill."
+  },
+  "unopenedSources": {
+    "definition": "Candidate Markdown absent from read-tool inputs across all three runs in that condition; this does not mean the model did not see material supplied through AGENTS or a skill advertisement.",
+    "byCondition": {
+      "A": [
+        ".codeartsdoer/AGENTS.md",
+        "docs/M1验证记录.md",
+        "docs/素材来源.md"
+      ],
+      "B": [
+        "docs/素材来源.md"
+      ],
+      "C": [
+        "docs/素材来源.md"
+      ]
+    }
+  },
+  "judge": {
+    "status": "blocked",
+    "requirement": "independent model distinct from the worker model",
+    "tested": "Big Pickle and Tinsel Alpha Free returned provider free-limit HTTP 429; configured model inventory exposes only the worker model on the paid provider.",
+    "judgeScorecard": null
+  },
+  "automatedMedian": {
+    "A": 17,
+    "B": 17,
+    "C": 17
+  },
+  "automatedMedianDifferences": {
+    "A-B": 0,
+    "B-C": 0
+  },
+  "pruning": "blocked: A/B/C automated medians are tied at 17/17, but the preregistered total includes 3 independent judge points and no qualifying separate-model judge score is available; no prose was deleted.",
+  "scorecardPath": "external scratch: experiment-v2/automated-scorecard-corrected.json",
+  "invalidFirstScorecard": "external scratch: experiment-v2/automated-scorecard.json; superseded after probe transpilation defect was identified.",
+  "inventory": {
+    "files": 253,
+    "repositoryFiles": 11,
+    "repositoryBytes": 68206,
+    "repositoryHashes": 11,
+    "scopeCounts": {
+      "builtin-discoverable": 3,
+      "global-discoverable": 2,
+      "other-tool-or-bundled": 237,
+      "repository": 11
+    },
+    "classifiedClaims": 1182,
+    "claimClasses": {
+      "Irreducible judgment call": 153,
+      "Mechanically enforceable": 933,
+      "Restates code or types": 96
+    }
+  },
+  "packetBlinding": {
+    "status": "corrected before any judge session",
+    "issue": "Initial packet IDs were truncated SHA-256 values of run labels and therefore guessable.",
+    "correction": "Generated independent random 12-hex packet IDs; the predictable-ID packet folder is preserved as invalidated and is not used by judge.py.",
+    "currentPacketDirectory": "external scratch: experiment-v2/judge-packets-corrected",
+    "packetCount": 9,
+    "judgeSessionsStarted": false
+  }
+}

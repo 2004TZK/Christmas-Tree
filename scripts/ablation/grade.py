@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import subprocess
 import difflib
@@ -183,7 +184,7 @@ def grade():
                 path = artifact.relative_to(workspace / 'dist').as_posix()
                 path = re.sub(r'(?<=index)-[\w-]+(?=\.)', '', path)
                 manifest.append({'path': path, 'bytes': artifact.stat().st_size})
-        packet_id = hashlib.sha256(record['id'].encode()).hexdigest()[:12]
+        packet_id = secrets.token_hex(6)
         packet = {'artifact': packet_id, 'sourceDiff': working_diff(workspace),
                   'builtArtifacts': manifest, 'html': (workspace / 'dist/index.html').read_text(encoding='utf-8') if (workspace / 'dist/index.html').exists() else '',
                   'automatedProbe': result['probe'], 'repositoryChecks': result['checks']}

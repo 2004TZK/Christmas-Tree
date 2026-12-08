@@ -11,5 +11,7 @@
     "All nine worker artifacts are regraded with the same corrected probe; earlier automated scores are superseded as invalid grading output.",
     "The original registration and its hash remain preserved; this correction and the changed probe hash are recorded rather than represented as preregistered originally."
   ],
-  "pruningDecision": "blocked pending corrected automated scorecard and an independent judge model"
+  "packetBlindingCorrection": "Predictable IDs derived from run labels were detected before any judge session. Those packets are preserved in the invalidated folder; the current judge packets use independent random IDs and no judge has received either set.",
+  "correctedAutomatedScorecard": "External experiment-v2/automated-scorecard-corrected.json; medians A=17, B=17, C=17 out of 17 automated points.",
+  "pruningDecision": "blocked pending independent judge scores for the remaining 3 points"
 }
