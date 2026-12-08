@@ -44,6 +44,7 @@ def environment(run: Path, observer: Path, *, judge: bool = False):
     config['plugins'] = [observer.resolve().as_posix()]
     config['snapshots'] = False
     config['shell'] = 'powershell.exe'
+    config['permissions'] = [{'action': 'skill', 'resource': 'browser', 'effect': 'deny'}]
     (config_directory / 'opencode.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
     env.update({
         'OPENCODE_TEST_HOME': str(profile),

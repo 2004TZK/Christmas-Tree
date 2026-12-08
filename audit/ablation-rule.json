@@ -2,11 +2,13 @@
   "version": 1,
   "task": "Add reset behavior and keyboard shortcuts to the local Christmas album.",
   "conditions": {
-    "A": "Full current project documents plus all locally mirrored currently discoverable project skills.",
+    "A": "Full current project documents plus locally mirrored skills usable by standalone workers: kwai, opencode, report. The browser skill is inventoried but unavailable and denied identically in all conditions.",
     "B": "Concise domain-only contract for reset, keyboard input, local runtime behavior, and verification.",
     "C": "Minimal root AGENTS.md containing only the check command and source-of-truth pointer; no configured instructions or skills."
   },
   "replicatesPerCondition": 3,
+  "runOrder": "Three blocks containing A/B/C, shuffled within each block using seed 20261208; at most three concurrent workers.",
+  "invalidRuns": "Transport, setup, or context-isolation failures are infrastructure failures and must be reported separately, with any replacement in a fresh worktree/profile. A task timeout after valid model requests is scored as delivered.",
   "isolation": ["detached Git worktree", "fresh OpenCode standalone profile", "fresh session", "same model", "same user task", "same base code"],
   "score": {
     "maximum": 20,

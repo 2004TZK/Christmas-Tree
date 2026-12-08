@@ -32,7 +32,7 @@ def git(*args, cwd=ROOT, binary=False):
 
 
 def prepare():
-    experiment = SCRATCH / 'experiment-v1'
+    experiment = SCRATCH / 'experiment-v2'
     if experiment.exists():
         raise RuntimeError('Experiment already exists; use a new scratch root, never overwrite replicates')
     experiment.mkdir(parents=True)
@@ -52,6 +52,7 @@ def prepare():
             text_files.append(path)
         entries[path] = (mode, kind, sha)
     skills = json.loads((SCRATCH / 'skills-api.json').read_text(encoding='utf-8'))['data']
+    skills = [skill for skill in skills if skill['id'] != 'browser']
     text = {}
     for condition in ['A', 'B', 'C']:
         current = dict(entries)
@@ -79,14 +80,18 @@ def prepare():
         subprocess.run(['git', 'update-index', '-z', '--index-info'], input=index_input, cwd=ROOT, env=env, check=True)
         tree_id = subprocess.check_output(['git', 'write-tree'], cwd=ROOT, env=env, text=True).strip()
         commit = git('commit-tree', tree_id, '-p', base, '-m', f'isolated instruction text condition {condition}')
-        git('update-ref', f'refs/tags/audit/condition-{condition}', commit)
+        git('update-ref', f'refs/tags/audit/v2/condition-{condition}', commit)
         text[condition] = {'commit': commit, 'tree': tree_id, 'files': [p for p in current if p.endswith('.md')],
                            'bytes': sum(len(git('show', f'{commit}:{p}', binary=True)) for p in current if p.endswith('.md'))}
     for condition in ['B', 'C']:
         changed = [p for p in git('diff', '--name-only', '-z', text['A']['commit'], text[condition]['commit']).split('\0') if p]
         assert all(p.endswith('.md') for p in changed), changed
-    order = [(condition, replicate) for replicate in range(1, 4) for condition in ['A', 'B', 'C']]
-    random.Random(20261208).shuffle(order)
+    order = []
+    randomizer = random.Random(20261208)
+    for replicate in range(1, 4):
+        block = [(condition, replicate) for condition in ['A', 'B', 'C']]
+        randomizer.shuffle(block)
+        order.extend(block)
     records = []
     for number, (condition, replicate) in enumerate(order, 1):
         label = f'r{number:02d}'
@@ -97,13 +102,15 @@ def prepare():
         shutil.copytree(ROOT / 'node_modules', worktree / 'node_modules')
         record = {'id': label, 'condition': condition, 'replicate': replicate, 'worktree': str(worktree), 'commit': text[condition]['commit']}
         records.append(record)
-    preregistration = {'registeredAt': time.time(), 'base': base, 'model': 'xingchiapi/gpt-6.1-sol',
+    preregistration = {'registeredAt': time.time(), 'experiment': 'v2', 'invalidatedPilot': 'experiment-v1: startup registry audit did not reflect live skill advertisements; unavailable browser skill was included in the proposed text set; no grades inspected',
+                       'skillScope': 'Effective standalone skills: kwai, opencode, report. Browser is unavailable without the desktop browser and denied identically in all conditions.',
+                       'base': base, 'model': 'xingchiapi/gpt-6.1-sol',
                        'rule': json.loads((ROOT / 'audit/ablation-rule.json').read_text()), 'conditions': text, 'runs': records,
                        'task': PROMPT, 'taskSha256': hashlib.sha256(PROMPT.encode()).hexdigest(),
                        'probeSha256': hashlib.sha256(Path(__file__).with_name('probe.ts').read_bytes()).hexdigest()}
     (experiment / 'registration.json').write_text(json.dumps(preregistration, ensure_ascii=False, indent=2), encoding='utf-8')
     registration_blob = git('hash-object', '-w', str(experiment / 'registration.json'))
-    git('update-ref', 'refs/tags/audit/preregistration', registration_blob)
+    git('update-ref', 'refs/tags/audit/v2/preregistration', registration_blob)
     (ROOT / 'audit/preregistration.json').write_text(json.dumps(preregistration, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return experiment, preregistration
 
