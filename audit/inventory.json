@@ -1,0 +1,2029 @@
+{
+  "root": "D:\\CODE\\ChristmasTree",
+  "files": [
+    {
+      "path": "D:\\CODE\\ChristmasTree\\README.md",
+      "relative": "README.md",
+      "scope": "repository",
+      "bytes": 4000,
+      "sha256": "3aa4ff1f820eac79e1148a4e2efd9f8ffb269819e7be356b4c5dd46742d3b2fc",
+      "kind": "document"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\package.json",
+      "relative": "package.json",
+      "scope": "repository",
+      "bytes": 510,
+      "sha256": "270dd2d287ac2d9b48582cd122b99c39909dad545d7f2e337e78a550997d3340",
+      "kind": "config"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\tsconfig.json",
+      "relative": "tsconfig.json",
+      "scope": "repository",
+      "bytes": 371,
+      "sha256": "19853f4ac6af398f57a226b54ed970af64dd8002ad8bc1cfc3ed5addd8776f62",
+      "kind": "config"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\任务书.md",
+      "relative": "任务书.md",
+      "scope": "repository",
+      "bytes": 25135,
+      "sha256": "361d4276616d954473876e02936959b0437b2b3075f3a24c5177e153907700d8",
+      "kind": "document"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\开发任务拆分.md",
+      "relative": "开发任务拆分.md",
+      "scope": "repository",
+      "bytes": 28664,
+      "sha256": "cb2c3d0bf7373ffdffd5418e856feab2d5cb569bd129d8d9e112ffbf80bc042a",
+      "kind": "document"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\.codeartsdoer\\AGENTS.md",
+      "relative": ".codeartsdoer/AGENTS.md",
+      "scope": "repository",
+      "bytes": 151,
+      "sha256": "3909211cbcfd3b69e9931eb409b8014b88bf05249ef47d1a09886badbb35d63a",
+      "kind": "instruction"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\.codeartsdoer\\mem-exp-config.json",
+      "relative": ".codeartsdoer/mem-exp-config.json",
+      "scope": "repository",
+      "bytes": 183,
+      "sha256": "5a004545a962c2a1c9928401cf78f2a55ab948987354e1ae8db6ddc4a756e0a9",
+      "kind": "config"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\.codeartsdoer\\package.json",
+      "relative": ".codeartsdoer/package.json",
+      "scope": "repository",
+      "bytes": 80,
+      "sha256": "b5de7b9ef35608fc41e28abb2fbb811660166767e92081406ef2c142ffabcc3d",
+      "kind": "config"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\.security\\scan-config.json",
+      "relative": ".security/scan-config.json",
+      "scope": "repository",
+      "bytes": 31,
+      "sha256": "0b7f21b651ccf5b9a09355deae1ce575fb11b2ec13a08a7ac0d1d96cbae2853d",
+      "kind": "config"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\docs\\M1验证记录.md",
+      "relative": "docs/M1验证记录.md",
+      "scope": "repository",
+      "bytes": 5570,
+      "sha256": "acfff984c34b6b9a1db523972f623c97c75927a91cfbcf063197d01934b62edd",
+      "kind": "document"
+    },
+    {
+      "path": "D:\\CODE\\ChristmasTree\\docs\\素材来源.md",
+      "relative": "docs/素材来源.md",
+      "scope": "repository",
+      "bytes": 3511,
+      "sha256": "fd8ea4c15b417356edd3f1265bf0d2189663d53a6f1c43d0e33a2633c8d59e86",
+      "kind": "document"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.config\\opencode\\opencode.json",
+      "relative": "opencode.json",
+      "scope": "global-discoverable",
+      "bytes": 782,
+      "sha256": "9cfe8adc9d31c08cf7fabf67f15642b1444821745c9f778b4f8ea6f5a20e44c8",
+      "kind": "config"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\frontend-design\\1.1.1\\skills\\frontend-design\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/frontend-design/1.1.1/skills/frontend-design/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9390,
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\frontend-design\\d1adba47161a\\skills\\frontend-design\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/frontend-design/d1adba47161a/skills/frontend-design/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9461,
+      "sha256": "b8009ae690dfa69edc7f08bb8715f32db8817112cfa4388741dbaf876c237df8",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\AGENTS.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/AGENTS.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8983,
+      "sha256": "28c88405f9357e01b06fb460fce2078ed0c264b5113160cff59ec6c5ee3cf74f",
+      "kind": "instruction"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\brainstorming\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/brainstorming/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10073,
+      "sha256": "6ee10d1481b8a2580d5336ff66c5c08acc9d4b251b13bbc3bfd31be99c261d43",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\diagnosing-superpowers\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/diagnosing-superpowers/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6904,
+      "sha256": "5a652f8132cc901eb5ca61f89157839f87a2f20aed037fc7a2b51051bc37cd19",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\dispatching-parallel-agents\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/dispatching-parallel-agents/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6078,
+      "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\executing-plans\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/executing-plans/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 20405,
+      "sha256": "f38e8f2ddcf079f65493adc713c1fed78421dfaf5f4dbf6b3a6b2b1d95466e71",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\finishing-a-development-branch\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/finishing-a-development-branch/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7781,
+      "sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\receiving-code-review\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/receiving-code-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6203,
+      "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\requesting-code-review\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/requesting-code-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2974,
+      "sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\subagent-driven-development\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/subagent-driven-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 32577,
+      "sha256": "8dde5589ee083fb4999106d116f01c8fdaf3116a8a9813fdedeb80329de49046",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\systematic-debugging\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/systematic-debugging/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9530,
+      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\test-driven-development\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/test-driven-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9578,
+      "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\using-git-worktrees\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/using-git-worktrees/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6813,
+      "sha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\using-superpowers\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/using-superpowers/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3192,
+      "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\verification-before-completion\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/verification-before-completion/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3646,
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\writing-plans\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/writing-plans/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10335,
+      "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.0\\skills\\writing-skills\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.0/skills/writing-skills/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 26623,
+      "sha256": "bbdfe742f853562e643a3d40d64476359d47881e39cef80a189283fa26d11ab9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\AGENTS.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/AGENTS.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9911,
+      "sha256": "3d7c31b2ed1592d0816e436a90549c8af5829627bcb663fe1c886a30f427cabe",
+      "kind": "instruction"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\brainstorming\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/brainstorming/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 15190,
+      "sha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\diagnosing-superpowers\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/diagnosing-superpowers/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6941,
+      "sha256": "3143de8695c5a2d63e8b1675f33837578076f464deb127c2ebdd0b46fceef886",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\dispatching-parallel-agents\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/dispatching-parallel-agents/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6078,
+      "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\executing-plans\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/executing-plans/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 18364,
+      "sha256": "deaf176fa179827e80f2ea3101db3ea90fdf562ebef340eba761e4687940f5f5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\finishing-a-development-branch\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/finishing-a-development-branch/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7781,
+      "sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\receiving-code-review\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/receiving-code-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6203,
+      "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\requesting-code-review\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/requesting-code-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2974,
+      "sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\subagent-driven-development\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/subagent-driven-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19740,
+      "sha256": "1baf70e307bde682c462513c86116333f1f066168c6710f45145bf5f0b00828d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\systematic-debugging\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/systematic-debugging/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9530,
+      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\test-driven-development\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/test-driven-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9578,
+      "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\using-git-worktrees\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/using-git-worktrees/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6813,
+      "sha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\using-superpowers\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/using-superpowers/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3192,
+      "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\verification-before-completion\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/verification-before-completion/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3646,
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\writing-plans\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/writing-plans/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10335,
+      "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2\\skills\\writing-skills\\SKILL.md",
+      "relative": "plugins/cache/claude-plugins-official/superpowers/7.0.2/skills/writing-skills/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 16738,
+      "sha256": "8cb3ac68c6d8c4bb46886b998b09af7989643cab8bd0e46ee86dd62e64546bbe",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\external_plugins\\discord\\skills\\access\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/external_plugins/discord/skills/access/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4494,
+      "sha256": "00161ec9a85692725fe795d03a2cf5a2d2640e6cf2e0730fb32de5f767fd78dc",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\external_plugins\\discord\\skills\\configure\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/external_plugins/discord/skills/configure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4423,
+      "sha256": "37d613f31f0b37d823cd8514ca05fd687ec7700c36ea2cd08e54352cd2cf7804",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\external_plugins\\imessage\\skills\\access\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/external_plugins/imessage/skills/access/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4894,
+      "sha256": "66fa7170138521895f57f62fa3e157f6ec50744b0ec4a90e782da0afaf490480",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\external_plugins\\imessage\\skills\\configure\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/external_plugins/imessage/skills/configure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3628,
+      "sha256": "e3adcc7276cf18ddfd87e5d5028f2cabc8f729786d6c5286ffa09ecbca81db4e",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\external_plugins\\telegram\\skills\\access\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/external_plugins/telegram/skills/access/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4416,
+      "sha256": "d8b10bc5f791368a6a7f73140da7fbdc7b87712cc944d03eb9c2b3a07b850658",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\external_plugins\\telegram\\skills\\configure\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/external_plugins/telegram/skills/configure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4120,
+      "sha256": "036ac4e89c01ce3a7a7041891efc32a16704ace37ab2b594a36fc59064b542d2",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\claude-code-setup\\skills\\claude-automation-recommender\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 11284,
+      "sha256": "f8d4ac5f3460495fca3f81a4284dd9b81f692c5774289d6aaf8e1a200a8f39c2",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\claude-md-management\\skills\\claude-md-improver\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/claude-md-management/skills/claude-md-improver/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6207,
+      "sha256": "29b43c0eaae3d615ee86c836050fa24252be516a7c41d2f8ee1b5cbf34e748be",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\claude-security\\skills\\claude-security\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/claude-security/skills/claude-security/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 5197,
+      "sha256": "ad6a958fc76ab748573ea1252c716b76a9f6ce48e235ca858833d797b76c2222",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\cwc-makers\\skills\\cardputer-buddy\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/cwc-makers/skills/cardputer-buddy/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1933,
+      "sha256": "37dc5462d651e41ce858ee84560675ff6963c48fa3e46d14a6b8faa321ec7856",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\cwc-makers\\skills\\m5-onboard\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/cwc-makers/skills/m5-onboard/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 24098,
+      "sha256": "bb5ac2178720f7ec9d3b96a751729d22f5e7d24f82a383d102953a25494faf90",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\example-plugin\\skills\\example-command\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/example-plugin/skills/example-command/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1265,
+      "sha256": "001d1844ff01c4f5ed5cba9a2d8153ac8230bd74395cc16c94ad338f2e3cbfcf",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\example-plugin\\skills\\example-skill\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/example-plugin/skills/example-skill/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2809,
+      "sha256": "9c58f218ecba372e536d5cb2a98268597749109b5c17a1632064cce9abdbf99b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\frontend-design\\skills\\frontend-design\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/frontend-design/skills/frontend-design/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8315,
+      "sha256": "35c43b9d10c2388dbb228047ad028c989a14033750812125f351c85aa42c7a4a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\hookify\\skills\\writing-rules\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/hookify/skills/writing-rules/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8797,
+      "sha256": "7eef1d5a7316652d5963fe3dbc5f1625ef736001fb3a7c138cdac2ab8f18a502",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\math-olympiad\\skills\\math-olympiad\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/math-olympiad/skills/math-olympiad/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 20372,
+      "sha256": "4a4fd46daebb20756858bec826a6ae425e4003a5349ced46f29190d5aef11c9b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\mcp-server-dev\\skills\\build-mcp-app\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19783,
+      "sha256": "e772d7ea7193ca146d69b519be86d498a4386f1ec3bb4bc9bd35eebf0ac9cb8d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\mcp-server-dev\\skills\\build-mcp-server\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 12305,
+      "sha256": "ab27d1103e7be75d75b99d717cc5b3017c24e398f949959f75638e45974083e8",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\mcp-server-dev\\skills\\build-mcpb\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8066,
+      "sha256": "e1b5b3a01e62d40c5a0ba5777654e1b65fa10c5c2aff995747000c6b7fb8d74f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\playground\\skills\\playground\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/playground/skills/playground/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3900,
+      "sha256": "28a20850338318564a5eee2ec57123710f753d70e0cabe4a567ce4df19278fed",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\plugin-dev\\skills\\agent-development\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/plugin-dev/skills/agent-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 11569,
+      "sha256": "54eaaa1f090c13ea05fd86f70fcc7a92dd5e42627bf537e54c628ff12042a6bb",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\plugin-dev\\skills\\command-development\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/plugin-dev/skills/command-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 20117,
+      "sha256": "1bc31642262f4a73117956c2696787cf4e0848469c4857c725c6a1131b34e3e5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\plugin-dev\\skills\\hook-development\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/plugin-dev/skills/hook-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 16958,
+      "sha256": "c25be1c425a3cbf1eb3d1cf30055611fffa1e58b12a042da9e70ddf071b28f97",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\plugin-dev\\skills\\mcp-integration\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 13073,
+      "sha256": "985df4609832881d71ed074b2ee5c98a06e24e76c085d140e742d84f7d483ef3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\plugin-dev\\skills\\plugin-settings\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/plugin-dev/skills/plugin-settings/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 12641,
+      "sha256": "ec1036c56a452932ebbfdd845fbbe565e3af7e282bafb3179d2e0ef467b892d1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\plugin-dev\\skills\\plugin-structure\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/plugin-dev/skills/plugin-structure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 14272,
+      "sha256": "d18f09728680f96500e58494b72586f943e8d2a7074a9015c83b8827b13fdb73",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\plugin-dev\\skills\\skill-development\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/plugin-dev/skills/skill-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 23462,
+      "sha256": "3043b569c146cb6b9e44c720d432323b582d38be6db554c01104587859625d3c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\project-artifact\\skills\\project-artifact\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/project-artifact/skills/project-artifact/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 20207,
+      "sha256": "4082e288a31d60ab558d18ac1824f485bc96ee24f01f4fb5e9980b9c85204f75",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\receipts\\skills\\receipts\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/receipts/skills/receipts/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 17554,
+      "sha256": "75585f758e4f987dbb70c5b7681b41b2c8842e35d4e18efda5e50cff5ccc50a5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\session-report\\skills\\session-report\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/session-report/skills/session-report/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3191,
+      "sha256": "ce7d8360dcf1456c7bb18ab969d9bcd46bfdb5a30f8d2e7b0ab4b25dce111ec5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\anthropics-claude-plugins-official\\plugins\\skill-creator\\skills\\skill-creator\\SKILL.md",
+      "relative": "plugins/marketplaces/anthropics-claude-plugins-official/plugins/skill-creator/skills/skill-creator/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 33653,
+      "sha256": "e030e7685e26283b4a76f5202aa3ae8516fb41dde799be5ae8ea6393ec009fe9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\external_plugins\\discord\\skills\\access\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/external_plugins/discord/skills/access/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4357,
+      "sha256": "4fc3da872e033c37576a904b15a1bcac6b1ce6c7bc43f1f96abd7cad4855ac7a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\external_plugins\\discord\\skills\\configure\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/external_plugins/discord/skills/configure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4324,
+      "sha256": "9364d7895d6f38b917a711128e7b391884fb8b8d69a62c7d72a81e95b6e2b948",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\external_plugins\\imessage\\skills\\access\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/external_plugins/imessage/skills/access/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4754,
+      "sha256": "ac994a86aab3a2724651a13a62ee9deae985196c8687a33bb79c4b7898aa5be7",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\external_plugins\\imessage\\skills\\configure\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/external_plugins/imessage/skills/configure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3546,
+      "sha256": "3afdc7e9faa36aa0ba9813dce68509c45014a75b316d366ba44c46ebd8b098aa",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\external_plugins\\telegram\\skills\\access\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/external_plugins/telegram/skills/access/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4463,
+      "sha256": "6c87f59841c55a4a4f1b732c7427959581e47234f1b8c6fd633e4a5256ce6a3c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\external_plugins\\telegram\\skills\\configure\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/external_plugins/telegram/skills/configure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4308,
+      "sha256": "16b06bf2ac5ede250d0c620ce4e6cf3878c9704246b8f52390fde5f280a17f73",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\champion-kit\\skills\\climb\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/champion-kit/skills/climb/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10811,
+      "sha256": "f41d564b1d0355594baee903db9e78a7aa04f71a725ac27302aa219de3f58a80",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\champion-kit\\skills\\faq\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/champion-kit/skills/faq/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 5218,
+      "sha256": "9401d538c0950c04294e0bbd166a039b56c836476ce1b195d41716aad229c6d1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\champion-kit\\skills\\hackathon\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/champion-kit/skills/hackathon/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9858,
+      "sha256": "429be605f2858d6952db0aa140e3b111a678b100805d039add8b5d293b1872a8",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\champion-kit\\skills\\maturity\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/champion-kit/skills/maturity/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 11135,
+      "sha256": "a391bdeb57eda8b832ee24b41786fcf2f99cc89ec432fd06a5021e2b96dd3636",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\champion-kit\\skills\\office-hours\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/champion-kit/skills/office-hours/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 5280,
+      "sha256": "d29d0b3fe3b8370b6671d2fd905681d9edc5e17ee0e0f76c08bf43ce9327e0db",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\champion-kit\\skills\\patterns\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/champion-kit/skills/patterns/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8898,
+      "sha256": "415ccde13f14428525a791b914342c59cb02c7b9beab8e97abc891301e222b5d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\champion-kit\\skills\\routines\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/champion-kit/skills/routines/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8501,
+      "sha256": "98de31ba1a08b81f4874a75e2ee9ec10e8a6eebb11ba3c314890a48571db08ff",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-code-setup\\skills\\claude-automation-recommender\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10995,
+      "sha256": "441c57e26f0931b64dd085deaad9213c4e3efea27d916dd7443cd33c7e338227",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\breakdown-diagnosis\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/breakdown-diagnosis/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 17835,
+      "sha256": "52c2d1d65ee4749ebd4aee3c1944a385eb36db17846882db701b2840fdb40f52",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\breakdown-to-next-report\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/breakdown-to-next-report/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10308,
+      "sha256": "dee6e6f5479804ff710544f0d0fa6ef5dbb7192097e453bffeeb138662d5ef7b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\custom-connector\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/custom-connector/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 23142,
+      "sha256": "4195cfae044e2d97262a823287894efa6146432c5b53062abc9eb55cda1784b8",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\customer-inquiry-intake\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/customer-inquiry-intake/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 21236,
+      "sha256": "38ce2bc232b61fdfb25109a21d3033738682f6f80d35c685c64e15f993dd4142",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\daily-production-report\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/daily-production-report/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 27653,
+      "sha256": "39838cbd9d12635dfba843f2fcc41e49beb411d26f2e6378814fedc70984fd35",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\data-consolidate\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/data-consolidate/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 27373,
+      "sha256": "1aa4ce5933de050d3b8cf1c971efbca810064d562a9c5bc131f51e0b87c1aad5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\design-space-explore\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/design-space-explore/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 11214,
+      "sha256": "f3183c44f68e1222b0b498a872627d7204b64aa5cbc1e2ebc5c6200b6630dc7e",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\inspection-to-capa\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/inspection-to-capa/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9768,
+      "sha256": "e39166dfa08de8544e84afad874b3aedc91a646c6f59d467103912e807d390b3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\morning-plant-pulse\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/morning-plant-pulse/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 21480,
+      "sha256": "e46d6719c01f1dbe9ad3ded9eccb56c391e022447211fdfe3f5818f03c160c79",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\ncr-writeup\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/ncr-writeup/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 21122,
+      "sha256": "a2e496f4d60ad441a829f38bdf2132f3f2c52fba0df9cbd3b26070ec82edf59c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\onboarding\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/onboarding/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 27187,
+      "sha256": "e80a1b18ec2f98e8f5a840d264aac8354b3643425dc954f6782f4795ec75201e",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\quote-build\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/quote-build/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 28688,
+      "sha256": "90a238498807c7e0cff856d86b8d96b8f55013a653f2a886efd26bc1442a0cfd",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\rfq-to-quote\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/rfq-to-quote/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19518,
+      "sha256": "8f4a8247cabd8ab8c9287b0a62e64f12ba225c6f2c78920112932a2f34444df1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\root-cause-capa\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/root-cause-capa/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 22705,
+      "sha256": "49fd42fda8b83d1daec265aeb286d2f69cf3c7c181df1d71754543ac9d026d98",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\supplier-escape-to-alternate-source\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/supplier-escape-to-alternate-source/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9962,
+      "sha256": "021d79bf416a0c11f81390b2044c2cbb3d6425b5f3ad2f8819df75cb2652a119",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\supplier-quote-request\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 23056,
+      "sha256": "197aa3bcdc91f37c6222292bf9bdb94af0ef20de2988ec273faf8ccd4c4682a6",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-for-manufacturing\\skills\\trade-study-report\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-for-manufacturing/skills/trade-study-report/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 11964,
+      "sha256": "26133c5dcdbd06c8cb12a42d0b34f6eb63a2db28c74f274fdd16792a9b1fe0b3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-md-management\\skills\\claude-md-improver\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-md-management/skills/claude-md-improver/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6028,
+      "sha256": "b06c7420be08ca1c7f6d75f7f4709fdb787624a2d363e2f8052216d8c780f85b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\claude-security\\skills\\claude-security\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/claude-security/skills/claude-security/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 5569,
+      "sha256": "58898a55aa8d086460bc4cc9c87e75b6198bf3b7cd55fe1fa231c0d66016480f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\cwc-makers\\skills\\cardputer-buddy\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/cwc-makers/skills/cardputer-buddy/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1887,
+      "sha256": "dae31d1459c8ee7b4a03d04bf55485f4ece04bdd4f5a2650ad39eb3d07d9be10",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\cwc-makers\\skills\\m5-onboard\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/cwc-makers/skills/m5-onboard/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 23913,
+      "sha256": "c6ba88fd06f59a3e902fead2bb863b6834f189672cfcc75248941c23ae39bd2d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\example-plugin\\skills\\example-command\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/example-plugin/skills/example-command/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1226,
+      "sha256": "d561981660827f3818b0daec456ae5b31894f68c22407d8c495a77b3105ba96d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\example-plugin\\skills\\example-skill\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/example-plugin/skills/example-skill/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2725,
+      "sha256": "87d90442621ace039aa3379805f99c3f95bf500e9f7b96f9e7876ac2dcf804f5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\frontend-design\\skills\\frontend-design\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/frontend-design/skills/frontend-design/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9390,
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\hookify\\skills\\writing-rules\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/hookify/skills/writing-rules/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8423,
+      "sha256": "2994b5d3152243b1a1cbf8358e9d7c18f290f31a23920647f31053c3efdf990d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\math-olympiad\\skills\\math-olympiad\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/math-olympiad/skills/math-olympiad/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19961,
+      "sha256": "f697e195d343520f3db551bd4fb44c5120504ee2c47a9cc2016cd57767f23403",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\math-proof\\skills\\siege\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/math-proof/skills/siege/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 75513,
+      "sha256": "f40134d3b418b256656777ad89d1cee93ad9b8a8a1aa84754262752e91d6b542",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\math-proof\\skills\\solo\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/math-proof/skills/solo/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6202,
+      "sha256": "2b6ecb93b01471142f928dd0fa4abd7e35782ed8f1058d498521039564387305",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\mcp-server-dev\\skills\\build-mcp-app\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19391,
+      "sha256": "d2fd94f0096506469ec855c581e48293d35480e58e6405b2bfcdba0486a0c218",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\mcp-server-dev\\skills\\build-mcp-server\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 12084,
+      "sha256": "088cd04be7f03ebbdfd24973cbcbf93c7a2e09117c4bba7b2b06bcc3e0a556f6",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\mcp-server-dev\\skills\\build-mcpb\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7867,
+      "sha256": "6bb90afd0415754e13f353ee5982d13857c14826edbcbdf5f1481fa5563cd56b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\playground\\skills\\playground\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/playground/skills/playground/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3824,
+      "sha256": "521a3d62211e5f47b65ed17b660e001b15cf8d88d058cbf31bc00e889bcb63cc",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\plugin-dev\\skills\\agent-development\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/agent-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 11168,
+      "sha256": "6a2826571320828cc6f8f21ccd8e6eefd2bced62000c8c5e43a712c12e2d83a1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\plugin-dev\\skills\\command-development\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/command-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19233,
+      "sha256": "c55ad02cfe4cbb2a947eea3b1ed5fa1871e722d627c3c6792c3ed87c10c4d7a8",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\plugin-dev\\skills\\hook-development\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/hook-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 16246,
+      "sha256": "f47e2d42f6360294216a859ae0c30b93caafdd2b2e5ffc007489ba4ca447fa5c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\plugin-dev\\skills\\mcp-integration\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 12530,
+      "sha256": "b9319d8e44c8f058c1c4f003168295ab2582567fd6329c8b933409116e938bc6",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\plugin-dev\\skills\\plugin-settings\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/plugin-settings/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 12097,
+      "sha256": "028b955244b937ebc1a5c268a12776b8ceae4cbfb60928fbca927227f4c8851d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\plugin-dev\\skills\\plugin-structure\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/plugin-structure/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 13796,
+      "sha256": "a2dbc1e5502aacb360d0ca74732cdd7be4f6a12a49edf4f2ade4134fbc026247",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\plugin-dev\\skills\\skill-development\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/plugin-dev/skills/skill-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 22825,
+      "sha256": "d51b4e20043b13e462aa86c47ea82d43e216eb292871538127f4b12a54e4944f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\project-artifact\\skills\\project-artifact\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/project-artifact/skills/project-artifact/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 20425,
+      "sha256": "34e13249dba8a066f33c5f723dbb7b9cb6174b80cc490dd866fbfd1736f0577f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\receipts\\skills\\receipts\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/receipts/skills/receipts/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 17254,
+      "sha256": "5b2f407ff40639727310236f4b34986cacd4bf616c07d2e4198846726842e346",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\session-report\\skills\\session-report\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/session-report/skills/session-report/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3149,
+      "sha256": "ef0fbc4259a41b7fd61b517fb1c9a95f02b83ea3c79ba0b3afbeee4942570397",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\plugins\\marketplaces\\claude-plugins-official\\plugins\\skill-creator\\skills\\skill-creator\\SKILL.md",
+      "relative": "plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 33168,
+      "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.claude\\skills\\kwai\\SKILL.md",
+      "relative": "skills/kwai/SKILL.md",
+      "scope": "global-discoverable",
+      "bytes": 3324,
+      "sha256": "1e7720e0a06ee58d5606792c111e1404898ed09924e573ed447064ebb17d3af6",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\AGENTS.md",
+      "relative": "AGENTS.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "instruction"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\browser\\skills\\control-in-app-browser\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/browser/skills/control-in-app-browser/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 13842,
+      "sha256": "157851415c7d55ae4337094cfcc0cdaeb3c60c8ea0b6f7966458a368ae420378",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\chrome\\skills\\control-chrome\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/chrome/skills/control-chrome/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 13345,
+      "sha256": "26bb0a1ec3aa18f1aefdb4aebd033ff5eed7cedee3292dc41f62fbde25ed97f7",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\codex-app-tools\\skills\\desktop-review\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/codex-app-tools/skills/desktop-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1178,
+      "sha256": "b52e4f99951657f1a57a34c5ddb048231fb450c19af33eeffdab647c207bc5e9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\computer-use\\skills\\computer-use\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/computer-use/skills/computer-use/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1497,
+      "sha256": "8211e4b11a19a0dc4f0ace91096c74c5b36037ca4cb2c8988f0f535bb209e951",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\latex\\skills\\latex-compile\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/latex/skills/latex-compile/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1554,
+      "sha256": "bf5e3837bd494edda28d512f653cb5097687aa12d061ea3c16115b56f5b9d1a1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\latex\\skills\\latex-doctor\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/latex/skills/latex-doctor/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1262,
+      "sha256": "f9146d54a36e4fe3262e7a6368c289da985b64d63bd36d6b662d92af87c6e8a6",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\latex\\skills\\texlive-runtime-installer\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/latex/skills/texlive-runtime-installer/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1489,
+      "sha256": "82e904df125642fc2272e1105d74450d6e9cf74e5945b73dace56bab0986b7d0",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled\\plugins\\visualize\\skills\\visualize\\SKILL.md",
+      "relative": ".tmp/bundled-marketplaces/openai-bundled/plugins/visualize/skills/visualize/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 31377,
+      "sha256": "05af0c7753ee8bf5074905570d9cda9f51e1550b90c3ba816228c587c579ca56",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-bundled\\codex-app-tools\\26.1201.41126\\skills\\desktop-review\\SKILL.md",
+      "relative": "plugins/cache/openai-bundled/codex-app-tools/26.1201.41126/skills/desktop-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1178,
+      "sha256": "b52e4f99951657f1a57a34c5ddb048231fb450c19af33eeffdab647c207bc5e9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-bundled\\computer-use\\26.1201.41126\\skills\\computer-use\\SKILL.md",
+      "relative": "plugins/cache/openai-bundled/computer-use/26.1201.41126/skills/computer-use/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1497,
+      "sha256": "8211e4b11a19a0dc4f0ace91096c74c5b36037ca4cb2c8988f0f535bb209e951",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-bundled\\visualize\\1.0.130\\skills\\visualize\\SKILL.md",
+      "relative": "plugins/cache/openai-bundled/visualize/1.0.130/skills/visualize/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 31377,
+      "sha256": "05af0c7753ee8bf5074905570d9cda9f51e1550b90c3ba816228c587c579ca56",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-analytics-dashboard\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-analytics-dashboard/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1497,
+      "sha256": "cf5360fd8b197673bb237c52c603c97fa319c875c3dfa2cd8efff52d4422f513",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-business-review\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-business-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1475,
+      "sha256": "27721fc1d67d1b41949caa75ac8f94f81952ff124406878af6524047929e60d2",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-design-report\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-design-report/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1437,
+      "sha256": "563722f53854e606f8a9f87e37e72d7ef70a22d46d5836b8e4d6abfb1b79e9e0",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-experiment-analysis\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-experiment-analysis/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1456,
+      "sha256": "0b05effc47df0a14f8e0c3e3597e6722224747435546385d38a2cae279bd20b9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-financial-budget\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-financial-budget/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1486,
+      "sha256": "c0b6b7a62a15597aaf2b1ec679e21da48f533b756127f0aef957cdfe9f3da738",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-investment-committee-memo\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-investment-committee-memo/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1496,
+      "sha256": "68abd08cfe5e073e3c446a3f675f44c5bf98f57434dba679e8acd8a763379a8b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-legal-memorandum\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-legal-memorandum/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1434,
+      "sha256": "51fb9d21baf6119c4ccb1903638a6bac0e859210de63460fffa7025d52e997e0",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-market-trends-report\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-market-trends-report/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1498,
+      "sha256": "d58d019b89cb6f292ac3ab991d561489eef477ff53ce05fb024a0c936f5af26a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-minimal-letterhead\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-minimal-letterhead/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1470,
+      "sha256": "880ef094d4d0c89a7bde5ce9bbe4086625c186651e9e6efc8ba8bdd7cc77f9d5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-operating-calendar\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-operating-calendar/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1500,
+      "sha256": "33bb660791a0b9a21628a42c34934932220203b6aabd84e98cb1b45327d0384c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-operating-review\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-operating-review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1483,
+      "sha256": "6d63c5cd025ffe936e7bab5db3023672bbaec26af55c2bb8b057d38c202c9c32",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-project-kickoff\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-project-kickoff/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1463,
+      "sha256": "aa893ebd89e7c8d1db4261d01cc2b1add35d78d00785871ccaaa5fc8db783ec9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-project-tracker\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-project-tracker/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1484,
+      "sha256": "d97d5be20189b7f53dd269b6e1c5f694eaf53e5a72f6559fcb1578911b7cda82",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-sales-pipeline\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-sales-pipeline/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1482,
+      "sha256": "15cfeeedf440021f16ed3f3ad8c7c1ef6d48898b9447741e223d2fb41cfc9800",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-simple-dark-mode\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-simple-dark-mode/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1478,
+      "sha256": "b7c8d0c05f75878b9bc21e56a57c41ec1aa29700aca0a24822be0f9f1bd53207",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-simple-light-mode\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-simple-light-mode/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1487,
+      "sha256": "7c68430c6cf57b55b457d4735dbd1a46b889bef135a32222902dd0848b6e1752",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-strategy-memorandum\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-strategy-memorandum/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1446,
+      "sha256": "51d7882ac94e8e57b323394825728c33925af878806e37277217c2dc12a912e5",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-system-design\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-system-design/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1445,
+      "sha256": "87f7b7ed1b0d8410f5e5971cd7f7db9a4165e2f37069e97e52dbfb469b75a57c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-team-alignment\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-team-alignment/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1473,
+      "sha256": "26d7cafdcd1899a937b325c5d02ac57c162d45002153be33a934d35f81eb6110",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-three-statement-forecast\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/openai-templates/0.1.1/skills/artifact-template-three-statement-forecast/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 1552,
+      "sha256": "74f4a5cccec0107b861548b157e04c51d9b58ec13a990c86394b4c529b8ecf41",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\pages\\0.1.42\\skills\\maintain-space\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/pages/0.1.42/skills/maintain-space/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7933,
+      "sha256": "02b1e3f9db5832c88658bf148a1d4403fcb79b004f37a88652eadb9a2b10d506",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\pages\\0.1.42\\skills\\manage-schedules\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/pages/0.1.42/skills/manage-schedules/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8106,
+      "sha256": "1890e50928c3c0832cae351e4467dcd730895bc63df149fdf4eb0bb575dd58c3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\pages\\0.1.42\\skills\\organize-space\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/pages/0.1.42/skills/organize-space/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8959,
+      "sha256": "fe553fb15809c972ae528d64917489e958f8cbf9432629caa79fd6da6b207da4",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\pages\\0.1.42\\skills\\page-comments\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/pages/0.1.42/skills/page-comments/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3399,
+      "sha256": "fc2025e5cdee08a50429143e3fd34a7437ba7172a02b52b1c13d1148316f1f5a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\pages\\0.1.42\\skills\\write-page\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/pages/0.1.42/skills/write-page/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3386,
+      "sha256": "89fe64cae314d6866d336e1ac5a0330570676c37d7ca38350ade7a9a5ea0f064",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\plugin-management\\0.1.0\\skills\\plugin-management\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/plugin-management/0.1.0/skills/plugin-management/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2983,
+      "sha256": "653841cc21205269f08b0ce135891e1518dac616a766bcfb0b57d788d3f68b10",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\iris-development\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/iris-development/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4342,
+      "sha256": "add5ed1a9c6b86d5951a516634d321463509143fea65319427a99c6e0ad29ed9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\redis-clustering\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/redis-clustering/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4086,
+      "sha256": "59f25bc76cf3fe5a0dfe6d8632353a519bb90d5254074499254a5a9efca27c25",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\redis-connections\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/redis-connections/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 5074,
+      "sha256": "29ccc0a1dca4a51ea5820fa387e5991626ada6f1a7b978ae9b79246c90838492",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\redis-core\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/redis-core/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2989,
+      "sha256": "408fc65ac293aee207dc2b5edd95cccbc8d8fb915e7c92ed139797ee686ef958",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\redis-observability\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/redis-observability/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3595,
+      "sha256": "4a8c56256c6e139e2b147bf3b91f610b6f7906a47e12b82641f15bae25d29247",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\redis-search\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/redis-search/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 11396,
+      "sha256": "994b4eed4ff6fc5c974ce45b8b6c3fcd07c9965d2d788e7a80a517c2baf2d6a0",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\redis-security\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/redis-security/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3632,
+      "sha256": "27fbd70933294c646d363f5744b9ae549fdcaa46ea49f716ba1fd32700581235",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\redis-development\\1.4.0\\skills\\redis-semantic-cache\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/redis-development/1.4.0/skills/redis-semantic-cache/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4051,
+      "sha256": "9ba4d5121ec343620435171175de2ae90fffa5ab3e4d8168dbe15e49a6097e7f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\sites\\1.1.7\\skills\\sites\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/sites/1.1.7/skills/sites/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 13743,
+      "sha256": "b3b6c890c559c422387882e8b2324487b2dc179d9881b933c63043ef1eea1ed1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\sites\\1.1.7\\skills\\sites-remix\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/sites/1.1.7/skills/sites-remix/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7348,
+      "sha256": "34a249750d98e38f676fa391819593ab5c14e5f46f9137832a8c49180d47022d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\visualize\\1.0.109\\skills\\visualize\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/visualize/1.0.109/skills/visualize/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 31059,
+      "sha256": "4a24dd004e9a255b96ef03bfc854e0f0f74a0d8d9e7166b0f880658b47d8e7bb",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\work-pets\\0.1.6\\skills\\create-pet\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/create-pet/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 17353,
+      "sha256": "841354fb8116f8fdfd3b643b30828f5180196c594d3fed9b669b948b88892af1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\work-pets\\0.1.6\\skills\\pets\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/pets/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3552,
+      "sha256": "1bf5d45fd6a6390aab777229293fb05cef7cf898aac882f8955e40c378e52fcd",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\work-pets\\0.1.6\\skills\\update-pet\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/update-pet/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4272,
+      "sha256": "c63c98d67b6ad781a72a8f9837ba1fb5e2d2a8054a2562e4025890a97d8a0e67",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-curated-remote\\write-like-me\\0.1.1\\skills\\write-like-me\\SKILL.md",
+      "relative": "plugins/cache/openai-curated-remote/write-like-me/0.1.1/skills/write-like-me/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6835,
+      "sha256": "ae77e51569f882af3af99a4817d3745969e182342292bfa6dd6917bf9d4de475",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1207.11428\\skills\\documents\\SKILL.md",
+      "relative": "plugins/cache/openai-primary-runtime/documents/26.1207.11428/skills/documents/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 14746,
+      "sha256": "d5c69a5e95a48264a4f610aed5f59fbfa733f66ce4067d3d7db1555c7addeef7",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-primary-runtime\\pdf\\26.1207.11428\\skills\\pdf\\SKILL.md",
+      "relative": "plugins/cache/openai-primary-runtime/pdf/26.1207.11428/skills/pdf/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8749,
+      "sha256": "96663ed757e9572fb408fec9c0a88281ae131a0c991d4e5543d7fa6a2d9f578b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-primary-runtime\\presentations\\26.1207.11428\\skills\\presentations\\SKILL.md",
+      "relative": "plugins/cache/openai-primary-runtime/presentations/26.1207.11428/skills/presentations/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 40860,
+      "sha256": "31064a1d79d62528daf6e62e8772b7498b6280c908ff5f9bfa6c5dd04ae6ead8",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-primary-runtime\\spreadsheets\\26.1207.11428\\skills\\excel-live-control\\SKILL.md",
+      "relative": "plugins/cache/openai-primary-runtime/spreadsheets/26.1207.11428/skills/excel-live-control/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 72454,
+      "sha256": "55335802aeb641f8819f0020d4fa172b069376aaa00ab7934f3426d8a121509a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-primary-runtime\\spreadsheets\\26.1207.11428\\skills\\spreadsheets\\SKILL.md",
+      "relative": "plugins/cache/openai-primary-runtime/spreadsheets/26.1207.11428/skills/spreadsheets/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 39776,
+      "sha256": "30546d47e983ed3b204ab5d5ab5e8f31bf6582141540b8d3854acd89c87d562b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\plugins\\cache\\openai-primary-runtime\\template-creator\\26.1207.11428\\skills\\template-creator\\SKILL.md",
+      "relative": "plugins/cache/openai-primary-runtime/template-creator/26.1207.11428/skills/template-creator/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19242,
+      "sha256": "244bfef01d3e17c6013952ccf34621a90ddfee9c7828058245c3c46f51114944",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\.system\\create-statusline\\SKILL.md",
+      "relative": "skills/.system/create-statusline/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6021,
+      "sha256": "2a4adc5c110c310752a8a51c26d6cd870816105041490af9aa043b85cea851a7",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\.system\\imagegen\\SKILL.md",
+      "relative": "skills/.system/imagegen/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 19516,
+      "sha256": "706d4d96e1d5c9e6023fe3ccabba1bb34b364024d344fd25b8515ec7d28fe3c4",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\.system\\openai-docs\\SKILL.md",
+      "relative": "skills/.system/openai-docs/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3086,
+      "sha256": "d80a1ef9a4e38c0ec62f6294ef5be57670905413508a6f20b860e136d1ccbb82",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\.system\\review-agent\\SKILL.md",
+      "relative": "skills/.system/review-agent/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2718,
+      "sha256": "bb46315f6bc4b7051c05f807d19b1689b20418ac6c42590406d805c10fa2fd1a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\.system\\skill-creator\\SKILL.md",
+      "relative": "skills/.system/skill-creator/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 15540,
+      "sha256": "cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fcec808e81b21288",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\.system\\skill-installer\\SKILL.md",
+      "relative": "skills/.system/skill-installer/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3425,
+      "sha256": "2892d8b2fb11631132118f340aed80ae17e59d5a571fc2c4f4a4a7e73f139d52",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\agent-interview-coach\\SKILL.md",
+      "relative": "skills/agent-interview-coach/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8120,
+      "sha256": "70d45acaea8e36bd5c58754bda45dfb342684143cc60fb86eee7a7a9aef44aa1",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\hatch-pet\\SKILL.md",
+      "relative": "skills/hatch-pet/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 86445,
+      "sha256": "ac22ec3cbabc95ba03ee3d7cf43a1209fcd139d56c69d35b10c57b9b5f794da0",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\kwai\\SKILL.md",
+      "relative": "skills/kwai/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3324,
+      "sha256": "1e7720e0a06ee58d5606792c111e1404898ed09924e573ed447064ebb17d3af6",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.codex\\skills\\ui-ux-pro-max\\SKILL.md",
+      "relative": "skills/ui-ux-pro-max/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 18121,
+      "sha256": "1bf284529a15d6ba4c4f36ae64a205b1330d2f01089148bef00351887f2b9f5c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\cross-platform-paths\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/cross-platform-paths/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6009,
+      "sha256": "27c203b940ba8427ffa77de1d8b66c53248adaa19d89e751900baffe22c8c458",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\debug-failing-test\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/debug-failing-test/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3121,
+      "sha256": "8ec1c7753273771c8abea6e541c500401c1f111963eba25618a87dd6206776c7",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\generate-snapshot\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/generate-snapshot/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4312,
+      "sha256": "b0e4b3f7f8e71a38531bcfb59eb25d30d063e0cef3b00016bc43cb303b188785",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\python-manager-discovery\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/python-manager-discovery/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10685,
+      "sha256": "7a8182a7307f1954a902b92a62a8334e67ff70309d0db8abdcdb5b5346c78c08",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\run-e2e-tests\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/run-e2e-tests/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4648,
+      "sha256": "0110b0fc0e728bebb3f5e7e1ca40e7cff8bc590643ea52f8f37bcc0fcfb4975f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\run-integration-tests\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/run-integration-tests/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4302,
+      "sha256": "bec6d2552208f7eb5a0cf1f8c149e51386a1bf3a6cc6a82295169c7290f4e8d2",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\run-pre-commit-checks\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/run-pre-commit-checks/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3604,
+      "sha256": "131cb9f0cb1c8b25a048109936a2cf4a174e4d26fcbc1c531da05b7baa22a69a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\run-smoke-tests\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/run-smoke-tests/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4724,
+      "sha256": "33f65a6fb965b7f8f1943760dc6003b46321ad9bc48700212662fdc32b975dfa",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.42.0-universal\\.github\\skills\\settings-precedence\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.42.0-universal/.github/skills/settings-precedence/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8702,
+      "sha256": "8e9dfafc57a6b26a60eddb094ef6bc068dbd4ea5f946b1e2986af7cf9ee42f1b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\cross-platform-paths\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/cross-platform-paths/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6009,
+      "sha256": "27c203b940ba8427ffa77de1d8b66c53248adaa19d89e751900baffe22c8c458",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\debug-failing-test\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/debug-failing-test/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3121,
+      "sha256": "8ec1c7753273771c8abea6e541c500401c1f111963eba25618a87dd6206776c7",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\generate-snapshot\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/generate-snapshot/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4312,
+      "sha256": "b0e4b3f7f8e71a38531bcfb59eb25d30d063e0cef3b00016bc43cb303b188785",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\python-manager-discovery\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/python-manager-discovery/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10685,
+      "sha256": "7a8182a7307f1954a902b92a62a8334e67ff70309d0db8abdcdb5b5346c78c08",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\run-e2e-tests\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/run-e2e-tests/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4648,
+      "sha256": "0110b0fc0e728bebb3f5e7e1ca40e7cff8bc590643ea52f8f37bcc0fcfb4975f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\run-integration-tests\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/run-integration-tests/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4302,
+      "sha256": "bec6d2552208f7eb5a0cf1f8c149e51386a1bf3a6cc6a82295169c7290f4e8d2",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\run-pre-commit-checks\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/run-pre-commit-checks/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3604,
+      "sha256": "131cb9f0cb1c8b25a048109936a2cf4a174e4d26fcbc1c531da05b7baa22a69a",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\run-smoke-tests\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/run-smoke-tests/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4724,
+      "sha256": "33f65a6fb965b7f8f1943760dc6003b46321ad9bc48700212662fdc32b975dfa",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\extensions\\ms-python.vscode-python-envs-1.44.0-universal\\.github\\skills\\settings-precedence\\SKILL.md",
+      "relative": "extensions/ms-python.vscode-python-envs-1.44.0-universal/.github/skills/settings-precedence/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8702,
+      "sha256": "8e9dfafc57a6b26a60eddb094ef6bc068dbd4ea5f946b1e2986af7cf9ee42f1b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\.kits\\cursor-pages\\canvas\\SKILL.md",
+      "relative": "skills-cursor/.kits/cursor-pages/canvas/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9304,
+      "sha256": "24fd70b47c334204d1916c0d8cae4a40295e7de6983023292912b41e31a85970",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\agent-sdk-create-agent\\SKILL.md",
+      "relative": "skills-cursor/agent-sdk-create-agent/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10871,
+      "sha256": "e799c3680b82818dfa9ee618ac9190480e7bad4ea01d3401e6dd7a78dacf459d",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\automate\\SKILL.md",
+      "relative": "skills-cursor/automate/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 36563,
+      "sha256": "ee464f706bef17f4e9371b959d7e43ad07ad1ee318d6dc6a7f20a56608b0852e",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\autopilot\\SKILL.md",
+      "relative": "skills-cursor/autopilot/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 5814,
+      "sha256": "a160612558170cd61939bb64fdb4c9929190c84bfb8e12df95072f7d3986d681",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\canvas\\SKILL.md",
+      "relative": "skills-cursor/canvas/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9304,
+      "sha256": "24fd70b47c334204d1916c0d8cae4a40295e7de6983023292912b41e31a85970",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\create-hook\\SKILL.md",
+      "relative": "skills-cursor/create-hook/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 9192,
+      "sha256": "28bfa0c6cd13fa0167c72512fca0da2c6fc24b6eea67c5307bf1ef2bedca61a6",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\create-rule\\SKILL.md",
+      "relative": "skills-cursor/create-rule/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3636,
+      "sha256": "fe8499dfe93edbf8306df70498a7ea3572e0c8b340607137cbc836051520263c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\create-skill\\SKILL.md",
+      "relative": "skills-cursor/create-skill/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 15034,
+      "sha256": "255a3d3be7bac8984a13279f754f091a1de6f72c82bdf73e6b3c868e77e7ee82",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\create-subagent\\SKILL.md",
+      "relative": "skills-cursor/create-subagent/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7192,
+      "sha256": "321f62f9a898ae528081cd2c8219a8cc79ed2388e4e004a5336a93069522a97c",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\deploy-with-vercel\\SKILL.md",
+      "relative": "skills-cursor/deploy-with-vercel/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 8069,
+      "sha256": "d764bd6b336a3c721810b3ea057996f4301fea0d05ac0baf8ab1cbeedd9daaa3",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\goal\\SKILL.md",
+      "relative": "skills-cursor/goal/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 5017,
+      "sha256": "95d2b1b1fbf9803f78b4d21e1b9ae4ed569f1581b7f07797f96aa751762b55a9",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\loop\\SKILL.md",
+      "relative": "skills-cursor/loop/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7602,
+      "sha256": "fa195d01ca95def6f8e6ca1902d35470d153b49472ba4e60ea5224485f192a05",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\migrate-to-skills\\SKILL.md",
+      "relative": "skills-cursor/migrate-to-skills/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6439,
+      "sha256": "78c0483cc96ea3dc833f344ed928d425aff0c64cfcb02759fe5efe4a913a5b6b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\new-repo\\SKILL.md",
+      "relative": "skills-cursor/new-repo/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2825,
+      "sha256": "2d08d7daea091b8877cfe1e3b6af7097cacdc141807cb90c05c1fe939541ba3b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\onboard\\SKILL.md",
+      "relative": "skills-cursor/onboard/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 12237,
+      "sha256": "ad68425f9ae8124b829d839a68cd8d0f9f519e83d651b4ab9986cb092f66fb3b",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\origin\\SKILL.md",
+      "relative": "skills-cursor/origin/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3695,
+      "sha256": "e1a94b578183e3ae0f8b1f874fcea9694d3b14d341c04981c022180bcadb7f38",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\rename-chat\\SKILL.md",
+      "relative": "skills-cursor/rename-chat/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 793,
+      "sha256": "618b6d42cacec9b77ebadc5ca0f564f42e1e592499b01cfc22595a608f3ceb31",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\review\\SKILL.md",
+      "relative": "skills-cursor/review/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 587,
+      "sha256": "bd00601823f73cce6a20acc3996e7d2ea3c2a366143da12eafd0d94b98d88ece",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\review-bugbot\\SKILL.md",
+      "relative": "skills-cursor/review-bugbot/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 6744,
+      "sha256": "11c792211e4d76116804ea5d9e870840c35ef323131eb91ebe0c08464df28e76",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\review-security\\SKILL.md",
+      "relative": "skills-cursor/review-security/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3947,
+      "sha256": "1cb1e2901206f88b434d858e70161d6ad8723087ec325bcb14016779ec2a2e56",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\sdk\\SKILL.md",
+      "relative": "skills-cursor/sdk/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 22782,
+      "sha256": "611871d845b2fc446558fe6c6a25232257090773c45710c7f9b325af2c3e07f8",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\share\\SKILL.md",
+      "relative": "skills-cursor/share/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 3740,
+      "sha256": "c334e042588946c1cbf7e4bae6626c45dd24bed191583aff06d50e8ba8b19acd",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\shell\\SKILL.md",
+      "relative": "skills-cursor/shell/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 867,
+      "sha256": "b354ce28c70af1d5c05bb6bf070a1823fadd470530993ab271a1cfcbe57ad4fe",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\split-to-prs\\SKILL.md",
+      "relative": "skills-cursor/split-to-prs/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 2228,
+      "sha256": "796eb4bf3fd9a3cdde51a39979d14aed86f81aa3fd2c77bfeb33c0cc4456dd2f",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\statusline\\SKILL.md",
+      "relative": "skills-cursor/statusline/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 7233,
+      "sha256": "71119e1dfae1817f3091c6db07c67ce3c733215f77deed54032e39919b4364a4",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\update-cli-config\\SKILL.md",
+      "relative": "skills-cursor/update-cli-config/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4715,
+      "sha256": "9b35e043987a9ca39b086bc0bff2618ed777adfb2735e879a2b4570a1ecd7133",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\update-cursor-settings\\SKILL.md",
+      "relative": "skills-cursor/update-cursor-settings/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 4329,
+      "sha256": "9a759626149481a225f0135cfceb1baefa1ca51da9d83c023aff043f6b767872",
+      "kind": "skill"
+    },
+    {
+      "path": "C:\\Users\\Administrator\\.cursor\\skills-cursor\\visualize\\SKILL.md",
+      "relative": "skills-cursor/visualize/SKILL.md",
+      "scope": "other-tool-or-bundled",
+      "bytes": 10758,
+      "sha256": "89739c7bb304653f96517e9ccb8c65bad3189d002d81dc33112d66e18bafc6ed",
+      "kind": "skill"
+    },
+    {
+      "path": "skill://opencode/SKILL.md",
+      "relative": "skill://opencode/SKILL.md",
+      "scope": "builtin-discoverable",
+      "bytes": 6937,
+      "kind": "skill",
+      "id": "opencode"
+    },
+    {
+      "path": "skill://report/SKILL.md",
+      "relative": "skill://report/SKILL.md",
+      "scope": "builtin-discoverable",
+      "bytes": 6332,
+      "kind": "skill",
+      "id": "report"
+    },
+    {
+      "path": "skill://browser/SKILL.md",
+      "relative": "skill://browser/SKILL.md",
+      "scope": "builtin-discoverable",
+      "bytes": 16750,
+      "kind": "skill",
+      "id": "browser"
+    }
+  ]
+}

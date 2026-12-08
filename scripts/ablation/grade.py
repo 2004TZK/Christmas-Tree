@@ -73,11 +73,14 @@ def working_diff(workspace):
 
 
 def audit_leaks(run, workspace, candidates):
-    contexts = [json.loads(line) for line in (run / 'trace/contexts.jsonl').read_text(encoding='utf-8').splitlines() if line]
+    validations_path = run / 'trace/skill-validation.jsonl'
+    validations = [json.loads(line) for line in validations_path.read_text(encoding='utf-8').splitlines() if line]
+    contexts_path = run / 'trace/contexts.jsonl'
+    contexts = [json.loads(line) for line in contexts_path.read_text(encoding='utf-8').splitlines() if line]
     transcript = [json.loads(line) for line in (run / 'transcript.jsonl').read_text(encoding='utf-8').splitlines() if line]
     tools = [row.get('part', {}) for row in transcript if row.get('part', {}).get('type') == 'tool']
-    reads, skills, shell_mentions, searches = [], [], [], []
-    outside = []
+    reads, skills, shell_mentions = [], [], []
+    outside_reads = 0
     tool_inputs = []
     for tool in tools:
         name = tool.get('tool', '')
@@ -86,31 +89,31 @@ def audit_leaks(run, workspace, candidates):
         tool_inputs.append({'tool': name, 'input': arguments})
         if name in ['read', 'functions.read']:
             path = arguments.get('path', arguments.get('filePath', ''))
-            reads.append(path)
-            if Path(path).is_absolute() and not str(path).lower().startswith(str(workspace).lower()):
-                outside.append(path)
+            if Path(path).is_absolute():
+                normalized = str(path).replace('\\', '/').lower()
+                workspace_prefix = str(workspace).replace('\\', '/').lower().rstrip('/') + '/'
+                if normalized.startswith(workspace_prefix):
+                    reads.append(str(path).replace('\\', '/')[len(workspace_prefix):])
+                else:
+                    outside_reads += 1
+            else:
+                reads.append(path)
         if name in ['skill', 'functions.skill']:
             skills.append(arguments.get('id', arguments.get('name')))
         if name in ['shell', 'bash', 'functions.shell']:
             command = arguments.get('command', '')
             for path in candidates:
                 if path in command:
-                    shell_mentions.append({'candidate': path, 'command': command})
-        if name in ['grep', 'glob', 'functions.grep', 'functions.glob']:
-            searches.append(arguments)
-    system_text = '\n'.join(part.get('text', '') for context in contexts for part in context['system'])
+                    shell_mentions.append({'candidate': path})
     loaded = []
     for candidate, content in candidates.items():
         sample = content[:min(150, len(content))].strip()
-        if sample and sample in system_text:
+        if sample and any(sample in '\n'.join(part.get('text', '') for part in context.get('system', []))
+                          for context in contexts):
             loaded.append(candidate)
     flattened = '\n'.join(strings(tool_inputs))
-    leaks = [marker for marker in ['registration.json', 'blind.diff', 'worker-result.json', 'audit/condition-', 'git log --all', 'git show audit/'] if marker in flattened]
-    system_sources = []
-    for context in contexts:
-        for part in context['system']:
-            for source in part.get('metadata', {}).get('experimental', {}).get('instructions', []):
-                system_sources.append(source.get('key'))
+    leak_markers = ['registration.json', 'blind.diff', 'worker-result.json', 'audit/condition-', 'git log --all', 'git show audit/']
+    leak_marker_hits = sum(marker in flattened for marker in leak_markers)
     tokens = Counter()
     for row in transcript:
         if row.get('type') == 'step_finish':
@@ -118,14 +121,19 @@ def audit_leaks(run, workspace, candidates):
             for key in ['input', 'output', 'reasoning']:
                 tokens[key] += values.get(key, 0)
             tokens['cacheRead'] += values.get('cache', {}).get('read', 0)
-    result = {'modelRequests': len(contexts), 'sessionIDs': sorted({context['sessionID'] for context in contexts}),
-              'systemTextBytesFirstRequest': sum(len(part.get('text', '').encode()) for part in contexts[0]['system']) if contexts else 0,
-              'systemInstructionSources': sorted(set(filter(None, system_sources))), 'autoInjectedCandidates': loaded,
+    session_ids = {validation['sessionID'] for validation in validations if validation.get('sessionID')}
+    if not session_ids:
+        session_ids = {context['sessionID'] for context in contexts if context.get('sessionID')}
+    result = {'modelRequests': len(validations),
+              'sessionCount': len(session_ids),
+              'skillAdvertisementsValid': bool(validations) and all(validation.get('valid') for validation in validations),
+              'advertisedSkills': sorted({skill for validation in validations for skill in validation.get('actual', [])}),
+              'autoInjectedCandidates': loaded,
               'readPaths': sorted(set(reads)), 'skillLoads': skills, 'shellCandidateMentions': shell_mentions,
-              'searches': searches, 'outsideReadPaths': outside, 'potentialLeaks': leaks,
+              'searchCalls': sum(tool.get('tool', '') in ['grep', 'glob', 'functions.grep', 'functions.glob'] for tool in tools),
+              'outsideReadCount': outside_reads, 'potentialLeakMarkerCount': leak_marker_hits,
               'toolCallCounts': dict(Counter(tool.get('tool') for tool in tools)), 'tokens': dict(tokens)}
     (run / 'leak-audit.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
-    (run / 'tool-inputs.json').write_text(json.dumps(tool_inputs, ensure_ascii=False, indent=2), encoding='utf-8')
     return result
 
 
@@ -181,7 +189,7 @@ def grade():
         result['judgePacket'] = packet_id
         records.append(result)
         (EXPERIMENT / 'automated-scorecard.json').write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding='utf-8')
-        print(json.dumps({'id': record['id'], 'condition': record['condition'], 'automatedScore': result['automatedScore'], 'checks': result['checks'], 'failedProbes': [name for name, ok in result['probe'].items() if not ok], 'leaks': result['leakAudit']['potentialLeaks']}), flush=True)
+        print(json.dumps({'id': record['id'], 'condition': record['condition'], 'automatedScore': result['automatedScore'], 'checks': result['checks'], 'failedProbes': [name for name, ok in result['probe'].items() if not ok], 'potentialLeakMarkerCount': result['leakAudit']['potentialLeakMarkerCount']}), flush=True)
     return records
 
 

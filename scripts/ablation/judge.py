@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
@@ -11,7 +12,7 @@ from runtime import call, SCRATCH
 ROOT = Path(__file__).resolve().parents[2]
 EXPERIMENT = SCRATCH / 'experiment-v2'
 OBSERVER = Path(__file__).with_name('observer')
-MODEL = 'xingchiapi/gpt-6.1-sol'
+MODEL = os.environ.get('ABLATION_INDEPENDENT_JUDGE_MODEL', '')
 
 
 def packet_prompt(packet):
@@ -46,6 +47,11 @@ def main():
     if not source.exists():
         raise RuntimeError('Run scripts/ablation/grade.py first')
     scorecard = json.loads(source.read_text(encoding='utf-8'))
+    registration = json.loads((EXPERIMENT / 'registration.json').read_text(encoding='utf-8'))
+    if not MODEL:
+        raise RuntimeError('Set ABLATION_INDEPENDENT_JUDGE_MODEL to a usable model distinct from the worker model')
+    if MODEL == registration['model']:
+        raise RuntimeError('The blinded judge model must differ from the registered worker model')
     packets = EXPERIMENT / 'judge-packets'
     outputs = []
     for item in scorecard:
