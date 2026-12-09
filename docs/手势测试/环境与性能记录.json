@@ -1,6 +1,6 @@
 {
   "status": "pending-real-camera-visible-window-measurement",
-  "parameterVersion": "p0-2026-12-08.7",
+  "parameterVersion": "p0-2026-12-09.9",
   "dependency": "@mediapipe/tasks-vision@0.10.32",
   "model": "hand_landmarker/float16/1",
   "cpu": "AMD Ryzen 7 7840H with Radeon 780M Graphics (8 cores, 16 logical processors)",

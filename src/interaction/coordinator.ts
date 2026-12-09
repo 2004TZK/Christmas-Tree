@@ -6,9 +6,7 @@ export interface GestureScene {
   readonly state: SceneState;
   readonly canBrowse: boolean;
   getPhoto(id: string): unknown;
-  hoverAt(x: number, y: number): void;
-  pickPhoto(x: number, y: number): string | null;
-  clearPointer(): void;
+  readonly photoIds: readonly string[];
   focusPhoto(id: string): void;
   returnPhoto(): void;
   setLayout(layout: LayoutMode): void;
@@ -26,7 +24,6 @@ export class InputCoordinator {
   private neutralSince: number | null = null;
   private focus: { session: number; id: string } | null = null;
   private pauses = new Set<string>();
-  private pointerOwned = false;
   onInterrupt: () => void = () => {};
 
   constructor(readonly scene: GestureScene) {}
@@ -45,8 +42,6 @@ export class InputCoordinator {
       manualPauseRemainingMs: Math.max(0, this.manualUntil - now), needsNeutral: this.needsNeutral };
   }
 
-  get ownsPointer() { return this.pointerOwned || this.pauses.size > 0; }
-
   setActive(active: boolean) {
     this.active = active;
     if (!active) this.invalidate(true);
@@ -60,7 +55,7 @@ export class InputCoordinator {
 
   manual(now: number, behavior: 'adopt' | 'end' = 'adopt') {
     if (!this.active) return;
-    const transfer = !this.needsNeutral || Boolean(this.gestureFocus) || this.ownsPointer;
+    const transfer = !this.needsNeutral || Boolean(this.gestureFocus) || this.pauses.size > 0;
     if (behavior === 'end') this.releaseOwned();
     this.focus = null;
     this.manualUntil = now + C.manualPauseMs;
@@ -86,11 +81,7 @@ export class InputCoordinator {
 
   clearFeedback() {
     this.pauses.clear(); this.scene.setRotationPaused(false);
-    if (this.pointerOwned) this.scene.clearPointer();
-    this.pointerOwned = false;
   }
-
-  hoverAt(x: number, y: number) { this.pointerOwned = true; this.scene.hoverAt(x, y); }
 
   pause(reason: string, paused: boolean) {
     if (paused) this.pauses.add(reason); else this.pauses.delete(reason);

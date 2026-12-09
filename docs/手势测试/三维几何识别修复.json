@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-09",
+  "parameterVersion": "p0-2026-12-09.8",
+  "request": "Improve gesture recognition accuracy",
+  "changes": [
+    "Use x*width, y*height and relative z*width for palm scale, fingertip separation, finger reach, thumb spread and image-skeleton joint angles",
+    "Keep projected palm size as the visibility guard so estimated depth cannot validate a tiny projected hand",
+    "Validate relative world bone lengths before using world joint angles; fall back to the valid image skeleton for collapsed, stretched or non-finite world data",
+    "Reject corrupt image depth, non-finite frame dimensions and invalid bones before producing gesture evidence",
+    "Include angleSource and projectedPinchRatio in bounded local diagnostics for comparison with the three-dimensional pinchRatio"
+  ],
+  "reproducedOnPreviousImplementation": [
+    { "sample": "OPEN yaw=-60 pitch=-45 roll=-90, 640x480, image angles", "previous": "POINT", "current": "OPEN" },
+    { "sample": "Thumb and index tips overlap in the image but differ in relative depth by 0.65 palm scales", "previous": "PINCH; opens an already confirmed photo", "current": "Not PINCH; no focus command" },
+    { "sample": "Collapsed world index bone with a valid open image skeleton", "previous": "UNKNOWN", "current": "OPEN using image angles" },
+    { "sample": "Image index fingertip z=10", "previous": "OPEN", "current": "Rejected geometry" }
+  ],
+  "syntheticRotationMatrix": {
+    "poses": ["OPEN", "FIST", "POINT", "PINCH"],
+    "yawDegrees": [-60, -30, 0, 30, 60],
+    "pitchDegrees": [-45, 0, 45],
+    "rollDegrees": [-90, 0, 90],
+    "inputSizes": [[640, 480], [480, 360], [960, 540]],
+    "handedness": ["Right", "Left mirrored"],
+    "angleSources": ["image", "world"],
+    "cases": 2160,
+    "passed": 2160,
+    "fixture": "tests/helpers/gesture-samples.ts: rotatedHandSample",
+    "test": "tests/gesture-geometry.test.ts"
+  },
+  "validation": {
+    "newNodeCases": 6,
+    "newNodeCasesFailedOnPreviousImplementation": 6,
+    "node": { "passed": 56, "failed": 0, "todo": 2, "command": "npm test" },
+    "typecheck": "passed",
+    "lint": "passed",
+    "chromeFull": { "status": "passed", "tests": 27, "failed": 0, "command": "npm run test:browser", "durationMinutesApprox": 4.9 },
+    "nodeWorkflows": ["Tilted open/fist layouts", "Tilted point, confirmed candidate, pinch and release", "Projected tip overlap rejects focus; a subsequent actual pinch focuses the original candidate"],
+    "browserInput": "Synthetic hands for gesture decisions, fake camera for local model and worker lifecycle; no real camera opened"
+  },
+  "acceptanceBoundary": "Synthetic input assumes usable relative depth. These checks establish geometric invariance and interaction regression, not model depth accuracy under occlusion, real-camera recognition rates, cross-person acceptance or visible performance. Real-camera retest remains pending."
+}

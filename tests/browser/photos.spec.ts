@@ -143,7 +143,9 @@ test('invalid, cancelled and over-limit imports preserve an operable album', asy
   await page.locator('#restore-examples').click();
   await imported(page, 12);
   await page.reload();
-  await expect(page.locator('#app')).toHaveAttribute('data-ready', 'true');
+  // Reload creates a fresh renderer; software shader compilation can exceed
+  // the ordinary 5s interaction assertion without an application error.
+  await expect(page.locator('#app')).toHaveAttribute('data-ready', 'true', { timeout: 15000 });
   await expect(page.locator('#photo-count')).toHaveText('12');
   expect(external).toEqual([]);
 });

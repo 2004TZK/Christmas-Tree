@@ -16,14 +16,13 @@ export interface GestureFrame {
   workerReceivedAt: number;
   workerSentAt: number;
 }
-export type Pose = 'POINT' | 'OPEN' | 'FIST' | 'PINCH' | 'UNKNOWN';
+export type Pose = 'OPEN' | 'FIST' | 'PINCH' | 'UNKNOWN';
 export type CameraState = 'OFF' | 'STARTING' | 'RUNNING' | 'PAUSED' | 'ERROR';
 export type TrackingState = 'NO_HAND' | 'ACQUIRING' | 'TRACKING' | 'LOST';
 export interface GestureFeedback {
   tracking: TrackingState;
   pose: Pose;
   message: string;
-  cursor: (Point & { progress: number; candidate: boolean; holding: boolean }) | null;
 }
 export type WorkerRequest = { type: 'init'; session: number; baseUrl: string; delegate: 'CPU' | 'GPU' }
   | { type: 'frame'; session: number; frame: number; sampledAt: number; bitmap: ImageBitmap }

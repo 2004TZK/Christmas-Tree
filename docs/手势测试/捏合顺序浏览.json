@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-09",
+  "parameterVersion": "p0-2026-12-09.9",
+  "request": "Remove pointing and C-shaped aiming; directly open the next photo in album order on each pinch",
+  "interaction": {
+    "selection": "GestureScene.photoIds, first photo initially, advance after successful focus, wrap after the last photo",
+    "pinchConfirmationMs": 100,
+    "releaseConfirmationMs": 120,
+    "initialAcquisitionMs": 300,
+    "initialPinchAllowed": true,
+    "requiresPointingOrCandidate": false,
+    "singleOpenPerHeldPinch": true,
+    "hold": "keep the gesture-owned photo focused",
+    "release": "return only the matching gesture-owned photo; consume the release layout pose",
+    "pinchDuringLayoutOrReturnAnimation": "consume until a new confirmed release; never queue",
+    "emptyAlbum": "no focus command and an empty-album status",
+    "failedFocus": "consume this pinch without advancing order",
+    "replacement": "re-read current photo IDs; restart at first when the previous ID no longer exists"
+  },
+  "changes": [
+    "Remove POINT from runtime pose types and classification; keep former pointing and C-shaped fixtures as inert regression input",
+    "Remove gesture cursor rendering, CSS, screen mapping, dwell, candidate, lock and pointer-selection state",
+    "Keep 3D distance, validated-world/image joint angles, adaptive palm filtering, layout evidence and time/session guards",
+    "Require index PIP >=125 degrees, DIP >=115 degrees and fingertip reach for a valid pinch, excluding curled-finger proximity",
+    "Record pinchConsumed, pinchConfirming, lastGesturePhotoId and nextPhotoId in bounded local diagnostics",
+    "Update user instructions, acceptance contract and browser workflows for direct sequential browsing"
+  ],
+  "nodeCoverage": [
+    "First pinch opens a; holding for three seconds does not open again; release and next pinch open b",
+    "Album order, wraparound, one photo, empty album, failed focus and replacement IDs",
+    "Pinches started during layout and return animations are consumed until released, including when the animation ends before initial hand acquisition completes",
+    "Brief tracking loss, unknown-pose jitter and stopped streams cannot reopen a held pinch",
+    "Left/right relaxed pinches at continuous sample intervals of 50, 80, 110 and 140ms",
+    "Former pointing and C-shaped poses do not select photos or pause rotation",
+    "Projected-only tip overlap cannot open a photo; true 3D contact can",
+    "Open/fist layouts, rotation, release-pose consumption, keyboard ownership and twenty layout round trips",
+    "2160 rigid rotation, input size, handedness and angle-source combinations; former pointing stays UNKNOWN"
+  ],
+  "validation": {
+    "node": { "passed": 58, "failed": 0, "todo": 2, "command": "npm test" },
+    "acquisitionAnimationRegression": {
+      "beforeFix": "failed: a held pinch opened a after a 200ms animation ended during the 300ms hand acquisition",
+      "afterFix": "passed for layout and return animations; a fresh 120ms release is required before focus",
+      "test": "an animation consumes a pinch even before the hand finishes acquisition"
+    },
+    "typecheck": { "status": "passed", "command": "npx tsc --noEmit" },
+    "lint": { "status": "passed", "command": "npm run lint" },
+    "build": { "status": "passed", "command": "npm run build" },
+    "chromeFull": {
+      "status": "passed",
+      "passed": 27,
+      "failed": 0,
+      "minutesApproximate": 5.1,
+      "command": "npm run test:browser",
+      "revision": "Includes acquisition/animation protection, shared virtual-clock workflow and 15s offline-reload readiness; completed before the test-server mode isolation update"
+    },
+    "browserProcessIsolation": {
+      "mode": "browser-test",
+      "scope": "Both Playwright dev and preview servers have separate Vite command-lock identities from ordinary development and preview commands",
+      "reason": "The full regression dev server at port 5175 (PID 37700) temporarily blocked the user's ordinary development command; the completed test servers exited",
+      "validation": "Started browser-test on 5197, then ordinary development on 5173, without --bypass-lock; both returned HTTP 200; verification servers were closed",
+      "fullSuiteAfterModeChange": "not repeated; configuration import, actual concurrent Vite startup and typecheck verify this server-only change"
+    },
+    "browserWorkflowClock": {
+      "cameraHz": 30,
+      "workerDelayMs": 60,
+      "scope": "Virtual camera, synthetic worker and animation timestamps share the Playwright clock; scene actions, rendered photos, UI, diagnostics and input coordination use production code",
+      "reason": "Two full software-rendered runs created roughly 1.47s sampling gaps immediately after focus, correctly triggering the existing 800ms tracking-loss return",
+      "productionTimingChanges": false,
+      "additionalAssertions": "Photo remains focused throughout each held pinch; no stale results in the synthetic workflow",
+      "testTimeoutMs": 120000
+    },
+    "offlineReloadAssertion": {
+      "timeoutMs": 15000,
+      "reason": "A fresh software renderer sometimes exceeded the default 5s page-readiness assertion; import, offline-request and restored-album checks remain active"
+    },
+    "chromeTargeted": {
+      "revision": "Before the acquisition/animation boundary fix and virtual-clock test update",
+      "passed": 2,
+      "failed": 0,
+      "seconds": 31.6,
+      "command": "npx playwright test --config C:/Users/Administrator/AppData/Local/Temp/opencode/ChristmasTree-pinch-regression.config.ts --grep \"runtime rotates the tree|invalid, cancelled and over-limit\"",
+      "coverage": "Live runtime tree rotation, former pointing/C-shape inactivity, two consecutive photo pinches, hold/release and later layouts; invalid/cancelled/over-limit imports and offline reload"
+    },
+    "earlierAttempts": [
+      { "command": "npm run test:browser", "result": "Server startup blocked by an existing Vite dev process lock; no tests ran" },
+      { "command": "ALBUM_DEVELOPMENT_PORT=5173; npx playwright test --config scripts/gesture-regression.config.ts", "passed": 11, "failed": 16, "cause": "Reused development server became unavailable; all sixteen failures were ERR_CONNECTION_REFUSED" },
+      {
+        "command": "npx playwright test --config C:/Users/Administrator/AppData/Local/Temp/opencode/ChristmasTree-pinch-regression.config.ts",
+        "passed": 25,
+        "failed": 2,
+        "seconds": 468,
+        "failures": [
+          "A roughly 1.4s result gap immediately after focusing caused the existing 800ms tracking-loss return; software rendering diagnostics ended near 3.8fps",
+          "Offline import test reload did not initialize data-ready within the 5s assertion window"
+        ],
+        "followup": "Both failed tests passed unchanged in an isolated run; no continuity, result-age or lost-hand thresholds were relaxed"
+      },
+      {
+        "result": "A second full run was stopped after twelve passing tests to apply the separately reproduced acquisition/animation boundary fix; it is not counted as a completed regression"
+      },
+      {
+        "command": "npm run test:browser",
+        "passed": 25,
+        "failed": 2,
+        "minutesApproximate": 6.4,
+        "revision": "Includes the acquisition/animation fix; precedes the virtual-clock test update",
+        "failures": [
+          "A 1470.3ms valid-sample gap after first focus triggered the 800ms tracking-loss return; diagnostics ended near 3.77fps",
+          "The offline reload did not initialize data-ready within the default 5s assertion"
+        ],
+        "followup": "Use a shared virtual clock for the continuous synthetic-hand workflow and a 15s reload-readiness assertion; keep production timing and offline assertions unchanged"
+      },
+      {
+        "command": "ALBUM_DEVELOPMENT_PORT=5189; npx playwright test --config C:/Users/Administrator/AppData/Local/Temp/opencode/ChristmasTree-pinch-clock.config.ts --grep \"24Hz sampling|runtime rotates the tree\"",
+        "passed": 1,
+        "failed": 1,
+        "cause": "Cadence passed; the complete virtual-clock workflow passed consecutive pinches, release, diagnostics and renewed rotation but exceeded its original 60s wall-clock limit during the final layout animation",
+        "followup": "Allow 120s for this rendered integration test and remove excess virtual layout frames"
+      }
+    ],
+    "browserInput": "Synthetic hands for gesture decisions; virtual camera timestamps for cadence and continuous-pinching workflows; native fake camera for local model and worker lifecycle; no real camera opened"
+  },
+  "acceptanceBoundary": "These checks verify geometry, state transitions and browser integration. Real-camera recognition rates, fist/pinch confusion under occlusion, cross-person acceptance and visible performance remain pending. Historical .1-.8 records retain their original interaction rules and results."
+}

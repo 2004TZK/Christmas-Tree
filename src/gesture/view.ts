@@ -1,13 +1,12 @@
 import { GESTURE_CONFIG as C } from './config';
-import type { CameraState, GestureFeedback, GestureFrame, Point } from './types';
+import type { CameraState, GestureFeedback, GestureFrame } from './types';
 
 const edges = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [5, 9, 10, 11, 12], [9, 13, 14, 15, 16], [13, 17, 18, 19, 20], [0, 17]];
-const poseNames = { UNKNOWN: '等待动作', POINT: '指向', PINCH: '捏合', OPEN: '张掌', FIST: '握拳' };
+const poseNames = { UNKNOWN: '等待动作', PINCH: '捏合', OPEN: '张掌', FIST: '握拳' };
 
 export class GestureView {
   readonly video: HTMLVideoElement;
   private readonly panel: HTMLElement;
-  private readonly cursor: HTMLElement;
   private readonly abort = new AbortController();
   private readonly status: HTMLElement;
   private readonly action: HTMLElement;
@@ -28,12 +27,9 @@ export class GestureView {
       <div class="gesture-preview" hidden><video id="gesture-video" muted autoplay playsinline aria-label="镜像摄像头预览"></video>
         <svg id="gesture-skeleton" viewBox="0 0 640 480" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect class="gesture-active-area" x="64" y="48" width="512" height="384" /></svg>
         <span class="preview-caption">镜像预览 · 手掌完整入框</span></div>
-      <div class="gesture-guide" hidden><span>🖐 展开后平移旋转</span><span>拇指与食指分开呈 C 形，移动光标选图</span><span>出现“已选中” → 🤏 捏住查看</span><span>也可伸食指、其余三指收起选图</span><span>松开归位 · ✊ 收拢后平移转树</span></div>
+      <div class="gesture-guide" hidden><span>🤏 捏合一次打开下一张照片</span><span>保持查看 · 松开归位 · 再捏合下一张</span><span>🖐 张掌展开并平移旋转</span><span>✊ 握拳收拢并平移旋转树形</span></div>
       <details class="gesture-help"><summary>识别后没有反应？</summary><p>保持动作3秒后保存诊断，仅含判定数值与状态，不含摄像头画面。</p><button id="save-gesture-diagnostics" type="button">保存诊断</button><span> ${C.version}</span></details>`;
     root.querySelector('.album')!.append(this.panel);
-    this.cursor = document.createElement('div'); this.cursor.className = 'gesture-cursor'; this.cursor.hidden = true;
-    this.cursor.innerHTML = '<i></i><span></span>'; this.cursor.setAttribute('aria-hidden', 'true');
-    root.querySelector('.album')!.append(this.cursor);
     this.video = this.panel.querySelector('video')!;
     this.status = this.panel.querySelector('#gesture-status')!;
     this.action = this.panel.querySelector('#gesture-action')!;
@@ -63,7 +59,6 @@ export class GestureView {
     this.panel.querySelector<HTMLElement>('.gesture-guide')!.hidden = !live;
     this.preview.hidden = !live || !this.previewVisible;
     if (!live) {
-      this.cursor.hidden = true;
       for (const bone of this.bones) bone.remove();
       this.bones.length = 0;
     }
@@ -75,15 +70,6 @@ export class GestureView {
     const action = `${poseNames[value.pose]} · ${value.tracking === 'TRACKING' ? '已追踪' : value.tracking === 'ACQUIRING' ? '捕获中' : '等待手部'}`;
     if (this.action.textContent !== action) this.action.textContent = action;
     if (this.status.textContent !== value.message) this.status.textContent = value.message;
-    const point = value.cursor;
-    this.cursor.hidden = !point;
-    if (point) {
-      const rect = this.root.getBoundingClientRect();
-      this.cursor.style.left = `${point.x - rect.left}px`; this.cursor.style.top = `${point.y - rect.top}px`;
-      this.cursor.style.setProperty('--dwell', `${point.progress * 360}deg`);
-      this.cursor.dataset.candidate = String(point.candidate); this.cursor.dataset.holding = String(point.holding);
-      this.cursor.querySelector('span')!.textContent = point.holding ? '捏住查看' : point.candidate ? '捏合确认' : '指向照片';
-    }
   }
 
   frame(frame: GestureFrame) {
@@ -113,25 +99,5 @@ export class GestureView {
     for (let i = used; i < this.bones.length; i++) this.bones[i].setAttribute('display', 'none');
   }
 
-  map(point: Point, canvas: HTMLCanvasElement): Point | null {
-    const rect = canvas.getBoundingClientRect();
-    const settings = this.root.querySelector<HTMLElement>('.settings')!;
-    const right = !settings.hidden && rect.width >= 1000 ? settings.getBoundingClientRect().left - 18 : rect.right - 24;
-    const top = Math.max(rect.top + 145, this.root.querySelector('.masthead')!.getBoundingClientRect().bottom + 15);
-    const bottom = this.root.querySelector('.scene-controls')!.getBoundingClientRect().top - 20;
-    const left = rect.left + 24;
-    if (right <= left || bottom <= top) return null;
-    const result = { x: left + point.x * (right - left), y: top + point.y * (bottom - top) };
-    // Include non-interactive titles and overlays in hit exclusion, even if their
-    // CSS uses pointer-events:none. The moving gesture cursor is intentionally excluded.
-    for (const selector of ['.settings', '.brand', '.masthead', '.gesture-panel', '.scene-controls', '.focus-caption', '.footer', '.recovery', '.toast']) {
-      const element = this.root.querySelector<HTMLElement>(selector)!;
-      if (element.hidden) continue;
-      const box = element.getBoundingClientRect();
-      if (result.x >= box.left && result.x <= box.right && result.y >= box.top && result.y <= box.bottom) return null;
-    }
-    return result;
-  }
-
-  dispose() { this.abort.abort(); this.panel.remove(); this.cursor.remove(); }
+  dispose() { this.abort.abort(); this.panel.remove(); }
 }

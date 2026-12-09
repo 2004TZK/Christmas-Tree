@@ -1,6 +1,0 @@
-{
-  "name": "instruction-ablation-observer",
-  "private": true,
-  "type": "module",
-  "exports": { ".": "./index.js" }
-}

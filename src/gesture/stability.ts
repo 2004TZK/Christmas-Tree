@@ -6,7 +6,7 @@ function nearLayoutPose(hand: HandFeatures, pose: 'OPEN' | 'FIST') {
   const g = C.geometry, margin = C.poseStability;
   if (pose === 'FIST') return !hand.pinchEligible && hand.geometry.fingers.every(({ pip, dip, radius }) =>
     Math.min(pip, dip) < C.curledAngle + margin.angleMargin && radius < g.curledRadius + margin.radiusMargin);
-  return hand.pinchRatio > g.aimMaxPinchRatio && hand.geometry.thumbAngle > g.thumbAngle - margin.angleMargin
+  return hand.pinchRatio > g.openMinPinchRatio && hand.geometry.thumbAngle > g.thumbAngle - margin.angleMargin
     && hand.geometry.thumbSpread > g.thumbSpread - margin.radiusMargin
     && hand.geometry.fingers.every(({ pip, dip, radius }, i) => Math.max(pip, dip) > C.extendedAngle - margin.angleMargin
       && Math.min(pip, dip) > g.extendedMinAngle - margin.angleMargin

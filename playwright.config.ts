@@ -16,7 +16,9 @@ export default defineConfig({
       args: ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--use-fake-device-for-media-stream'] },
   },
   webServer: [
-    { command: `npm run build && npm run preview -- --port ${previewPort} --strictPort`, url: `http://127.0.0.1:${previewPort}`, reuseExistingServer: false },
-    { command: `npm run dev -- --port ${developmentPort} --strictPort`, url: `http://127.0.0.1:${developmentPort}`, reuseExistingServer: false },
+    // Vite command locks include the mode. Keep test servers separate from
+    // an ordinary npm run dev / preview session, even on different ports.
+    { command: `npm run build && npm run preview -- --mode browser-test --port ${previewPort} --strictPort`, url: `http://127.0.0.1:${previewPort}`, reuseExistingServer: false },
+    { command: `npm run dev -- --mode browser-test --port ${developmentPort} --strictPort`, url: `http://127.0.0.1:${developmentPort}`, reuseExistingServer: false },
   ],
 });

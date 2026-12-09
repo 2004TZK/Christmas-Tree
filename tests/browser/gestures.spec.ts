@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
-import { handSample, closedFistSample, naturalOpenSample, naturalPointSample, pinchApproachSample, pinchAimSample } from '../helpers/gesture-samples';
-import type { HandSample, Point } from '../../src/gesture/types';
+import { handSample, closedFistSample, naturalOpenSample, naturalPointSample, pinchApproachSample, pinchAimSample, rotatedHandSample, depthSeparatedSample } from '../helpers/gesture-samples';
+import type { HandSample } from '../../src/gesture/types';
 
 const development = `http://127.0.0.1:${process.env.ALBUM_DEVELOPMENT_PORT ?? '5175'}/`;
 const ready = async (page: Page, dev = false) => {
@@ -40,13 +40,26 @@ const mockDelayedWorker = async (page: Page) => page.addInitScript(({ hand }) =>
     }
     return (originalPost as any).call(this, message, ...args);
   } as typeof Worker.prototype.postMessage;
-}, { hand: handSample('POINT') });
+}, { hand: handSample('UNKNOWN') });
 
-function aimHand(hand: HandSample, tip: Point): HandSample {
-  const origin = hand.landmarks[8];
-  return { ...hand, landmarks: hand.landmarks.map((point) => ({ x: tip.x + (point.x - origin.x) * 0.6,
-    y: tip.y + (point.y - origin.y) * 0.6, z: point.z })) };
-}
+const mockCameraClock = async (page: Page, workerDelayMs = 60) => {
+  await page.clock.install();
+  await page.addInitScript((delayMs) => {
+    (window as any).delayedGestureDelayMs = delayMs;
+    const period = 1000 / 30;
+    Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', {
+      configurable: true, get() { return Math.floor(performance.now() / period) / 30; },
+    });
+    HTMLVideoElement.prototype.requestVideoFrameCallback = function (callback) {
+      return window.setTimeout(() => callback(performance.now(), {} as VideoFrameCallbackMetadata),
+        Math.max(1, period - performance.now() % period + 0.01));
+    };
+    HTMLVideoElement.prototype.cancelVideoFrameCallback = (id) => window.clearTimeout(id);
+    // The virtual camera and worker share the test clock. Software shader
+    // compilation must not create a simulated loss of a continuously held hand.
+    window.createImageBitmap = (async () => ({ width: 640, height: 480, close() {} })) as typeof createImageBitmap;
+  }, workerDelayMs);
+};
 
 test.afterEach(async ({ page }, info) => {
   if (info.status === info.expectedStatus || page.isClosed()) return;
@@ -195,27 +208,21 @@ test('failed ImageBitmap transfer closes the bitmap and every camera track', asy
     .toEqual({ bitmapWidth: 0, stopped: true });
 });
 
-test('synthetic landmarks use real scene picking, focus ownership, early release and manual handover', async ({ page }) => {
+test('direct pinches open real photos in album order, release continuously and respect manual ownership', async ({ page }) => {
   await ready(page, true);
   await page.getByRole('switch', { name: '缓缓自转' }).uncheck();
   await page.locator('canvas').focus();
   const result = await page.evaluate(async () => {
     const mainPath = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
     const controllerPath = '/src/gesture/controller.ts', fixturesPath = '/tests/helpers/gesture-samples.ts';
-    const { scene, coordinator, gestures } = await import(mainPath);
+    const { scene, coordinator } = await import(mainPath);
     const { GestureController } = await import(controllerPath);
     const { handSample } = await import(fixturesPath);
-    scene.scene.updateMatrixWorld(true);
-    let target: { x: number; y: number; id: string } | undefined;
-    for (const card of scene.photos.cards) {
-      const position = card.group.position.clone(); card.face.getWorldPosition(position); position.project(scene.camera);
-      const x = (position.x + 1) / 2 * innerWidth, y = (1 - position.y) / 2 * innerHeight;
-      if (scene.pickPhoto(x, y) === card.id) { target = { x, y, id: card.id }; break; }
-    }
-    if (!target) throw new Error('No visible front-facing photo');
+    const photoIds = scene.photoIds;
     coordinator.setActive(true);
-    const feedback: any[] = [];
-    const controller = new GestureController(coordinator, { map: () => target, feedback: (value: any) => feedback.push(value) });
+    const feedback: any[] = [], opened: string[] = [];
+    const controller = new GestureController(coordinator, { feedback: (value: any) => feedback.push(value),
+      command: (name: string, _at: number, detail: string) => { if (name === 'focus') opened.push(detail); } });
     controller.reset(42);
     let at = performance.now() + 2500, id = 0;
     const send = (pose: string, duration: number) => {
@@ -225,7 +232,7 @@ test('synthetic landmarks use real scene picking, focus ownership, early release
       }
     };
     // The prior settings operation occurred while gestures were off, so it did not claim input.
-    send('POINT', 700); send('PINCH', 250);
+    send('PINCH', 600); send('PINCH', 3000);
     if (!scene.focusCard) throw new Error(`Gesture focus rejected: ${feedback.at(-1)?.message}`);
     const focus = { id: scene.state.focusId, mode: scene.state.photoMode, animating: scene.state.photoAnimating };
     send('OPEN', 200);
@@ -236,18 +243,23 @@ test('synthetic landmarks use real scene picking, focus ownership, early release
     await new Promise<void>((resolve) => {
       const check = () => { if (!scene.state.focusId) resolve(); else requestAnimationFrame(check); }; check();
     });
+    send('OPEN', 300); send('PINCH', 400); send('PINCH', 1000);
+    const second = scene.state.focusId;
+    send('OPEN', 200);
+    await new Promise<void>((resolve) => {
+      const check = () => { if (!scene.state.focusId) resolve(); else requestAnimationFrame(check); }; check();
+    });
     coordinator.manual(at, 'adopt');
-    const manualId = scene.photoIds.find((photoId: string) => photoId !== target!.id);
+    const manualId = photoIds[2];
     scene.focusPhoto(manualId);
     send('OPEN', 1000); controller.tick(at + 1000);
     const manualPreserved = scene.state.focusId === manualId && scene.state.photoMode === 'FOCUS';
-    const mapped = gestures.view.map({ x: 1, y: 0 }, scene.canvas);
-    return { target: target.id, focus, released, continuous, manualPreserved, mappedOutsidePanel: !mapped || mapped.x < innerWidth - 280,
-      candidateSeen: feedback.some((entry) => entry.cursor?.progress === 1) };
+    return { photoIds, focus, second, opened, released, continuous, manualPreserved };
   });
-  expect(result.focus).toEqual({ id: result.target, mode: 'FOCUS', animating: true });
+  expect(result.focus).toEqual({ id: result.photoIds[0], mode: 'FOCUS', animating: true });
+  expect(result.second).toBe(result.photoIds[1]); expect(result.opened).toEqual(result.photoIds.slice(0, 2));
   expect(result.released).toBe('RETURNING'); expect(result.continuous).toBe(true);
-  expect(result.manualPreserved).toBe(true); expect(result.candidateSeen).toBe(true); expect(result.mappedOutsidePanel).toBe(true);
+  expect(result.manualPreserved).toBe(true);
 });
 
 test('completed settings keep keyboard focus without indefinitely blocking gestures or active text editing', async ({ page }) => {
@@ -279,6 +291,42 @@ test('completed settings keep keyboard focus without indefinitely blocking gestu
   expect(editing.pause).toBeGreaterThan(1000); expect(editing.blocked).toContain('form');
 });
 
+test('tilted direct pinches open a real photo while pointing and image-only overlap stay inert', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 480 });
+  await ready(page, true);
+  const result = await page.evaluate(async ({ point, separated, pinch, open }) => {
+    const mainPath = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
+    const controllerPath = '/src/gesture/controller.ts';
+    const { scene, coordinator } = await import(mainPath);
+    const { GestureController } = await import(controllerPath);
+    coordinator.setActive(true);
+    const controller = new GestureController(coordinator, { feedback() {} });
+    controller.reset(43);
+    let at = performance.now() + 2500, frame = 0;
+    const send = (hand: HandSample, duration: number) => {
+      for (let elapsed = 0; elapsed < duration; elapsed += 50) {
+        at += 50; controller.process({ session: 43, frame: ++frame, sampledAt: at, width: 640, height: 480,
+          hands: [hand], inferenceMs: 1, workerReceivedAt: at, workerSentAt: at }, at);
+      }
+    };
+    send(point, 700);
+    const pointing = { pose: controller.getDiagnostics(at).pose, selected: scene.state.selectedId, focused: scene.state.focusId };
+    send(separated, 400);
+    const rejectedOverlap = scene.state.focusId === null;
+    const geometry = controller.getDiagnostics(at).observations.at(-1)?.geometry;
+    send(pinch, 300);
+    const focused = scene.state.focusId;
+    send(open, 200);
+    return { firstId: scene.photoIds[0], pointing, rejectedOverlap, geometry, focused, released: scene.state.photoMode };
+  }, { point: rotatedHandSample('POINT', 60, 45), separated: depthSeparatedSample(), pinch: rotatedHandSample('PINCH', 60, 45),
+    open: rotatedHandSample('OPEN', 60, 45) });
+  expect(result.pointing).toEqual({ pose: 'UNKNOWN', selected: null, focused: null });
+  expect(result.rejectedOverlap).toBe(true);
+  expect(result.geometry?.projectedPinchRatio).toBeLessThan(0.25);
+  expect(result.focused).toBe(result.firstId);
+  expect(result.released).toBe('RETURNING');
+});
+
 test('runtime watchdog accepts delayed synthetic worker results and recovers after a settings change', async ({ page, context }) => {
   await context.grantPermissions(['camera']);
   await mockDelayedWorker(page);
@@ -301,7 +349,7 @@ test('runtime watchdog accepts delayed synthetic worker results and recovers aft
   })).toBe(true);
   await page.getByRole('switch', { name: '缓缓自转' }).uncheck();
   await expect(page.locator('#auto-rotate')).toBeFocused();
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, handSample('POINT'));
+  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, handSample('UNKNOWN'));
   await expect.poll(() => page.evaluate(async () => {
     const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
     const { gestures } = await import(path); return gestures.getDiagnostics().input.allowed;
@@ -316,23 +364,8 @@ test('runtime watchdog accepts delayed synthetic worker results and recovers aft
 
 test('24Hz sampling uses fresh 30fps frames without idle waits, frame queues or preview node churn', async ({ page, context }, info) => {
   await context.grantPermissions(['camera']);
-  await page.clock.install();
   await mockDelayedWorker(page);
-  await page.addInitScript(() => {
-    (window as any).delayedGestureDelayMs = 2;
-    const period = 1000 / 30;
-    Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', {
-      configurable: true, get() { return Math.floor(performance.now() / period) / 30; },
-    });
-    HTMLVideoElement.prototype.requestVideoFrameCallback = function (callback) {
-      return window.setTimeout(() => callback(performance.now(), {} as VideoFrameCallbackMetadata),
-        Math.max(1, period - performance.now() % period + 0.01));
-    };
-    HTMLVideoElement.prototype.cancelVideoFrameCallback = (id) => window.clearTimeout(id);
-    // Virtual camera timestamps and a 2ms synthetic worker isolate scheduling
-    // from model execution, rendering speed and native camera clock progression.
-    window.createImageBitmap = (async () => ({ width: 640, height: 480, close() {} })) as typeof createImageBitmap;
-  });
+  await mockCameraClock(page, 2);
   await page.setViewportSize({ width: 640, height: 480 });
   await ready(page, true);
   await page.getByRole('button', { name: '开启手势', exact: true }).click();
@@ -406,102 +439,104 @@ test('runtime repeats open and closed-fist layouts after hand withdrawal without
   await expect(page.locator('#app')).toHaveAttribute('data-gesture-state', 'OFF');
 });
 
-test('runtime rotates the tree and maps a natural point through the visible cursor to a real photo and gradual pinch', async ({ page, context }) => {
+test('runtime rotates the tree and opens consecutive album photos by pinching without aiming', async ({ page, context }) => {
+  // Advancing the complete virtual timeline still renders every animation frame.
+  test.setTimeout(120000);
   await context.grantPermissions(['camera']);
   await mockDelayedWorker(page);
+  await mockCameraClock(page);
   await page.setViewportSize({ width: 640, height: 480 });
   await ready(page, true);
   await page.selectOption('#quality', 'LOW');
   await page.getByRole('switch', { name: '缓缓自转' }).uncheck();
   await page.getByRole('button', { name: '开启手势', exact: true }).click();
+  await expect(page.locator('#app')).toHaveAttribute('data-gesture-state', 'RUNNING');
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100));
+  await page.clock.runFor(600);
   await expect(page.locator('#app')).toHaveAttribute('data-gesture-tracking', 'TRACKING', { timeout: 10000 });
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, handSample('FIST'));
+  const deliver = async (hand: HandSample, samples = 5) => {
+    const frames = await page.evaluate(async (hand) => {
+      (window as any).delayedGestureHand = hand;
+      const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
+      const { gestures } = await import(path); return gestures.getDiagnostics().frames;
+    }, hand);
+    await page.clock.runFor((samples + 2) * 1000 / 15);
+    const delivered = await page.evaluate(async () => {
+      const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
+      const { gestures } = await import(path); return gestures.getDiagnostics().frames;
+    });
+    expect(delivered).toBeGreaterThanOrEqual(frames + samples);
+  };
+  await deliver(handSample('FIST'), 7);
   await expect(page.locator('#gesture-status')).toContainText('握拳平移旋转树形', { timeout: 10000 });
   const readYaw = () => page.evaluate(async () => {
     const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
     const { scene } = await import(path); return scene.getDiagnostics().yaw;
   });
   const before = await readYaw();
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, handSample('FIST', 'Right', 0.04));
+  await deliver(handSample('FIST', 'Right', 0.04));
   await expect.poll(async () => Math.abs(await readYaw() - before)).toBeGreaterThan(0.08);
   await expect(page.locator('#app')).toHaveAttribute('data-layout', 'TREE');
-  // Stop movement before choosing the ray; neither mouse input nor a stubbed map/pick is involved.
-  await page.evaluate(() => { (window as any).delayedGestureHand = null; });
-  await expect(page.locator('#app')).toHaveAttribute('data-gesture-pose', 'UNKNOWN');
-  const target = await page.evaluate(async () => {
+  const photoIds = await page.evaluate(async () => {
     const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
-    const { scene, gestures } = await import(path);
-    // Use the unobstructed center strip at this small viewport. The settings
-    // panel legitimately excludes x=0.6, and the canvas can exceed the viewport
-    // height because the album has a minimum height.
-    const a = gestures.view.map({ x: 0.45, y: 0.45 }, scene.canvas);
-    const b = gestures.view.map({ x: 0.55, y: 0.55 }, scene.canvas);
-    if (!a || !b) throw new Error('Gesture calibration points are covered by a panel');
-    const rect = scene.canvas.getBoundingClientRect();
-    scene.scene.updateMatrixWorld(true);
-    for (const card of scene.photos.cards) {
-      const position = card.group.position.clone(); card.face.getWorldPosition(position); position.project(scene.camera);
-      const x = rect.left + (position.x + 1) / 2 * rect.width, y = rect.top + (1 - position.y) / 2 * rect.height;
-      const normalized = { x: 0.45 + (x - a.x) / (b.x - a.x) * 0.1, y: 0.45 + (y - a.y) / (b.y - a.y) * 0.1 };
-      const mapped = gestures.view.map(normalized, scene.canvas);
-      const tip = { x: 1 - (0.1 + normalized.x * 0.8), y: 0.1 + normalized.y * 0.8 };
-      if (normalized.x >= 0 && normalized.x <= 1 && normalized.y >= 0 && normalized.y <= 1
-        && tip.y < 0.62 && mapped && scene.pickPhoto(mapped.x, mapped.y) === card.id) return { id: card.id, tip };
-    }
-    throw new Error('No visible photo can be reached through the real gesture map');
+    const { scene } = await import(path); return scene.photoIds;
   });
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, aimHand(naturalPointSample(), target.tip));
-  await expect(page.locator('#gesture-status')).toContainText('已选中', { timeout: 10000 });
-  await expect(page.locator('#app')).toHaveAttribute('data-selected-id', target.id);
-  await expect(page.locator('.gesture-cursor')).toBeVisible();
-  // Advance the approach with camera samples. A Playwright polling round trip
-  // between poses can consume the entire 250ms lock window on software rendering.
+  for (const hand of [naturalPointSample(), pinchAimSample()]) {
+    await deliver(hand);
+    await expect(page.locator('#app')).toHaveAttribute('data-gesture-pose', 'UNKNOWN');
+    await expect(page.locator('#app')).toHaveAttribute('data-selected-id', '');
+    await expect(page.locator('#app')).toHaveAttribute('data-focus-id', '');
+  }
+  await expect(page.locator('.gesture-cursor')).toHaveCount(0);
+  // Approach samples drive the real controller without a cursor, target or picking stub.
   await page.evaluate((hands) => { (window as any).delayedGestureSequence = hands; }, [
-    aimHand(pinchApproachSample(0.65), target.tip), aimHand(pinchApproachSample(0.45), target.tip),
-    aimHand(handSample('PINCH'), target.tip),
+    pinchApproachSample(0.65), pinchApproachSample(0.45), handSample('PINCH'),
   ]);
-  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', target.id);
+  await page.clock.runFor(600);
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', photoIds[0]);
   await expect(page.locator('#app')).toHaveAttribute('data-photo-mode', 'FOCUS');
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, aimHand(naturalPointSample(), target.tip));
+  await deliver(handSample('PINCH'), 20);
+  await expect(page.locator('#app')).toHaveAttribute('data-photo-mode', 'FOCUS');
+  const focused = () => page.evaluate(async () => {
+    const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
+    const { gestures } = await import(path);
+    return gestures.getDiagnostics().commands.filter((command: any) => command.name === 'focus').map((command: any) => command.detail);
+  });
+  expect(await focused()).toEqual(photoIds.slice(0, 1));
+  await deliver(naturalOpenSample(), 15);
   await expect(page.locator('#app')).toHaveAttribute('data-focus-id', '');
+  await expect(page.locator('#gesture-status')).toContainText('松手只归位', { timeout: 10000 });
   await expect(page.locator('#app')).toHaveAttribute('data-layout', 'TREE');
+  await deliver(pinchAimSample(0.15), 6);
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', photoIds[1]);
+  await deliver(pinchAimSample(0.15), 20);
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', photoIds[1]);
+  expect(await focused()).toEqual(photoIds.slice(0, 2));
+  await deliver(naturalOpenSample(), 15);
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', '');
+  await expect(page.locator('#gesture-status')).toContainText('松手只归位', { timeout: 10000 });
   await page.locator('.gesture-help summary').click();
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: '保存诊断', exact: true }).click();
   const stream = await (await downloading).createReadStream();
   const chunks = []; for await (const chunk of stream!) chunks.push(chunk);
   const record = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  expect(record.config.version).toBe('p0-2026-12-08.7');
-  expect(record.diagnostics.tracking.observations.some((row: any) => row.feedback?.message.includes('目标已确认'))).toBe(true);
-  expect(record.diagnostics.tracking.observations.some((row: any) => row.lockedId === target.id)).toBe(true);
+  expect(record.config.version).toBe('p0-2026-12-09.9');
+  expect(record.diagnostics.stale).toBe(0);
+  expect(record.diagnostics.tracking.lastGesturePhotoId).toBe(photoIds[1]);
+  expect(record.diagnostics.tracking.nextPhotoId).toBe(photoIds[2]);
+  expect(record.diagnostics.tracking.observations.some((row: any) => row.pinchConsumed)).toBe(true);
   expect(record.diagnostics.tracking.observations.some((row: any) => row.rotationReady)).toBe(true);
-  expect(record.diagnostics.commands.some((command: any) => command.name === 'focus' && command.detail === target.id)).toBe(true);
+  expect(record.diagnostics.commands.filter((command: any) => command.name === 'focus').map((command: any) => command.detail))
+    .toEqual(photoIds.slice(0, 2));
   expect(record.diagnostics.tracking.observations.every((row: any) => !('landmarks' in row) && !('tip' in row))).toBe(true);
-  // The .4 record showed thumb/index pinches with the remaining fingers open.
-  // Re-use the actual map and target to prove that its C-shaped preparation can select too.
-  await page.evaluate(() => { (window as any).delayedGestureHand = null; });
-  await expect(page.locator('#app')).toHaveAttribute('data-selected-id', '');
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, aimHand(pinchAimSample(), target.tip));
-  await expect(page.locator('#app')).toHaveAttribute('data-gesture-pose', 'POINT');
-  await expect(page.locator('#gesture-status')).toContainText('已选中', { timeout: 10000 });
-  await expect(page.locator('#app')).toHaveAttribute('data-selected-id', target.id);
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, aimHand(pinchAimSample(0.15), target.tip));
-  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', target.id);
-  await expect.poll(() => page.evaluate(async () => {
-    const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
-    const { gestures } = await import(path);
-    return gestures.getDiagnostics().commands.filter((command: any) => command.name === 'focus' && command.detail === document.querySelector<HTMLElement>('#app')!.dataset.focusId).length;
-  })).toBe(2);
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, naturalOpenSample());
-  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', '');
-  await expect(page.locator('#gesture-status')).toContainText('松手只归位', { timeout: 10000 });
   await expect(page.locator('#app')).toHaveAttribute('data-layout', 'TREE');
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, closedFistSample());
+  await deliver(closedFistSample(), 8);
   await expect(page.locator('#gesture-status')).toContainText('握拳平移旋转树形', { timeout: 10000 });
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, naturalOpenSample());
+  await deliver(naturalOpenSample(), 28);
   await expect(page.locator('#app')).toHaveAttribute('data-layout', 'SCATTER', { timeout: 10000 });
   await expect(page.locator('#app')).toHaveAttribute('data-transitioning', 'false');
-  await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, closedFistSample());
+  await deliver(closedFistSample(), 28);
   await expect(page.locator('#app')).toHaveAttribute('data-layout', 'TREE', { timeout: 10000 });
   await expect(page.locator('#app')).toHaveAttribute('data-transitioning', 'false');
   await page.getByRole('button', { name: '关闭手势', exact: true }).click();

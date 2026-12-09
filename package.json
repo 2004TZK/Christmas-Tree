@@ -14,7 +14,6 @@
     "lint": "node scripts/lint.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
-    "test:task": "node --import tsx scripts/ablation/probe.ts",
     "check": "npm run lint && npm test && npm run test:browser"
   },
   "engines": {

@@ -46,7 +46,6 @@ export class GestureRuntime {
     canvas: HTMLCanvasElement, private readonly quality: () => QualityMode) {
     this.view = new GestureView(root, () => this.toggle(), () => this.saveDiagnostics());
     this.controller = new GestureController(coordinator, {
-      map: (point) => this.view.map(point, canvas),
       feedback: (value) => { if (this.state === 'RUNNING') this.view.feedback(value); },
       command: (name, sampledAt, detail) => {
         this.commands.push({ name, at: performance.now(), sampledAt, detail });

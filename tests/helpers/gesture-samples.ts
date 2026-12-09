@@ -1,7 +1,10 @@
 import type { HandSample, Pose } from '../../src/gesture/types';
 
+// Keep the former pointing shape only as an inert regression fixture.
+export type SamplePose = Pose | 'POINT';
+
 // Synthetic geometry only. These fixtures do not measure model recognition.
-export function handSample(pose: Pose, handedness = 'Right', offsetX = 0): HandSample {
+export function handSample(pose: SamplePose, handedness = 'Right', offsetX = 0): HandSample {
   const pixels = Array.from({ length: 21 }, () => [320, 320]);
   pixels[0] = [320, 400];
   pixels[1] = [270, 360]; pixels[2] = [230, 320]; pixels[3] = [200, 285]; pixels[4] = [170, 250];
@@ -9,7 +12,8 @@ export function handSample(pose: Pose, handedness = 'Right', offsetX = 0): HandS
   bases.forEach(([x, y], finger) => {
     const base = 5 + finger * 4;
     pixels[base] = [x, y];
-    const extended = pose === 'OPEN' || ((pose === 'POINT' || pose === 'PINCH') && finger === 0);
+    const extended = pose === 'OPEN' || ((pose === 'POINT' || pose === 'PINCH') && finger === 0)
+      || (pose === 'UNKNOWN' && finger < 2);
     pixels[base + 1] = [x, y - (extended ? 55 : 35)];
     pixels[base + 2] = extended ? [x, y - 100] : [x + 10, y - 12];
     pixels[base + 3] = extended ? [x, y - 155] : [x + 15, y + 15];
@@ -110,4 +114,31 @@ export function pinchAimSample(ratio = 0.75): HandSample {
       y: world[4 + joint].y + Math.sin(direction) * 0.05, z: 0 };
   }
   return { ...hand, worldLandmarks: world };
+}
+
+export function rotatedHandSample(pose: SamplePose, yaw: number, pitch: number, roll = 0): HandSample {
+  const hand = pose === 'FIST' ? closedFistSample() : handSample(pose);
+  const [a, b, c] = [yaw, pitch, roll].map((angle) => angle * Math.PI / 180);
+  // Rigidly rotate one skeleton. Normalized MediaPipe depth uses the same scale
+  // as x; the smaller image placement keeps fingers inside either camera profile.
+  hand.landmarks = hand.landmarks.map((point) => {
+    const x = (point.x - 0.5) * 640 * 0.65, y = (point.y - 0.65) * 480 * 0.65;
+    const z = point.z * 640 * 0.65;
+    const rx = x * Math.cos(a) + z * Math.sin(a), rz = -x * Math.sin(a) + z * Math.cos(a);
+    const ry = y * Math.cos(b) - rz * Math.sin(b), depth = y * Math.sin(b) + rz * Math.cos(b);
+    return { x: 0.5 + (rx * Math.cos(c) - ry * Math.sin(c)) / 640,
+      y: 0.5 + (rx * Math.sin(c) + ry * Math.cos(c)) / 480, z: depth / 640 };
+  });
+  return hand;
+}
+
+export function depthSeparatedSample(): HandSample {
+  const hand = handSample('PINCH');
+  const points = hand.landmarks;
+  const scale = (Math.hypot((points[0].x - points[9].x) * 640, (points[0].y - points[9].y) * 480)
+    + Math.hypot((points[5].x - points[17].x) * 640, (points[5].y - points[17].y) * 480)) / 2;
+  // Tips overlap in the image but remain well separated along camera depth.
+  points[4].z = 0.65 * scale / 640;
+  points[3].z = points[4].z / 2;
+  return hand;
 }

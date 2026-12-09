@@ -1,7 +1,25 @@
+# Dependencies and build output
 node_modules/
 dist/
-*.local
-.DS_Store
+coverage/
+*.tsbuildinfo
+
+# Generated test output
 test-results/
+playwright-report/
+blob-report/
+
+# Local environment and tool configuration
+*.local
+.env
+.env.*
+!.env.example
+.codeartsdoer/
+.security/
+
+# Logs and caches
+*.log
 __pycache__/
 *.pyc
+.DS_Store
+Thumbs.db

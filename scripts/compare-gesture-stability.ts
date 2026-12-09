@@ -8,6 +8,8 @@ import type { Pose } from '../src/gesture/types';
 import { handSample, layoutBoundarySample } from '../tests/helpers/gesture-samples';
 
 const intervalMs = 50;
+// Retain the .7 cursor settings only for reproducing that historical comparison.
+const legacyCursorFilter = { minCutoffHz: 1.5, maxCutoffHz: 12, beta: 12, derivativeCutoffHz: 1 };
 
 function layoutTrace(pose: 'OPEN' | 'FIST', acquisition: boolean, boundary: boolean) {
   const evidence = new LayoutEvidence();
@@ -27,7 +29,7 @@ function layoutTrace(pose: 'OPEN' | 'FIST', acquisition: boolean, boundary: bool
 }
 
 function filterTrace(kind: 'cursor' | 'palm', baselineTauMs: number) {
-  const filter = new AdaptivePointFilter(C.motionFilter[kind]);
+  const filter = new AdaptivePointFilter(kind === 'cursor' ? legacyCursorFilter : C.motionFilter.palm);
   let baseline = 0.5, current = 0.5, at = 0;
   let baselineSquares = 0, currentSquares = 0;
   filter.update({ x: 0.5, y: 0.5 }, at);
