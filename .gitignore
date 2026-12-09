@@ -17,6 +17,10 @@ blob-report/
 .codeartsdoer/
 .security/
 
+# Local documentation and reference videos
+*.[mM][dD]
+*.[mM][pP]4
+
 # Logs and caches
 *.log
 __pycache__/

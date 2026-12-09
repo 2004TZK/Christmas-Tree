@@ -1,6 +1,5 @@
 {
   "milestone": "G4-validation",
-  "referenceVideo": "b142fee40cf73634906676b50f7bf706.mp4",
   "priority": ["visual-atmosphere", "focus-return-continuity", "input-stability", "local-import"],
   "scope": {
     "runtime": "local-browser",
@@ -35,13 +34,12 @@
     { "id": "G3-01", "dependsOn": ["G2-01"], "contract": { "OPEN": "SCATTER", "FIST": "TREE", "singleTriggerPerEntry": true, "acquisitionAndLayoutEvidence": "parallel", "layoutEvidence": "strong-only-with-at-most-150ms-near-boundary-pause", "motionFilter": "speed-adaptive-one-euro", "rotation": "accumulated-palm-delta-bounded-pitch", "reacquire": "baseline-only", "layoutAfterTrackingLoss": "fresh-stable-pose-without-pointing", "layoutRequiresPinchRelease": false, "multiHand": "association-or-pause", "releaseConsumed": true, "releaseRearm": ["neutral-200ms", "confirmed-no-hand-200ms", "fresh-opposite-layout-pose-after-return"], "animationPosesQueued": false } }
   ],
   "pending": [
-    { "id": "G4-01", "dependsOn": ["G3-01"], "contract": { "acceptance": ["G12", "G13"], "participants": 3, "perActionSuccess": "57/60", "photoWorkflowSuccess": "54/60", "unintentionalSeconds": 600, "record": "docs/手势验收记录.md", "status": "requires-real-camera-participants" } },
+    { "id": "G4-01", "dependsOn": ["G3-01"], "contract": { "acceptance": ["G12", "G13"], "participants": 3, "perActionSuccess": "57/60", "photoWorkflowSuccess": "54/60", "unintentionalSeconds": 600, "record": "docs/手势测试/真人动作记录.csv", "status": "requires-real-camera-participants" } },
     { "id": "G4-02", "dependsOn": ["G4-01"], "contract": { "acceptance": ["G14"], "visibleWindow": true, "bothBrowsers": ["Chrome", "Edge"], "stabilityMinutes": 20, "startStopCycles": 20, "demoSeconds": [30, 60], "status": "requires-hardware-measurement-and-live-demo" } }
   ],
   "verification": {
     "automated": ["tests/layouts.test.ts", "tests/resources.test.ts", "tests/photos.test.ts", "tests/gestures.test.ts", "tests/gesture-geometry.test.ts", "tests/browser/album.spec.ts", "tests/browser/interaction.spec.ts", "tests/browser/photos.spec.ts", "tests/browser/gestures.spec.ts"],
-    "gestureAcceptance": "docs/手势验收记录.md",
-    "acceptance": "docs/验收记录.md",
+    "gestureAcceptance": "docs/手势测试/真人动作记录.csv",
     "hardwareMeasurement": "docs/M3性能实测.json"
   }
 }
