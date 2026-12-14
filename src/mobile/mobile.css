@@ -1,0 +1,68 @@
+body:has(#app.mobile) { margin:0; background:#041328 }
+.mobile, .mobile * { box-sizing:border-box }
+.mobile [hidden] { display:none!important }
+.mobile {
+  position:fixed; inset:0; height:100vh; height:100dvh; display:flex; flex-direction:column;
+  color:#fff1d2; background:radial-gradient(ellipse at 50% 46%,#163e59,#081f39 59%,#040f22);
+  font:15px/1.45 system-ui,sans-serif; text-align:center; color-scheme:dark;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.mobile header { position:relative; padding:clamp(16px,4vh,44px) 14px 0 }
+.mobile #settings { position:absolute; right:6px; top:2px; border:0; background:none; font-size:13px; color:#e7cca1 }
+.mobile .kicker { font:10px Georgia,serif; letter-spacing:2px; color:#ebc888 }
+.mobile h1 { margin:12px 0 4px; font:italic clamp(32px,10vw,58px)/1.2 Georgia,serif; color:#ffdf9b; text-shadow:0 0 24px #ffbc543d }
+.mobile p { margin:6px 0; overflow-wrap:anywhere }
+.mobile #greeting { font-family:serif; letter-spacing:2px }
+.mobile #stage { flex:1; min-height:0; position:relative }
+.mobile canvas { display:block; width:100%; height:100%; touch-action:none }
+.mobile footer { padding:0 10px 14px; margin:auto; width:min(100%,520px) }
+.mobile small,.mobile #status,.mobile #progress { font:13px/1.5 system-ui,sans-serif; color:#c3d5e6 }
+.mobile small { display:block; margin:8px 0 0 }
+.mobile button,.mobile input { font:inherit; color:inherit; min-height:44px; min-width:44px; border:1px solid #eed19355; background:#ffffff09; border-radius:15px; padding:0 12px }
+.mobile button { cursor:pointer; touch-action:manipulation }
+.mobile button:disabled { opacity:.5 }
+.mobile button:active { background-color:#ffecbc29 }
+.mobile .actions,.mobile .row,.mobile .check { display:flex; gap:6px; align-items:center }
+.mobile .actions button { flex:1; padding:0 4px; white-space:nowrap; font-size:14px }
+.mobile .actions .primary,.mobile .primary { flex:1.5; background:linear-gradient(115deg,#ffe4ab,#efbb6a); color:#37200e; font-weight:bold; border:0 }
+.mobile #make { flex:2.2; font-size:17px; min-height:52px }
+.mobile #restore,.mobile #suggest { margin-bottom:8px; width:100% }
+.mobile dialog {
+  position:fixed; top:auto; bottom:0; margin:0 auto; width:min(100%,540px); max-width:100%;
+  max-height:80vh; max-height:80dvh; border:1px solid #edd19755; border-radius:24px 24px 0 0;
+  color:inherit; background:#0a2139; text-align:left; padding:16px 14px max(16px,env(safe-area-inset-bottom));
+}
+.mobile dialog[open] { display:flex; flex-direction:column; gap:12px }
+.mobile dialog::backdrop { background:#01091ac9 }
+.mobile h2 { margin:0; font:20px serif; color:#ffdc99 }
+.mobile .scroll { overflow:auto; overscroll-behavior:contain; padding:4px }
+.mobile #message { width:100%; margin:6px 0 12px; font-size:16px }
+.mobile .check { min-height:48px }
+.mobile [type=checkbox] { min-width:20px; width:20px; accent-color:#e7bb76 }
+.mobile .row { margin:8px 0; font-size:13px }
+.mobile .row img { width:46px; height:52px; object-fit:cover; border-radius:6px }
+.mobile .row button { padding:0 5px; border-radius:10px }
+.mobile .row button:first-of-type { flex:1 }
+.mobile #options section button { display:block; width:100%; margin-bottom:6px }
+.mobile #grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+.mobile #grid button { padding:3px }
+.mobile #grid img { width:100%; height:84px; object-fit:contain }
+.mobile .full { height:100%; max-height:100%; width:100%; background:#030b18eb; border:0; border-radius:0; text-align:center; padding-top:max(12px,env(safe-area-inset-top)) }
+.mobile #viewer,.mobile #preview img { min-height:0; flex:1; display:flex; justify-content:center; align-items:center }
+.mobile .full img { object-fit:contain; width:100%; height:100%; min-height:0 }
+.mobile #viewer { touch-action:pan-y pinch-zoom }
+.mobile #viewer img { pointer-events:auto }
+.mobile #viewer img { height:auto; width:auto; max-width:100%; max-height:100% }
+.mobile #preview img { -webkit-touch-callout:default }
+.mobile #preview .actions { margin-top:10px }
+.mobile #preview.shot { padding:0; background:#000 }
+.mobile .shot section { display:none }
+@media(max-height:480px){
+  .mobile header { padding-top:4px }
+  .mobile h1 { font-size:24px; margin:0 }
+  .mobile .kicker,.mobile footer small { display:none }
+  .mobile footer { padding-bottom:4px }
+  .mobile #greeting { margin:0; font-size:13px }
+  .mobile dialog[open] { gap:5px }
+  .mobile #preview p { font-size:12px }
+}

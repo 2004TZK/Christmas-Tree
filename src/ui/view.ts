@@ -75,7 +75,7 @@ export class AlbumView {
           </div>
           <div class="quality-field field-label"><label for="quality">画面质量</label><select id="quality"><option value="STANDARD">标准</option><option value="LOW">低配</option></select></div>
           <div class="collection-note"><span class="collection-symbol">${star}</span><div><span class="tiny-label">MOMENTS, KEPT CLOSE</span><p><strong id="photo-count">12</strong> 张冬日回忆</p></div></div>
-          <p class="panel-footnote">照片仅在本次页面中使用，刷新后重新选择。</p>
+          <p class="panel-footnote">刷新后需重新选图。<button id="mobile-mode" class="text-button">切换手机版</button></p>
         </aside>
         <div class="poem" aria-hidden="true"><span class="poem-line"></span><p>Some moments<br>are a little more <em>golden.</em></p><span class="poem-caption">留住这一刻的温柔</span></div>
         <div class="scene-controls" aria-label="场景预览操作">
@@ -132,6 +132,9 @@ export class AlbumView {
       if (files.length) actions.importFiles(files);
     }, options);
     this.find('#restore-examples').addEventListener('click', () => actions.restoreExamples(), options);
+    this.find('#mobile-mode').addEventListener('click', () => {
+      if (confirm('切换后需要重新选择照片，继续吗？')) location.search = 'mode=mobile';
+    }, options);
     this.find('#cancel-import').addEventListener('click', () => actions.cancelImport(), options);
     this.find<HTMLSelectElement>('#quality').addEventListener('change', (event) => {
       actions.setQuality((event.target as HTMLSelectElement).value as QualityMode);
