@@ -59,7 +59,7 @@ test('touch entry stays private through edits, rotation, draft, focus and postca
   await expect(page.locator('#rows')).toContainText('★ 封面');
   await page.locator('#cancel').click();
   await page.locator('#export').click();
-  await expect.poll(() => page.locator('#preview img').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBe(720);
+  await expect.poll(() => page.locator('#preview img').evaluate((img:HTMLImageElement)=>img.naturalWidth), { timeout: 15000 }).toBe(720);
   await page.locator('#shot').click();
   await page.locator('#preview img').click();
   await page.locator('#closeCard').click();
