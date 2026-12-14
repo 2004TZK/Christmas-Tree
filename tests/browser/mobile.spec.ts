@@ -221,28 +221,36 @@ test('mobile JPEG orientation, transparent PNG, WebP and postcard cover survive 
   }
 });
 
-test('mobile cold start skips demos and gesture assets and resizes a single canvas', async({page})=>{
-  const resources:string[]=[];
-  page.on('request',r=>resources.push(new URL(r.url()).pathname));
-  await page.addInitScript(()=>{
-    Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>{
-      document.documentElement.dataset.camera='requested';
-      throw Error('unexpected camera access');
-    }});
+test.describe('high density mobile screen', () => {
+  test.use({ deviceScaleFactor: 3 });
+  test('mobile cold start skips demos and gesture assets and resizes a single canvas', async({page})=>{
+    const resources:string[]=[];
+    page.on('request',r=>resources.push(new URL(r.url()).pathname));
+    await page.addInitScript(()=>{
+      Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>{
+        document.documentElement.dataset.camera='requested';
+        throw Error('unexpected camera access');
+      }});
+    });
+    await page.goto('/');
+    await expect(page.locator('#app')).toHaveAttribute('data-renderer','3d',{timeout:15000});
+    for (const [width,height] of [[320,568],[390,844],[430,932],[800,360],[360,800]]) {
+      await page.setViewportSize({width,height});
+      await expect(page.locator('#make')).toBeInViewport({ratio:1});
+      await expect(page.locator('canvas')).toHaveCount(1);
+      await expect.poll(()=>page.locator('canvas').evaluate((el:HTMLCanvasElement)=>
+        el.height>0 && Math.abs(el.width - el.clientWidth *
+          Math.min(2.5, Math.sqrt(1_600_000 / (el.clientWidth * el.clientHeight))))<1)).toBe(true);
+    }
+    expect(resources.filter(path=>/\/photos\/|mediapipe|models\/|wasm|landmarker/.test(path))).toEqual([]);
+    await expect(page.locator('html')).not.toHaveAttribute('data-camera','requested');
+    await page.locator('#settings').click();
+    await page.locator('#power').check();
+    await page.locator('#back').click();
+    const width = () => page.locator('canvas').evaluate((el:HTMLCanvasElement)=>el.width);
+    await expect.poll(width).toBe(450);
+    await page.locator('#settings').click();
+    await page.locator('#switch').click();
+    await expect.poll(width).toBe(720);
   });
-  await page.goto('/');
-  await expect(page.locator('#app')).toHaveAttribute('data-renderer','3d',{timeout:15000});
-  for (const [width,height] of [[320,568],[390,844],[430,932],[800,360],[360,800]]) {
-    await page.setViewportSize({width,height});
-    await expect(page.locator('#make')).toBeInViewport({ratio:1});
-    await expect(page.locator('canvas')).toHaveCount(1);
-    await expect.poll(()=>page.locator('canvas').evaluate((el:HTMLCanvasElement)=>
-      el.height>0 && Math.abs(el.width - el.clientWidth*0.75)<1)).toBe(true);
-  }
-  expect(resources.filter(path=>/\/photos\/|mediapipe|models\/|wasm|landmarker/.test(path))).toEqual([]);
-  await expect(page.locator('html')).not.toHaveAttribute('data-camera','requested');
-  await page.locator('#settings').click();
-  await page.locator('#power').check();
-  await page.locator('#back').click();
-  await expect.poll(()=>page.locator('canvas').evaluate((el:HTMLCanvasElement)=>el.width)).toBe(216);
 });

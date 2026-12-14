@@ -1,7 +1,14 @@
 export const profiles = {
-  normal: { particles: 1500, snow: 100, scale: 0.75, fps: 30 },
-  economy: { particles: 900, snow: 0, scale: 0.6, fps: 24 },
+  normal: { particles: 1500, snow: 100, maxRatio: 2.5, maxPixels: 1_600_000, fps: 30 },
+  economy: { particles: 900, snow: 0, maxRatio: 1.25, maxPixels: 500_000, fps: 24 },
+  flat: { maxRatio: 2, maxPixels: 1_000_000 },
 };
+
+// Keep phone-sized canvases sharp without allocating tablet-sized buffers at full DPR.
+export function renderRatio(width: number, height: number, dpr: number, mode: keyof typeof profiles) {
+  const { maxRatio, maxPixels } = profiles[mode];
+  return Math.min(dpr, maxRatio, Math.sqrt(maxPixels / (width * height)));
+}
 
 export class FrameMonitor {
   private start?: number;

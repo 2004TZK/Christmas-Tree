@@ -1,4 +1,5 @@
 import { frame, imageOf, lights } from './art';
+import { renderRatio } from './quality';
 import type { TreeWork } from './model';
 
 export interface Renderer {
@@ -19,16 +20,24 @@ export function flat(canvas: HTMLCanvasElement): Renderer {
   let images: HTMLImageElement[] = [];
   let rects: ReturnType<typeof frame>[] = [];
   let scatter = false, version = 0;
+  let lastWidth = 0, lastHeight = 0;
   function draw() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    if (background.width !== w || background.height !== h) {
-      canvas.width = background.width = w;
-      canvas.height = background.height = h;
-      lights(background.getContext('2d')!, w, h, !scatter);
+    const ratio = renderRatio(w, h, devicePixelRatio, 'flat');
+    const width = Math.floor(w * ratio), height = Math.floor(h * ratio);
+    if (background.width !== width || background.height !== height || lastWidth !== w || lastHeight !== h) {
+      lastWidth = w;
+      lastHeight = h;
+      canvas.width = background.width = width;
+      canvas.height = background.height = height;
+      const bg = background.getContext('2d')!;
+      bg.scale(width/w, height/h);
+      c!.setTransform(width/w, 0, 0, height/h, 0, 0);
+      lights(bg, w, h, !scatter);
     }
     c!.clearRect(0, 0, w, h);
-    c!.drawImage(background, 0, 0);
+    c!.drawImage(background, 0, 0, w, h);
     rects = [];
     const n = images.length;
     if (!n) return;

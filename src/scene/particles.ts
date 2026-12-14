@@ -7,7 +7,7 @@ import { createAnchors, seededRandom } from './layouts';
 export class TreeParticles {
   readonly points: Points<BufferGeometry, ShaderMaterial>;
 
-  constructor(count: number = CONFIG.particles.count) {
+  constructor(count: number = CONFIG.particles.count, output: 'bloom' | 'direct' = 'bloom') {
     const anchors = createAnchors(count, CONFIG.particles.seed, 'light');
     const random = seededRandom(CONFIG.particles.seed + 1);
     const tree = new Float32Array(count * 3);
@@ -41,6 +41,7 @@ export class TreeParticles {
     geometry.setAttribute('aSize', new BufferAttribute(sizes, 1));
     geometry.setAttribute('aPhase', new BufferAttribute(phases, 1));
     const material = new ShaderMaterial({
+      defines: output === 'direct' ? { DIRECT_LIGHTS: 1 } : {},
       uniforms: {
         uProgress: { value: 0 }, uTime: { value: 0 }, uScale: { value: 1000 },
       },
@@ -62,7 +63,11 @@ export class TreeParticles {
           p.y += sin(uTime * 0.55 + aPhase) * 0.055;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
-          gl_PointSize = clamp(aSize * uScale / -mv.z, 1.0, 24.0);
+          #ifdef DIRECT_LIGHTS
+            gl_PointSize = clamp(aSize * uScale / -mv.z, 3.0, 48.0);
+          #else
+            gl_PointSize = clamp(aSize * uScale / -mv.z, 1.0, 24.0);
+          #endif
           vColor = aColor;
           vBrightness = 0.8 + 0.2 * sin(uTime * 0.85 + aPhase);
         }
@@ -73,9 +78,17 @@ export class TreeParticles {
         void main() {
           float r = length(gl_PointCoord - 0.5) * 2.0;
           if (r > 1.0) discard;
+          #ifdef DIRECT_LIGHTS
+          // A defined centre with a narrow, antialiased edge and a faint warm halo.
+          float edge = clamp(fwidth(r) * 0.5, 0.03, 0.28);
+          float core = 1.0 - smoothstep(0.31 - edge, 0.31 + edge, r);
+          float halo = 0.25 * exp(-5.0 * r * r);
+          gl_FragColor = vec4(vColor * (1.5 + core) * vBrightness, core * 0.82 + halo);
+          #else
           float core = exp(-r * r * 9.0);
           float halo = pow(1.0 - r, 2.0);
           gl_FragColor = vec4(vColor * (1.7 + core * 2.7) * vBrightness, (core + halo * 0.35) * 0.9);
+          #endif
         }
       `,
       transparent: true,

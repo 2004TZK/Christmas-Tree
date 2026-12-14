@@ -2,11 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { useMobile } from '../src/mobile/mode';
 import { characters, commit, defaultGreeting, edit, validDraft } from '../src/mobile/model';
-import { FrameMonitor } from '../src/mobile/quality';
+import { FrameMonitor, renderRatio } from '../src/mobile/quality';
 import { pinch } from '../src/mobile/touch';
 import { wrap } from '../src/mobile/art';
 import { readFileSync } from 'node:fs';
 import { decodeHint } from '../src/photos/prepare';
+
+test('mobile rendering follows pixel density and limits large surfaces', () => {
+  assert.equal(renderRatio(390,579,3,'normal'), 2.5);
+  assert.equal(renderRatio(390,579,2,'normal'), 2);
+  assert.equal(renderRatio(390,579,1,'normal'), 1);
+  assert.equal(renderRatio(390,579,3,'economy'), 1.25);
+  assert.equal(renderRatio(390,579,3,'flat'), 2);
+  assert.ok(renderRatio(820,1150,3,'normal') ** 2 * 820 * 1150 <= 1_600_000);
+});
 
 test('large JPEGs request bounded decoding without resizing EXIF-rotated images twice', async () => {
   const hint = (name: string) => decodeHint(new Blob([readFileSync('tests/fixtures/'+name+'.jpg')]), 1024);

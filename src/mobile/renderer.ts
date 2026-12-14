@@ -6,7 +6,7 @@ import { Snowfall } from '../scene/snow';
 import { PhotoCards } from '../scene/photo-cards';
 import { decodeTexture } from '../photos/images';
 import type { LoadedPhoto } from '../types';
-import { FrameMonitor, profiles } from './quality';
+import { FrameMonitor, profiles, renderRatio } from './quality';
 import type { Renderer } from './fallback';
 
 export function create3D(canvas: HTMLCanvasElement, context: WebGL2RenderingContext,
@@ -14,7 +14,7 @@ export function create3D(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
   const gl = new WebGLRenderer({ canvas, context, alpha: true, antialias: false });
   const scene = new Scene(), subject = new Group(), camera = new PerspectiveCamera(38, 1, 0.1, 300);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lights = new TreeParticles(profiles.normal.particles);
+  const lights = new TreeParticles(profiles.normal.particles, 'direct');
   const snow = new Snowfall(reduced ? 0 : profiles.normal.snow);
   const ornaments = new Ornaments();
   const sun = new DirectionalLight('#ffe5a9', 4);
@@ -31,10 +31,11 @@ export function create3D(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
     if (!w || !h) return;
     monitor.reset();
     camera.aspect = w/h;
-    const profile = economy ? profiles.economy : profiles.normal;
+    const mode = economy ? 'economy' : 'normal';
+    const profile = profiles[mode];
     lights.setCount(profile.particles);
     snow.setCount(reduced ? 0 : profile.snow);
-    gl.setDrawingBufferSize(w, h, Math.min(devicePixelRatio, 1)*profile.scale);
+    gl.setDrawingBufferSize(w, h, renderRatio(w, h, devicePixelRatio, mode));
     const scale = canvas.height / (2*Math.tan(camera.fov*Math.PI/360));
     lights.resize(scale*1.8);
     snow.resize(scale);
