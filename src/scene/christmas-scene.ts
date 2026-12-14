@@ -304,7 +304,7 @@ export class ChristmasScene {
     this.rayAt(x, y);
     const hit = this.raycaster.intersectObjects([this.photos.group, this.ornaments.group], true)[0];
     if (!hit) return null;
-    return this.photos.cards.find((card) => card.face === hit.object)?.id ?? null;
+    return this.photos.cards.find((card) => card.face === hit.object || card.backFace === hit.object)?.id ?? null;
   }
 
   clickAt(x: number, y: number) {
@@ -440,7 +440,7 @@ export class ChristmasScene {
       canvas: { width: this.canvas.width, height: this.canvas.height }, contextLost: this.contextLost };
   }
 
-  private panelSpace(width: number) { return this.panelVisible && width >= 1000 ? 290 : 0; }
+  private panelSpace(width: number) { return this.panelVisible && width >= 1000 ? 326 : 0; }
 
   private emitState() { this.onStateChange(this.state); }
 

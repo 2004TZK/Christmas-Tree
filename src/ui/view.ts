@@ -8,6 +8,10 @@ const tree = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m
 const scatter = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 9-5-5m11 5 5-5M9 15l-5 5m11-5 5 5M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const rotate = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1.1 6.2M20 4v6h-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pause = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const plus = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const reset = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9a8 8 0 1 1 .7 7.6M5 4v5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const menu = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const fullscreen = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export type ViewActions = Pick<ChristmasScene, 'setLayout' | 'setAutoRotate' | 'setGlow' | 'setQuality'
   | 'reset' | 'returnPhoto' | 'selectNext' | 'setPanelVisible'> & {
@@ -44,7 +48,7 @@ export class AlbumView {
           <p class="subtitle">把每一个温暖瞬间，珍藏在星光之间</p>
         </header>
         <aside class="settings" aria-label="场景设置">
-          <div class="panel-heading"><span class="tiny-label">THE LITTLE DETAILS</span><span class="panel-star">✧</span></div>
+           <div class="panel-heading"><span class="tiny-label">THE LITTLE DETAILS</span><span class="panel-star">${star}</span></div>
           <h2>布置你的冬日</h2>
           <div class="field-label"><span>场景形态</span><span class="field-note">ARRANGEMENT</span></div>
           <div class="segmented" role="group" aria-label="场景形态">
@@ -52,7 +56,7 @@ export class AlbumView {
             <button type="button" data-layout="SCATTER" aria-pressed="false">${scatter}<span>星光散落</span></button>
           </div>
           <div class="photo-import">
-            <button class="import-button" id="choose-photos" type="button">＋ 选择我的照片</button>
+             <button class="import-button" id="choose-photos" type="button">${plus}<span>选择我的照片</span></button>
             <input id="photo-files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple hidden />
             <div class="import-meta"><span>JPG · PNG · WEBP / 最多 24 张</span><button id="restore-examples" type="button">恢复示例</button></div>
             <p id="import-progress" role="status" hidden></p>
@@ -79,9 +83,9 @@ export class AlbumView {
           <span class="control-divider"></span>
           <button class="layout-toggle" id="toggle-layout" type="button">${scatter}<span>展开回忆</span></button>
           <button class="rotation-button" id="toggle-rotation" type="button" aria-label="暂停自转" aria-pressed="true">${pause}</button>
-          <button class="dock-button" id="reset-scene" type="button" title="重置 · R" aria-label="重置场景"><span>↺</span></button>
-          <button class="dock-button" id="toggle-panel" type="button" title="面板 · H" aria-label="隐藏设置面板" aria-expanded="true" aria-controls="settings-panel"><span>☷</span></button>
-          <button class="dock-button" id="toggle-fullscreen" type="button" title="全屏 · F" aria-label="进入全屏" aria-pressed="false"><span>⛶</span></button>
+           <button class="dock-button" id="reset-scene" type="button" title="重置 · R" aria-label="重置场景"><span class="icon">${reset}</span></button>
+           <button class="dock-button" id="toggle-panel" type="button" title="面板 · H" aria-label="隐藏设置面板" aria-expanded="true" aria-controls="settings-panel"><span class="icon">${menu}</span></button>
+           <button class="dock-button" id="toggle-fullscreen" type="button" title="全屏 · F" aria-label="进入全屏" aria-pressed="false"><span class="icon">${fullscreen}</span></button>
         </div>
         <div class="focus-caption" id="focus-caption" hidden>
           <button type="button" id="previous-photo" aria-label="上一张照片">←</button>
@@ -162,7 +166,7 @@ export class AlbumView {
     this.root.dataset.photoAnimating = String(state.photoAnimating);
     this.root.dataset.quality = state.quality;
     this.root.dataset.panel = String(state.panelVisible);
-    this.root.style.setProperty('--panel-space', state.panelVisible ? '290px' : '0px');
+    this.root.style.setProperty('--panel-space', state.panelVisible ? '326px' : '0px');
     const focused = state.photoMode === 'FOCUS' || state.photoMode === 'RETURNING';
     this.root.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.layout === state.layout));

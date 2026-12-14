@@ -7,6 +7,7 @@ export interface PhotoCard {
   id: string;
   group: Group;
   face: Mesh<PlaneGeometry, MeshBasicMaterial>;
+  backFace: Mesh<PlaneGeometry, MeshBasicMaterial>;
   anchor: PhotoAnchor;
   photo: LoadedPhoto;
   frame: MeshStandardMaterial;
@@ -34,12 +35,19 @@ export class PhotoCards {
       const backing = new Mesh(new BoxGeometry(width + border * 2, height + border * 2, thickness), frame);
       const mat = new Mesh(new PlaneGeometry(width + 0.035, height + 0.035), this.mat);
       mat.position.z = thickness / 2 + 0.002;
+      const backMat = new Mesh(mat.geometry.clone(), this.mat);
+      backMat.position.z = -mat.position.z;
+      backMat.rotation.y = Math.PI;
       const face = new Mesh(new PlaneGeometry(width, height), new MeshBasicMaterial({ map: photo.texture }));
       face.position.z = thickness / 2 + 0.004;
       face.userData.photoId = photo.id;
-      group.add(backing, mat, face);
+      const backFace = new Mesh(face.geometry.clone(), face.material);
+      backFace.position.z = -face.position.z;
+      backFace.rotation.y = Math.PI;
+      backFace.userData.photoId = photo.id;
+      group.add(backing, mat, backMat, face, backFace);
       this.group.add(group);
-      return { id: photo.id, group, face, anchor: anchors[index], photo, frame,
+      return { id: photo.id, group, face, backFace, anchor: anchors[index], photo, frame,
         width: width + border * 2, height: height + border * 2 };
     });
     this.group.name = 'photo-cards';

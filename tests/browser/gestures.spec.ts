@@ -521,7 +521,7 @@ test('runtime rotates the tree and opens consecutive album photos by pinching wi
   const stream = await (await downloading).createReadStream();
   const chunks = []; for await (const chunk of stream!) chunks.push(chunk);
   const record = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  expect(record.config.version).toBe('p0-2026-12-09.9');
+  expect(record.config.version).toBe('p0-2026-12-14.10');
   expect(record.diagnostics.stale).toBe(0);
   expect(record.diagnostics.tracking.lastGesturePhotoId).toBe(photoIds[1]);
   expect(record.diagnostics.tracking.nextPhotoId).toBe(photoIds[2]);

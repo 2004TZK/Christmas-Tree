@@ -1,5 +1,5 @@
 export const GESTURE_CONFIG = {
-  version: 'p0-2026-12-09.9',
+  version: 'p0-2026-12-14.10',
   delegate: 'GPU' as 'CPU' | 'GPU',
   detectionConfidence: 0.60,
   presenceConfidence: 0.60,
@@ -24,6 +24,7 @@ export const GESTURE_CONFIG = {
   pinchReleaseMs: 120,
   openMs: 300,
   fistMs: 350,
+  fastLayout: { openMs: 220, fistMs: 260, minSamples: 5 },
   acquireMs: 300,
   neutralMs: 200,
   layoutCooldownMs: 700,

@@ -105,22 +105,19 @@ test('real photo picking distinguishes clicks from drags, backs and occlusion', 
     const module = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
     const { scene } = await import(module);
     scene.scene.updateMatrixWorld(true);
-    let goldBackIgnored = false;
     let visible;
     for (const card of scene.photos.cards) {
       const p = card.group.position.clone(); card.face.getWorldPosition(p); p.project(scene.camera);
       const x = (p.x + 1) / 2 * innerWidth, y = (1 - p.y) / 2 * innerHeight;
-      if (card.id === scene.photos.cards[5].id) goldBackIgnored = scene.pickPhoto(x, y) !== card.id;
       if (scene.pickPhoto(x, y) === card.id) visible = { id: card.id, x, y };
     }
-    return { goldBackIgnored, visible };
+    return { visible };
   });
-  expect(pickChecks.goldBackIgnored).toBe(true);
   expect(pickChecks.visible).toBeTruthy();
   const occlusion = await page.evaluate(async ({ id, x, y }) => {
     const module = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
     const { scene } = await import(module);
-    // Put an opaque gold back directly between the camera and a visible face.
+    // A photo's back is selectable and blocks the photo behind it.
     const visible = scene.photos.cards.find((card: any) => card.id === id);
     const blocker = scene.photos.cards.find((card: any) => card.id !== id);
     const position = blocker.group.position.clone();
@@ -137,9 +134,9 @@ test('real photo picking distinguishes clicks from drags, backs and occlusion', 
     blocker.group.position.copy(position);
     blocker.group.quaternion.copy(rotation);
     blocker.group.scale.copy(scale);
-    return picked;
+    return { picked, blockerId: blocker.id };
   }, pickChecks.visible!);
-  expect(occlusion).toBeNull();
+  expect(occlusion.picked).toBe(occlusion.blockerId);
   await page.mouse.click(pickChecks.visible!.x, pickChecks.visible!.y);
   await expect(page.locator('#app')).toHaveAttribute('data-focus-id', pickChecks.visible!.id);
   await settled(page);

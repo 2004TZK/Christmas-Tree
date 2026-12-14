@@ -4,7 +4,7 @@ import { GESTURE_CONFIG as C } from './config';
 import { extractFeatures, mirrorToArea, smooth } from './features';
 import type { HandFeatures } from './features';
 import { AdaptivePointFilter } from './filters';
-import { LayoutEvidence } from './stability';
+import { PoseEvidence } from './stability';
 import type { GestureFeedback, GestureFrame, Point, Pose, TrackingState } from './types';
 
 export interface GestureSurface {
@@ -42,9 +42,8 @@ export class GestureController {
   private pinch = 1;
   private releaseObserved = false;
   private releaseSince: number | null = null;
-  private pinchSince: number | null = null;
   private releaseFocusSince: number | null = null;
-  private readonly layoutEvidence = new LayoutEvidence();
+  private readonly evidence = new PoseEvidence();
   private readonly palmFilter = new AdaptivePointFilter(C.motionFilter.palm);
   private latched: Pose | null = null;
   private lastLayout = -Infinity;
@@ -76,10 +75,10 @@ export class GestureController {
   }
 
   interrupt() {
-    this.releaseObserved = false; this.releaseSince = null; this.pinchSince = null; this.releaseFocusSince = null;
+    this.releaseObserved = false; this.releaseSince = null; this.releaseFocusSince = null;
     this.ownedFocus = null; this.focusSerial++; this.palm = null;
     this.pinchConsumed = true;
-    this.layoutEvidence.reset(); this.palmFilter.reset(); this.latched = null;
+    this.evidence.reset(); this.palmFilter.reset(); this.latched = null;
     this.needsNeutral = true; this.neutralSince = null; this.consumedReleasePose = null; this.noHandSince = null;
     this.clearTransientInteraction();
     this.publish({ tracking: this.tracking, pose: 'UNKNOWN', message: '捏合一次打开下一张照片' });
@@ -91,8 +90,8 @@ export class GestureController {
   }
 
   private clearTimers() {
-    this.pinchSince = null; this.releaseSince = null; this.releaseFocusSince = null;
-    this.layoutEvidence.reset(); this.palmFilter.reset(); this.neutralSince = null;
+    this.releaseSince = null; this.releaseFocusSince = null;
+    this.evidence.reset(); this.palmFilter.reset(); this.neutralSince = null;
     this.coordinator.observeNeutral(false, this.lastValid);
   }
 
@@ -130,7 +129,7 @@ export class GestureController {
         rotationReady: Boolean(this.rotationBase), layout: state.layout,
         transitioning: state.transitioning, needsNeutral: this.needsNeutral,
         releaseObserved: this.releaseObserved, consumedReleasePose: this.consumedReleasePose,
-        layoutEvidenceMs: this.layoutEvidence.duration(hand.pose) });
+        layoutEvidenceMs: hand.pose === 'PINCH' ? 0 : this.evidence.duration(hand.pose) });
       if (this.observations.length > 240) this.observations.shift();
     }
   }
@@ -197,16 +196,16 @@ export class GestureController {
       this.ownedFocus = null; this.releaseObserved = false; this.needsNeutral = true;
       this.neutralSince = null; this.consumedReleasePose = null;
     }
-    this.layoutEvidence.observe(hand, at);
+    this.evidence.observe(hand, at, stable && !this.needsNeutral && !this.pinchConsumed && delta <= C.continuityMs);
     const browseBlocked = !this.coordinator.scene.canBrowse || state.transitioning || state.photoMode === 'RETURNING';
     // A pinch seen during an animation is already consumed, including while
     // acquiring the hand. Finishing capture must not queue it for later.
     if (browseBlocked && !this.ownedFocus && hand.pose === 'PINCH') this.pinchConsumed = true;
     const allowed = this.coordinator.allowsGesture(now);
     if (!stable || !allowed) {
-      this.clearTransientInteraction(); this.pinchSince = null;
+      this.clearTransientInteraction();
       // Acquisition can gather evidence, but blocked input never stores a command.
-      if (!allowed) this.layoutEvidence.reset();
+      if (!allowed) this.evidence.reset();
       const gate = this.coordinator.getDiagnostics(now);
       const blocked = gate.blocked.includes('window-blur') ? '窗口未激活，请返回相册窗口'
         : gate.blocked.includes('form') || gate.blocked.includes('control') ? '正在编辑设置或输入，请结束编辑后继续'
@@ -225,7 +224,7 @@ export class GestureController {
     }
     if (hand.pose !== 'UNKNOWN' && hand.pose !== this.latched) this.latched = null;
     if (browseBlocked) {
-      this.clearTransientInteraction(); this.pinchSince = null;
+      this.clearTransientInteraction();
       // Consume blocked gestures instead of storing them for the end of an animation.
       if (hand.pose === 'OPEN' || hand.pose === 'FIST') {
         this.latched = hand.pose;
@@ -240,10 +239,8 @@ export class GestureController {
       && hand.pinchRatio <= C.pinchEnter && this.pinch <= C.pinchEnter + C.pinchFilteredTolerance;
     if (pinching) {
       this.rotationBase = null; this.coordinator.pause('rotation', false);
-      if (this.pinchSince === null) {
-        this.pinchSince = at;
-      }
-      if (at - this.pinchSince >= C.pinchEnterMs && !this.pinchConsumed) {
+      // Count strict raw contact during acquisition and smoothing. Both gates must still pass now.
+      if (this.evidence.duration('PINCH') >= C.pinchEnterMs && !this.pinchConsumed) {
         const target = this.nextPhotoId();
         const serial = ++this.focusSerial;
         this.pinchConsumed = true;
@@ -257,20 +254,17 @@ export class GestureController {
       this.feedback('PINCH', !this.coordinator.scene.photoIds.length ? '相册暂无照片，请先添加照片'
         : this.pinchConsumed ? '请先松开，再捏合打开下一张照片' : '保持捏合，正在打开下一张照片'); return;
     }
-    this.pinchSince = null;
-    const poseDuration = this.layoutEvidence.duration(hand.pose);
-    if ((hand.pose === 'OPEN' || hand.pose === 'FIST') && !this.needsNeutral && this.latched !== hand.pose
-      && poseDuration >= (hand.pose === 'OPEN' ? C.openMs : C.fistMs)) {
+
+    const layoutReady = (hand.pose === 'OPEN' || hand.pose === 'FIST') && this.evidence.layoutReady(hand.pose);
+    if (layoutReady && !this.needsNeutral && this.latched !== hand.pose && at - this.lastLayout >= C.layoutCooldownMs) {
       this.latched = hand.pose;
-      if (at - this.lastLayout >= C.layoutCooldownMs) {
-        const layout = hand.pose === 'OPEN' ? 'SCATTER' : 'TREE';
-        if (this.coordinator.layout(layout, now)) { this.lastLayout = at; this.surface.command?.(layout, at); }
-      }
+      const layout = hand.pose === 'OPEN' ? 'SCATTER' : 'TREE';
+      if (this.coordinator.layout(layout, now)) { this.lastLayout = at; this.surface.command?.(layout, at); }
     }
     const rotationPose = (hand.pose === 'OPEN' && this.coordinator.scene.state.layout === 'SCATTER')
       || (hand.pose === 'FIST' && this.coordinator.scene.state.layout === 'TREE');
     if (rotationPose && !this.needsNeutral && !this.coordinator.scene.state.transitioning
-      && poseDuration >= (hand.pose === 'OPEN' ? C.openMs : C.fistMs) && mirrorToArea(hand.palm)) {
+      && layoutReady && mirrorToArea(hand.palm)) {
       this.coordinator.pause('rotation', true);
       if (this.rotationBase) {
         const dx = this.palm.x - this.rotationBase.x, dy = this.palm.y - this.rotationBase.y;
@@ -305,12 +299,12 @@ export class GestureController {
     const owned = this.ownedFocus;
     if (owned && this.coordinator.returnPhoto(owned.serial, owned.id)) this.surface.command?.('return', at, owned.id);
     this.ownedFocus = null; this.releaseFocusSince = null;
-    this.pinchSince = null; this.pinchConsumed = !this.releaseObserved;
+    this.pinchConsumed = !this.releaseObserved;
     this.needsNeutral = true; this.neutralSince = null;
     // A lost hand was holding the owned pinch. Its new layout pose can prepare
     // recovery even when tracking expiry has already cleared the previous hand.
     this.consumedReleasePose = this.previous?.pose ?? 'PINCH';
-    this.layoutEvidence.reset(); this.clearTransientInteraction();
+    this.evidence.reset(); this.clearTransientInteraction();
     this.publish({ tracking: this.tracking, pose: 'UNKNOWN', message });
   }
 
@@ -321,12 +315,13 @@ export class GestureController {
   private publish(value: GestureFeedback) { this.lastFeedback = value; this.surface.feedback(value); }
 
   getDiagnostics(now: number) {
+    const evidence = this.evidence.getDiagnostics();
     return { tracking: this.tracking, pose: this.previous?.pose ?? 'UNKNOWN', needsNeutral: this.needsNeutral,
       consumedReleasePose: this.consumedReleasePose, latchedPose: this.latched,
-      layoutEvidence: this.layoutEvidence.getDiagnostics(),
+      layoutEvidence: evidence.pose === 'PINCH' ? { pose: null, evidenceMs: 0, uncertainMs: 0 } : evidence,
       releaseObserved: this.releaseObserved, pinchConsumed: this.pinchConsumed,
       nextPhotoId: this.nextPhotoId(), lastGesturePhotoId: this.lastGesturePhotoId,
-      pinchConfirming: this.pinchSince !== null && !this.pinchConsumed,
+      pinchConfirming: evidence.pose === 'PINCH' && !this.pinchConsumed,
       feedback: this.lastFeedback, rotationReady: Boolean(this.rotationBase),
       focusedId: this.ownedFocus?.id ?? null,
       lastSampleAgeMs: Number.isFinite(this.lastValid) ? now - this.lastValid : null,

@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { GESTURE_CONFIG as C } from '../src/gesture/config';
 import { extractFeatures, smooth } from '../src/gesture/features';
 import { AdaptivePointFilter } from '../src/gesture/filters';
-import { LayoutEvidence } from '../src/gesture/stability';
+import { PoseEvidence } from '../src/gesture/stability';
 import type { Pose } from '../src/gesture/types';
 import { handSample, layoutBoundarySample } from '../tests/helpers/gesture-samples';
 
@@ -12,7 +12,7 @@ const intervalMs = 50;
 const legacyCursorFilter = { minCutoffHz: 1.5, maxCutoffHz: 12, beta: 12, derivativeCutoffHz: 1 };
 
 function layoutTrace(pose: 'OPEN' | 'FIST', acquisition: boolean, boundary: boolean) {
-  const evidence = new LayoutEvidence();
+  const evidence = new PoseEvidence();
   let previous: Pose = 'UNKNOWN', since = 0;
   let baselineMs: number | null = null, currentMs: number | null = null;
   const required = pose === 'OPEN' ? C.openMs : C.fistMs;

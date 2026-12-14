@@ -20,14 +20,14 @@ export class GestureView {
   constructor(private readonly root: HTMLElement, toggle: () => void, saveDiagnostics: () => void) {
     this.panel = document.createElement('section');
     this.panel.className = 'gesture-panel'; this.panel.setAttribute('aria-label', '手势控制');
-    this.panel.innerHTML = `<div class="gesture-heading"><span>✧ 手势控制</span><button id="toggle-gesture" type="button" aria-pressed="false">开启手势</button></div>
+      this.panel.innerHTML = `<div class="gesture-heading"><span><b class="gesture-mark">GESTURE</b> 手势控制</span><button id="toggle-gesture" type="button" aria-pressed="false">开启手势</button></div>
       <p class="gesture-privacy">摄像头画面仅用于本机识别，不录制、不上传。</p>
       <p id="gesture-status" role="status">手势未开启 · 可直接使用键鼠</p>
       <div class="gesture-live" hidden><span class="camera-light"></span><span id="gesture-action">等待动作</span><button id="toggle-gesture-preview" type="button" aria-expanded="true">隐藏预览</button></div>
       <div class="gesture-preview" hidden><video id="gesture-video" muted autoplay playsinline aria-label="镜像摄像头预览"></video>
         <svg id="gesture-skeleton" viewBox="0 0 640 480" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect class="gesture-active-area" x="64" y="48" width="512" height="384" /></svg>
         <span class="preview-caption">镜像预览 · 手掌完整入框</span></div>
-      <div class="gesture-guide" hidden><span>🤏 捏合一次打开下一张照片</span><span>保持查看 · 松开归位 · 再捏合下一张</span><span>🖐 张掌展开并平移旋转</span><span>✊ 握拳收拢并平移旋转树形</span></div>
+       <div class="gesture-guide" hidden><span><b class="gesture-key">PINCH</b> 捏合一次打开下一张照片</span><span>保持查看 · 松开归位 · 再捏合下一张</span><span><b class="gesture-key">OPEN</b> 张掌展开并平移旋转</span><span><b class="gesture-key">FIST</b> 握拳收拢并平移旋转树形</span></div>
       <details class="gesture-help"><summary>识别后没有反应？</summary><p>保持动作3秒后保存诊断，仅含判定数值与状态，不含摄像头画面。</p><button id="save-gesture-diagnostics" type="button">保存诊断</button><span> ${C.version}</span></details>`;
     root.querySelector('.album')!.append(this.panel);
     this.video = this.panel.querySelector('video')!;

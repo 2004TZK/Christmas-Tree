@@ -22,7 +22,7 @@ test('shipped JPEGs, font, license and source records exist with varied aspect r
   assert.match(readFileSync('public/fonts/OFL.txt', 'utf8'), /SIL OPEN FONT LICENSE/);
 });
 
-test('cards preserve extreme image aspects, front-only textures and owned resource cleanup', () => {
+test('cards preserve extreme image aspects, photos on both sides and owned resource cleanup', () => {
   const photos = [[800, 600], [600, 800], [640, 640], [1, 10000], [10000, 1]].map(([width, height], i) => ({
     id: String(i), title: 'probe', filename: `${i}.jpg`, url: `/photos/${i}.jpg`, texture: new Texture(), width, height,
   }));
@@ -33,6 +33,9 @@ test('cards preserve extreme image aspects, front-only textures and owned resour
   for (const card of cards.cards) {
     assert.equal(card.face.material.side, FrontSide);
     assert.equal(card.face.material.map, card.photo.texture);
+    assert.equal(card.backFace.material, card.face.material);
+    assert.equal(card.backFace.position.z, -card.face.position.z);
+    assert.equal(card.backFace.rotation.y, Math.PI);
     assert.ok(Math.abs(card.face.geometry.parameters.width / card.face.geometry.parameters.height - card.photo.width / card.photo.height) < 1e-8);
     card.group.traverse((object: any) => {
       if (object.geometry) object.geometry.addEventListener('dispose', () => geometries.add(object.geometry));
@@ -44,7 +47,7 @@ test('cards preserve extreme image aspects, front-only textures and owned resour
   }
   cards.dispose();
   assert.equal(disposedTextures.size, photos.length);
-  assert.equal(geometries.size, photos.length * 3);
+  assert.equal(geometries.size, photos.length * 5);
 });
 
 test('local-only lint rejects direct, property, computed, dependency and module-boundary violations', () => {

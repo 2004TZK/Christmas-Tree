@@ -190,6 +190,65 @@ test('an isolated boundary wobble retains evidence at the low profile cadence wi
   assert.deepEqual(h.calls, ['SCATTER']);
 });
 
+test('strict pinch dwell overlaps acquisition and smoothing without skipping either gate', () => {
+  const entry = harness();
+  entry.send('PINCH', 300); assert.deepEqual(entry.calls, []);
+  entry.frame([handSample('PINCH')]); assert.deepEqual(entry.calls, ['focus:a']);
+
+  const rapid = harness(); rapid.send('OPEN', 700); rapid.state.transitioning = false;
+  rapid.send('PINCH', 100); assert.deepEqual(rapid.calls, ['SCATTER']);
+  rapid.frame([handSample('PINCH')]); assert.deepEqual(rapid.calls, ['SCATTER', 'focus:a']);
+
+  const marginal = harness(); marginal.send('OPEN', 700); marginal.state.transitioning = false;
+  for (let i = 0; i < 3; i++) marginal.frame([pinchApproachSample(0.249)]);
+  assert.deepEqual(marginal.calls, ['SCATTER']); // Filter still above the contact threshold.
+  marginal.frame([pinchApproachSample(0.249)]);
+  assert.deepEqual(marginal.calls, ['SCATTER', 'focus:a']);
+});
+
+test('one near-contact wobble pauses pinch evidence but separated tips and repeated noise reset it', () => {
+  for (const kind of ['near', 'separated', 'repeated', 'missing'] as const) {
+    const h = harness(); h.send('UNKNOWN', 600);
+    const contact = pinchApproachSample(0.15), near = pinchApproachSample(0.27);
+    h.frame([contact]); h.frame([contact]);
+    h.frame(kind === 'missing' ? [] : [kind === 'separated' ? pinchApproachSample(0.32) : near]);
+    h.frame([contact]);
+    if (kind === 'repeated') { h.frame([near]); h.frame([contact]); }
+    assert.deepEqual(h.calls, []);
+    h.frame([contact]);
+    assert.deepEqual(h.calls, kind === 'near' ? ['focus:a'] : [], kind);
+  }
+});
+
+test('only clear, densely sampled layouts can confirm early after tracking', () => {
+  for (const pose of ['OPEN', 'FIST'] as const) {
+    const h = harness(); h.state.layout = pose === 'OPEN' ? 'TREE' : 'SCATTER';
+    h.send('UNKNOWN', 700);
+    const fast = pose === 'OPEN' ? C.fastLayout.openMs : C.fastLayout.fistMs;
+    h.frame([handSample(pose)]);
+    for (let i = 0; i < 3; i++) h.frame([handSample(pose)], fast / 4);
+    assert.deepEqual(h.calls, []);
+    h.frame([handSample(pose)], fast / 4);
+    assert.deepEqual(h.calls, [pose === 'OPEN' ? 'SCATTER' : 'TREE']);
+  }
+  const sparse = harness(); sparse.send('UNKNOWN', 700);
+  for (let i = 0; i < 3; i++) sparse.frame([handSample('OPEN')], 120);
+  assert.deepEqual(sparse.calls, []);
+  const natural = harness(); natural.send('UNKNOWN', 700);
+  for (let i = 0; i < 6; i++) natural.frame([naturalOpenSample()]);
+  assert.deepEqual(natural.calls, []);
+  natural.frame([naturalOpenSample()]); assert.deepEqual(natural.calls, ['SCATTER']);
+});
+
+test('holding a new pose through cooldown works only if it is still confirmed when cooldown ends', () => {
+  for (const held of [true, false]) {
+    const h = harness(); h.send('OPEN', 350); h.state.transitioning = false;
+    h.send('FIST', 400); assert.deepEqual(h.calls, ['SCATTER']);
+    h.send(held ? 'FIST' : 'UNKNOWN', 300);
+    assert.deepEqual(h.calls, held ? ['SCATTER', 'TREE'] : ['SCATTER']);
+  }
+});
+
 test('one pinch opens one photo, and the next pinch advances only after release', () => {
   const h = harness();
   h.send('PINCH', 600); assert.deepEqual(h.calls, ['focus:a']);
