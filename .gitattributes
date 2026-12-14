@@ -1,3 +1,4 @@
 # Keep the shipped loader files byte-identical to the SHA-256 manifest on Windows.
 public/mediapipe/wasm/*.js text eol=lf
 public/mediapipe/wasm/*.mjs text eol=lf
+scripts/*.sh text eol=lf
