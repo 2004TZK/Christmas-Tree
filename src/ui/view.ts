@@ -14,7 +14,7 @@ const menu = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M
 const fullscreen = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export type ViewActions = Pick<ChristmasScene, 'setLayout' | 'setAutoRotate' | 'setGlow' | 'setQuality'
-  | 'reset' | 'returnPhoto' | 'selectNext' | 'setPanelVisible'> & {
+  | 'reset' | 'setPanelVisible'> & {
     importFiles: (files: File[]) => void;
     restoreExamples: () => void;
     cancelImport: () => void;
@@ -28,7 +28,7 @@ export class AlbumView {
   private readonly abort = new AbortController();
   private state: SceneState = { layout: 'TREE', autoRotate: true, transitioning: false, photoCount: 0,
     photoMode: 'BROWSE', selectedId: null, focusId: null, photoAnimating: false,
-    focusedTitle: '', focusedIndex: 0, panelVisible: true, quality: 'STANDARD' };
+    panelVisible: true, quality: 'STANDARD' };
   private boundActions?: ViewActions;
   private noticeTimer = 0;
   private importBusy = false;
@@ -87,12 +87,6 @@ export class AlbumView {
            <button class="dock-button" id="toggle-panel" type="button" title="面板 · H" aria-label="隐藏设置面板" aria-expanded="true" aria-controls="settings-panel"><span class="icon">${menu}</span></button>
            <button class="dock-button" id="toggle-fullscreen" type="button" title="全屏 · F" aria-label="进入全屏" aria-pressed="false"><span class="icon">${fullscreen}</span></button>
         </div>
-        <div class="focus-caption" id="focus-caption" hidden>
-          <button type="button" id="previous-photo" aria-label="上一张照片">←</button>
-          <div><span id="focus-counter"></span><p id="focus-title"></p></div>
-          <button type="button" id="next-photo" aria-label="下一张照片">→</button>
-          <button type="button" id="return-photo">返回相册 <kbd>Esc</kbd></button>
-        </div>
         <p class="scene-help" id="scene-help">点击照片查看 · 拖动旋转 · 滚轮缩放 · 空格切换形态 · ← → 选图 / Enter 查看</p>
         <footer class="footer"><span>MADE OF LIGHT & LITTLE MEMORIES</span><span class="local-note"><i></i> 本地珍藏 · 冬日相册</span></footer>
         <div class="loading" id="loading" role="status"><div class="loading-star">${star}</div><p id="loading-message">正在点亮你的圣诞树</p><div class="loading-track"><span id="loading-progress"></span></div><span class="loading-caption">A LITTLE MAGIC IS ON ITS WAY</span></div>
@@ -126,9 +120,6 @@ export class AlbumView {
     this.find('#reset-scene').addEventListener('click', () => sceneAction(() => actions.reset()), options);
     this.find('#toggle-panel').addEventListener('click', () => sceneAction(() => this.togglePanel()), options);
     this.find('#toggle-fullscreen').addEventListener('click', () => { this.toggleFullscreen(); }, options);
-    this.find('#return-photo').addEventListener('click', () => sceneAction(() => actions.returnPhoto()), options);
-    this.find('#previous-photo').addEventListener('click', () => sceneAction(() => actions.selectNext(-1)), options);
-    this.find('#next-photo').addEventListener('click', () => sceneAction(() => actions.selectNext(1)), options);
     this.find('#choose-photos').addEventListener('click', () => {
       actions.setFilePicker(true); this.find<HTMLInputElement>('#photo-files').click();
     }, options);
@@ -176,13 +167,6 @@ export class AlbumView {
     this.find('#photo-count').textContent = String(state.photoCount);
     this.find<HTMLSelectElement>('#quality').value = state.quality;
     this.find<HTMLButtonElement>('#toggle-layout').disabled = focused;
-    this.find('#focus-caption').hidden = !focused;
-    this.find('#focus-title').textContent = state.focusedTitle;
-    this.find('#focus-counter').textContent = `${state.focusedIndex} / ${state.photoCount}`;
-    for (const selector of ['#previous-photo', '#next-photo']) {
-      this.find<HTMLButtonElement>(selector).disabled = state.photoAnimating || state.photoCount < 2;
-    }
-    this.find<HTMLButtonElement>('#return-photo').disabled = state.photoMode === 'RETURNING';
     this.find('#scene-help').textContent = focused
       ? '← → 浏览照片 · 点击空白处或按 Esc 返回 · R 重置'
       : state.photoMode === 'HOVER' ? '已选中照片 · 点击或按 Enter 查看 · ← → 切换选择'

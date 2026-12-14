@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import catalog from '../../src/photos/catalog.json' with { type: 'json' };
 
 const devUrl = `http://127.0.0.1:${process.env.ALBUM_DEVELOPMENT_PORT ?? '5175'}/`;
 
@@ -23,14 +24,15 @@ test('keyboard focus is stable, bounded, switchable, and resets from any animati
   await expect(page.locator('#app')).toHaveAttribute('data-photo-mode', 'FOCUS');
   await settled(page);
   const focused = await page.locator('#app').getAttribute('data-focus-id');
-  await expect(page.locator('#focus-counter')).toHaveText('1 / 12');
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', catalog[0].id);
+  await expect(page.locator('#focus-caption')).toHaveCount(0);
   await expect(page.locator('#toggle-layout')).toBeDisabled();
   await page.keyboard.press('Space');
   await page.mouse.wheel(0, -2000);
   await expect(page.locator('#app')).toHaveAttribute('data-layout', 'TREE');
   await expect(page.locator('#app')).toHaveAttribute('data-focus-id', focused!);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#focus-counter')).toHaveText('2 / 12');
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', catalog[1].id);
   await settled(page);
   await page.keyboard.press('Escape');
   await settled(page);
@@ -156,7 +158,7 @@ test('shortcuts respect controls and repetition; panel/fullscreen preserve a foc
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('Enter');
   await settled(page);
-  await expect(page.locator('#focus-counter')).toHaveText('12 / 12');
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', catalog[catalog.length - 1].id);
   await page.keyboard.press('h');
   await expect(page.getByRole('complementary')).toBeHidden();
   await expect(page.getByRole('button', { name: '显示设置面板' })).toBeVisible();
@@ -165,7 +167,9 @@ test('shortcuts respect controls and repetition; panel/fullscreen preserve a foc
   await page.getByRole('button', { name: '进入全屏' }).click();
   await expect(page.getByRole('button', { name: '退出全屏' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: '退出全屏' }).click();
-  await page.getByRole('button', { name: '返回相册' }).click();
+  await page.locator('canvas').focus();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#app')).toHaveAttribute('data-photo-mode', 'BROWSE');
   await settled(page);
   await page.getByRole('button', { name: '显示设置面板' }).click();
   await expect(page.getByRole('complementary')).toBeVisible();

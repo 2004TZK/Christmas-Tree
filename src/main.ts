@@ -132,8 +132,8 @@ async function start() {
   coordinator = new InputCoordinator(scene);
   gestures = new GestureRuntime(document.querySelector<HTMLElement>('#app')!, coordinator, scene.canvas, () => scene!.state.quality);
   input = new SceneInput(scene, { togglePanel: () => view.togglePanel(), toggleFullscreen: () => { void view.toggleFullscreen(); } }, coordinator);
-  const manual = (action: () => void, behavior: 'adopt' | 'end' = 'end') => {
-    coordinator?.manual(performance.now(), behavior); action();
+  const manual = (action: () => void) => {
+    coordinator?.manual(performance.now(), 'end'); action();
   };
   view.bind({
     setLayout: (layout) => manual(() => scene?.setLayout(layout)),
@@ -141,8 +141,6 @@ async function start() {
     setGlow: (strength) => manual(() => scene?.setGlow(strength)),
     setQuality: (quality) => manual(() => { void changeQuality(quality); }),
     reset: () => manual(() => { input?.cancel(); scene?.reset(); }),
-    returnPhoto: () => manual(() => scene?.returnPhoto(), 'adopt'),
-    selectNext: (direction) => manual(() => scene?.selectNext(direction), 'adopt'),
     setPanelVisible: (visible) => manual(() => scene?.setPanelVisible(visible)),
     setFilePicker: (open) => coordinator?.setBlocked('file-picker', open),
     importFiles: (files) => { void choosePhotos(files); },

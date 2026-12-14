@@ -14,9 +14,7 @@ import { handSample, closedFistSample, layoutBoundarySample, naturalOpenSample, 
 function harness(photoIds = ['a', 'b']) {
   const calls: string[] = [];
   const state: SceneState = { layout: 'TREE', autoRotate: false, transitioning: false, photoCount: photoIds.length,
-    photoMode: 'BROWSE', selectedId: null, focusId: null, photoAnimating: false, focusedTitle: '',
-    focusedIndex: 0, panelVisible: true, quality: 'STANDARD' };
-  let paused = false;
+    photoMode: 'BROWSE', selectedId: null, focusId: null, photoAnimating: false, panelVisible: true, quality: 'STANDARD' };
   const scene: GestureScene = {
     state, get canBrowse() { return !state.focusId; },
     photoIds,
@@ -25,7 +23,6 @@ function harness(photoIds = ['a', 'b']) {
     returnPhoto: () => { calls.push('return'); state.photoMode = 'RETURNING'; state.photoAnimating = true; },
     setLayout: (layout) => { calls.push(layout); state.layout = layout; state.transitioning = true; },
     rotate: (x, y) => calls.push(`rotate:${x.toFixed(3)},${y.toFixed(3)}`),
-    setRotationPaused: (value) => { paused = value; },
   };
   const coordinator = new InputCoordinator(scene);
   let feedback: GestureFeedback | undefined;
@@ -43,7 +40,7 @@ function harness(photoIds = ['a', 'b']) {
   };
   const finishReturn = () => { state.focusId = null; state.photoMode = 'BROWSE'; state.photoAnimating = false; };
   return { calls, scene, coordinator, controller, state, frame, send, finishReturn,
-    get time() { return time; }, get paused() { return paused; }, get feedback() { return feedback; } };
+    get time() { return time; }, get rotationReady() { return controller.getDiagnostics(time).rotationReady; }, get feedback() { return feedback; } };
 }
 
 test('geometry recognizes active synthetic poses on both hands; mirror and aspect scaling are applied once', () => {
@@ -371,12 +368,12 @@ test('relaxed pinches work on either hand with variable continuous sampling and 
   }
 });
 
-test('former pointing and C-shaped gestures cannot select a photo or pause rotation on their own', () => {
+test('former pointing and C-shaped gestures cannot select a photo or enable gesture rotation on their own', () => {
   for (const hand of [naturalPointSample(), pinchAimSample(), pinchAimSample(0.96)]) {
     const h = harness();
     for (let i = 0; i < 30; i++) h.frame([hand]);
     assert.equal(h.feedback!.pose, 'UNKNOWN');
-    assert.equal(h.state.selectedId, null); assert.equal(h.paused, false); assert.deepEqual(h.calls, []);
+    assert.equal(h.state.selectedId, null); assert.equal(h.rotationReady, false); assert.deepEqual(h.calls, []);
   }
 });
 
@@ -575,7 +572,7 @@ test('rotation accumulates small movements, stops on invalid frames and reacquir
   const h = harness(); h.send('OPEN', 800); h.state.transitioning = false; h.send('OPEN', 300);
   for (let i = 1; i <= 20; i++) h.frame([handSample('OPEN', 'Right', i * 0.001)]);
   assert.ok(h.calls.some((call) => call.startsWith('rotate:')));
-  h.frame([]); assert.equal(h.paused, false);
+  h.frame([]); assert.equal(h.rotationReady, false);
   const before = h.calls.length;
   h.frame([handSample('OPEN', 'Right', 0.15)], 350);
   assert.equal(h.calls.length, before);
@@ -603,7 +600,7 @@ test('holding a fist can rotate the settled tree without opening the layout or s
   assert.equal(h.state.layout, 'TREE');
   assert.ok(h.calls.every((call) => call !== 'SCATTER' && !call.startsWith('focus:')));
   const before = h.calls.length; h.frame([]);
-  assert.equal(h.paused, false);
+  assert.equal(h.rotationReady, false);
   h.frame([handSample('FIST', 'Right', 0.18)], 350);
   assert.equal(h.calls.length, before);
 });
@@ -622,8 +619,8 @@ test('a gap over 150ms resets pinch dwell and no-hand samples immediately cancel
   const h = harness(); h.send('UNKNOWN', 500); h.frame([handSample('PINCH')]);
   h.frame([handSample('PINCH')], 170); h.frame([handSample('PINCH')]); assert.deepEqual(h.calls, []);
   h.send('PINCH', 150); assert.deepEqual(h.calls, ['focus:a']);
-  const stopped = harness(); stopped.send('FIST', 650); assert.equal(stopped.paused, true);
-  stopped.frame([]); assert.equal(stopped.paused, false);
+  const stopped = harness(); stopped.send('FIST', 650); assert.equal(stopped.rotationReady, true);
+  stopped.frame([]); assert.equal(stopped.rotationReady, false);
 });
 
 test('interrupted acquisition restarts its timer and a valid new pose rearms a layout after a brief loss', () => {

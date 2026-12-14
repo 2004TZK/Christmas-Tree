@@ -137,13 +137,6 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 8px; border: 2px sol
 .retry-button { margin-top: 8px; border: 1px solid #9e8050; padding: 10px 24px; background: transparent; color: #efd39c; font-size: 12px; border-radius: 9px; }
 .toast { position: absolute; z-index: 5; top: 18px; right: 28px; max-width: min(calc(100% - 56px), 420px); display: flex; align-items: flex-start; gap: 16px; padding: 12px 20px; background: #10283e; border: 1px solid #9e8050; border-radius: 12px; font-size: 12px; line-height: 1.8; color: #efd39c; box-shadow: 0 15px 45px rgb(1 7 15 / 28%); }
 .toast button { flex-shrink: 0; border: 0; padding: 0; background: transparent; font-size: 19px; }
-.focus-caption { position: absolute; z-index: 4; bottom: 151px; left: calc((100% - var(--panel-space)) / 2); transform: translateX(-50%); display: flex; gap: 16px; align-items: center; padding: 10px 16px; border: 1px solid rgb(223 194 138 / 20%); background: rgb(7 24 42 / 90%); border-radius: 13px; max-width: calc(100% - var(--panel-space) - 40px); box-shadow: 0 16px 50px rgb(1 7 15 / 25%); backdrop-filter: blur(16px); }
-.focus-caption button { color: var(--gold-bright); font-size: 16px; background: transparent; border: 0; padding: 5px; white-space: nowrap; }
-.focus-caption div { min-width: 100px; text-align: center; }
-#focus-counter { color: #b9c8d0; font-size: 9px; letter-spacing: 3px; }
-#focus-title { color: #ece5d5; font-size: 12px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 5px 0 0; }
-#return-photo { font-size: 11px; padding-left: 16px; border-left: 1px solid var(--line); }
-kbd { font-size: 9px; padding: 2px 4px; color: #8fa4b5; border: 1px solid #526577; border-radius: 4px; margin-left: 6px; }
 .scene-help { position: absolute; z-index: 2; bottom: 37px; left: 0; width: calc(100% - var(--panel-space)); margin: 0; padding: 0 20px; text-align: center; font-size: 9px; line-height: 1.6; color: #8fa4b5; letter-spacing: 1px; pointer-events: none; }
 [data-photo-mode='FOCUS'] .poem, [data-photo-mode='RETURNING'] .poem { opacity: 0; }
 .recovery { z-index: 6; position: absolute; inset: 0; background: rgb(4 14 32 / 94%); display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 30px; text-align: center; font-size: 14px; line-height: 2; }
@@ -213,8 +206,6 @@ kbd { font-size: 9px; padding: 2px 4px; color: #8fa4b5; border: 1px solid #52657
   .scene-indicator { display: none; }
   .control-divider { display: none; }
   .layout-toggle { padding: 10px 8px; font-size: 10px; letter-spacing: 0; }
-  .focus-caption { bottom: 118px; max-width: calc(100% - 24px); gap: 7px; padding: 8px; }
-  #return-photo { padding-left: 8px; }
   .scene-help { bottom: 27px; font-size: 8px; }
   .footer { display: none; }
 }

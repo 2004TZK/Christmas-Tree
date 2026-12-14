@@ -69,11 +69,11 @@ test('scene lifecycle preserves animation continuity, rotation preference and in
     const settled = scene.progress === 0 && !scene.state.transitioning;
     const rotationOff = scene.subject.rotation.y === initialAngle;
     scene.setAutoRotate(true);
-    scene.setRotationPaused(true);
+    scene.setDragging(true);
     frame();
     const paused = scene.subject.rotation.y === initialAngle;
-    scene.setRotationPaused(false);
-    frame();
+    scene.setDragging(false);
+    for (let i = 0; i < 26; i++) { scene.animate(timestamp += 50); cancelAnimationFrame(scene.animationId); }
     const resumed = scene.subject.rotation.y > initialAngle;
     const snowIndependent = scene.snow.points.parent === scene.scene;
     const time = scene.time;
@@ -92,14 +92,28 @@ test('scene lifecycle preserves animation continuity, rotation preference and in
     scene.focusPhoto(scene.photoIds[0]);
     for (let i = 0; i < 11; i++) { scene.animate(timestamp += 1000 / 15); cancelAnimationFrame(scene.animationId); }
     const lowFpsFocus = !scene.state.photoAnimating && scene.state.photoMode === 'FOCUS';
+    const focusedCard = scene.focusCard.group;
+    const fixedPose = focusedCard.matrixWorld.clone();
+    const focusYaw = scene.subject.rotation.y;
+    frame();
+    const rotatingBehindPhoto = scene.subject.rotation.y > focusYaw && focusedCard.matrixWorld.equals(fixedPose);
+    scene.setAutoRotate(false);
+    const stoppedYaw = scene.subject.rotation.y;
+    frame();
+    const focusRespectsSwitch = scene.subject.rotation.y === stoppedYaw;
+    scene.setAutoRotate(true);
     scene.returnPhoto();
     for (let i = 0; i < 11; i++) { scene.animate(timestamp += 1000 / 15); cancelAnimationFrame(scene.animationId); }
+    const returnYaw = scene.subject.rotation.y;
+    frame();
+    const continuousReturn = returnYaw > stoppedYaw && scene.subject.rotation.y > returnYaw
+      && focusedCard.parent === scene.photos.group;
     const lowFpsReturn = !scene.state.photoAnimating && !scene.state.focusId;
     scene.dispose();
     const disposed = target.querySelector('canvas') === null;
     target.remove();
     return { continuous, settled, rotationOff, paused, resumed, snowIndependent, boundedDelta, visibilityReset,
-      lowFpsLayout, lowFpsFocus, lowFpsReturn, disposed };
+      lowFpsLayout, lowFpsFocus, rotatingBehindPhoto, focusRespectsSwitch, continuousReturn, lowFpsReturn, disposed };
   });
   for (const [name, passed] of Object.entries(result)) expect(passed, name).toBe(true);
 });

@@ -64,7 +64,7 @@ export class GestureRuntime {
     document.addEventListener('pointerdown', (event) => {
       const target = event.target as Element;
       if (target.closest('.gesture-panel')) return;
-      this.coordinator.manual(performance.now(), target === canvas || target.closest('.focus-caption') ? 'adopt' : 'end');
+      this.coordinator.manual(performance.now(), target === canvas ? 'adopt' : 'end');
       this.coordinator.setBlocked('control', Boolean(target.closest('input, select, textarea, [contenteditable="true"]')));
     }, { ...options, capture: true });
     const endControl = () => { this.coordinator.setBlocked('control', false); this.syncFormBlock(); };

@@ -80,13 +80,8 @@ export class GestureController {
     this.pinchConsumed = true;
     this.evidence.reset(); this.palmFilter.reset(); this.latched = null;
     this.needsNeutral = true; this.neutralSince = null; this.consumedReleasePose = null; this.noHandSince = null;
-    this.clearTransientInteraction();
-    this.publish({ tracking: this.tracking, pose: 'UNKNOWN', message: '捏合一次打开下一张照片' });
-  }
-
-  private clearTransientInteraction() {
     this.rotationBase = null;
-    this.coordinator.clearFeedback();
+    this.publish({ tracking: this.tracking, pose: 'UNKNOWN', message: '捏合一次打开下一张照片' });
   }
 
   private clearTimers() {
@@ -101,7 +96,7 @@ export class GestureController {
     // would erase every dwell while the next valid result is still in flight.
     if (now - this.lastReceived <= C.continuityMs) return;
     const gap = now - this.lastValid;
-    this.clearTimers(); this.clearTransientInteraction();
+    this.clearTimers(); this.rotationBase = null;
     this.tracking = this.previous ? 'LOST' : 'NO_HAND';
     if (gap > C.clearLostMs) {
       this.previous = null; this.acquiredAt = null; this.palm = null;
@@ -140,7 +135,7 @@ export class GestureController {
     }
     const hand = associateHand(hands, this.previous);
     if (!hand) {
-      this.clearTimers(); this.clearTransientInteraction(); this.acquiredAt = null;
+      this.clearTimers(); this.rotationBase = null; this.acquiredAt = null;
       // A confirmed withdrawal ends the previous release gesture. Invalid
       // geometry, ambiguous hands and missing/stale results are not neutral.
       if (noHands) {
@@ -157,7 +152,7 @@ export class GestureController {
     const delta = at - this.lastValid;
     if (delta > C.continuityMs) {
       const captured = this.acquiredAt !== null && this.lastValid - this.acquiredAt >= C.acquireMs;
-      this.clearTimers(); this.clearTransientInteraction(); this.palm = null;
+      this.clearTimers(); this.rotationBase = null; this.palm = null;
       // Pending decisions never bridge a gap. An already captured, associated
       // hand need not repeat initial acquisition after every short timing gap.
       if (!captured) this.acquiredAt = null;
@@ -203,7 +198,7 @@ export class GestureController {
     if (browseBlocked && !this.ownedFocus && hand.pose === 'PINCH') this.pinchConsumed = true;
     const allowed = this.coordinator.allowsGesture(now);
     if (!stable || !allowed) {
-      this.clearTransientInteraction();
+      this.rotationBase = null;
       // Acquisition can gather evidence, but blocked input never stores a command.
       if (!allowed) this.evidence.reset();
       const gate = this.coordinator.getDiagnostics(now);
@@ -224,7 +219,7 @@ export class GestureController {
     }
     if (hand.pose !== 'UNKNOWN' && hand.pose !== this.latched) this.latched = null;
     if (browseBlocked) {
-      this.clearTransientInteraction();
+      this.rotationBase = null;
       // Consume blocked gestures instead of storing them for the end of an animation.
       if (hand.pose === 'OPEN' || hand.pose === 'FIST') {
         this.latched = hand.pose;
@@ -238,7 +233,7 @@ export class GestureController {
     const pinching = hand.pose === 'PINCH' && hand.pinchEligible
       && hand.pinchRatio <= C.pinchEnter && this.pinch <= C.pinchEnter + C.pinchFilteredTolerance;
     if (pinching) {
-      this.rotationBase = null; this.coordinator.pause('rotation', false);
+      this.rotationBase = null;
       // Count strict raw contact during acquisition and smoothing. Both gates must still pass now.
       if (this.evidence.duration('PINCH') >= C.pinchEnterMs && !this.pinchConsumed) {
         const target = this.nextPhotoId();
@@ -265,7 +260,6 @@ export class GestureController {
       || (hand.pose === 'FIST' && this.coordinator.scene.state.layout === 'TREE');
     if (rotationPose && !this.needsNeutral && !this.coordinator.scene.state.transitioning
       && layoutReady && mirrorToArea(hand.palm)) {
-      this.coordinator.pause('rotation', true);
       if (this.rotationBase) {
         const dx = this.palm.x - this.rotationBase.x, dy = this.palm.y - this.rotationBase.y;
         if (Math.abs(dx) > C.rotationMaxStep || Math.abs(dy) > C.rotationMaxStep) this.rotationBase = { ...this.palm };
@@ -275,9 +269,10 @@ export class GestureController {
           this.surface.command?.('rotate', at);
         }
       } else this.rotationBase = { ...this.palm };
-      this.feedback(hand.pose, hand.pose === 'OPEN' ? '张掌平移旋转 · 手停则停' : '握拳平移旋转树形 · 手停则停'); return;
+      const hint = hand.pose === 'OPEN' ? '张掌平移旋转' : '握拳平移旋转树形';
+      this.feedback(hand.pose, state.autoRotate ? hint + ' · 自转中' : hint); return;
     }
-    this.rotationBase = null; this.coordinator.pause('rotation', false);
+    this.rotationBase = null;
     const extendedCount = hand.extended.filter(Boolean).length;
     const unknown = extendedCount >= 3 && !hand.geometry.thumbOpen ? '已看到手部，请将拇指向外打开'
       : extendedCount > 0 ? `已看到手部，${extendedCount}/4根手指伸展；请伸直其余手指`
@@ -304,7 +299,7 @@ export class GestureController {
     // A lost hand was holding the owned pinch. Its new layout pose can prepare
     // recovery even when tracking expiry has already cleared the previous hand.
     this.consumedReleasePose = this.previous?.pose ?? 'PINCH';
-    this.evidence.reset(); this.clearTransientInteraction();
+    this.evidence.reset(); this.rotationBase = null;
     this.publish({ tracking: this.tracking, pose: 'UNKNOWN', message });
   }
 

@@ -29,8 +29,6 @@ export interface SceneState {
   selectedId: string | null;
   focusId: string | null;
   photoAnimating: boolean;
-  focusedTitle: string;
-  focusedIndex: number;
   panelVisible: boolean;
   quality: QualityMode;
 }
@@ -67,7 +65,6 @@ export class ChristmasScene {
   private progress = 0;
   private velocity = 0;
   private autoRotate = true;
-  private rotationPaused = false;
   private transitioning = false;
   private time = 0;
   private previousTime = 0;
@@ -172,8 +169,7 @@ export class ChristmasScene {
       photoMode: this.focusCard ? (this.motion?.kind === 'return' ? 'RETURNING' : 'FOCUS')
         : (this.selectedId ? 'HOVER' : 'BROWSE'),
       selectedId: this.selectedId, focusId: this.focusCard?.id ?? null,
-      photoAnimating: Boolean(this.motion), focusedTitle: this.focusCard?.photo.title ?? '',
-      focusedIndex: this.focusCard ? this.photos.cards.indexOf(this.focusCard) + 1 : 0,
+      photoAnimating: Boolean(this.motion),
       panelVisible: this.panelVisible, quality: this.quality };
   }
 
@@ -200,8 +196,6 @@ export class ChristmasScene {
     this.autoRotate = enabled;
     this.emitState();
   }
-
-  setRotationPaused(paused: boolean) { this.rotationPaused = paused; }
 
   setGlow(strength: number) {
     this.glow = MathUtils.clamp(strength, 0, 1.5);
@@ -425,7 +419,6 @@ export class ChristmasScene {
       this.photos.group.attach(card.group);
       card.group.scale.setScalar(1);
       this.focusCard = null;
-      this.resumeAt = this.time + CONFIG.interaction.resumeDelay;
       if (motion.nextId) this.focusPhoto(motion.nextId);
     }
     this.emitState();
@@ -524,8 +517,8 @@ export class ChristmasScene {
       this.resize();
       if (p === 1) { this.viewMotion = null; this.resumeAt = this.time + CONFIG.interaction.resumeDelay; }
     }
-    if (this.autoRotate && !this.rotationPaused && !this.focusCard && !this.dragging
-      && !this.viewMotion && this.time >= this.resumeAt) this.subject.rotation.y += delta * CONFIG.animation.autoRotate;
+    // The focused card lives in the foreground. Its return target follows the rotating subject.
+    if (this.autoRotate && !this.dragging && !this.viewMotion && this.time >= this.resumeAt) this.subject.rotation.y += delta * CONFIG.animation.autoRotate;
     this.particles.update(this.progress, this.time);
     this.ornaments.update(this.progress, this.time);
     this.photos.update(this.progress, this.time, this.focusCard?.id);

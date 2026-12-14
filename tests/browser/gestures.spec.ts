@@ -415,16 +415,33 @@ test('runtime repeats open and closed-fist layouts after hand withdrawal without
   await page.selectOption('#quality', 'LOW');
   await page.getByRole('button', { name: '开启手势', exact: true }).click();
   await expect(page.locator('#app')).toHaveAttribute('data-gesture-tracking', 'TRACKING', { timeout: 10000 });
+  const expectAutoRotation = async () => {
+    const yaw = () => page.evaluate(async () => {
+      const path = document.querySelector<HTMLScriptElement>('script[src*="/src/main.ts"]')!.src;
+      const { scene } = await import(path);
+      return scene.getDiagnostics().yaw;
+    });
+    const start = await yaw();
+    await expect.poll(yaw).toBeGreaterThan(start + 0.005);
+  };
   for (let round = 0; round < 3; round++) {
     await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, naturalOpenSample());
     await expect(page.locator('#app')).toHaveAttribute('data-layout', 'SCATTER', { timeout: 10000 });
     await expect(page.locator('#app')).toHaveAttribute('data-transitioning', 'false');
+    if (round === 0) {
+      await expect(page.locator('#gesture-status')).toContainText('自转中');
+      await expectAutoRotation();
+    }
     await page.evaluate(() => { (window as any).delayedGestureHand = null; });
     await expect(page.locator('#app')).toHaveAttribute('data-gesture-tracking', 'NO_HAND');
     await page.evaluate((hand) => { (window as any).delayedGestureHand = hand; }, closedFistSample());
     await expect(page.locator('#app')).toHaveAttribute('data-layout', 'TREE', { timeout: 10000 });
     await expect(page.locator('#app')).toHaveAttribute('data-transitioning', 'false');
     await expect(page.locator('#gesture-status')).toContainText('握拳平移旋转树形', { timeout: 10000 });
+    if (round === 0) {
+      await expect(page.locator('#gesture-status')).toContainText('自转中');
+      await expectAutoRotation();
+    }
     await page.evaluate(() => { (window as any).delayedGestureHand = null; });
     await expect(page.locator('#app')).toHaveAttribute('data-gesture-tracking', 'NO_HAND');
   }

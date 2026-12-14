@@ -11,7 +11,6 @@ export interface GestureScene {
   returnPhoto(): void;
   setLayout(layout: LayoutMode): void;
   rotate(x: number, y: number): void;
-  setRotationPaused(paused: boolean): void;
   getDiagnostics?(): object;
 }
 
@@ -23,7 +22,6 @@ export class InputCoordinator {
   private needsNeutral = false;
   private neutralSince: number | null = null;
   private focus: { session: number; id: string } | null = null;
-  private pauses = new Set<string>();
   onInterrupt: () => void = () => {};
 
   constructor(readonly scene: GestureScene) {}
@@ -55,12 +53,12 @@ export class InputCoordinator {
 
   manual(now: number, behavior: 'adopt' | 'end' = 'adopt') {
     if (!this.active) return;
-    const transfer = !this.needsNeutral || Boolean(this.gestureFocus) || this.pauses.size > 0;
+    const transfer = !this.needsNeutral || Boolean(this.gestureFocus);
     if (behavior === 'end') this.releaseOwned();
     this.focus = null;
     this.manualUntil = now + C.manualPauseMs;
     this.needsNeutral = true; this.neutralSince = null;
-    if (transfer) { this.clearFeedback(); this.onInterrupt(); }
+    if (transfer) this.onInterrupt();
   }
 
   observeNeutral(neutral: boolean, now: number) {
@@ -71,7 +69,7 @@ export class InputCoordinator {
 
   invalidate(returnOwned = true) {
     if (returnOwned) this.releaseOwned();
-    this.focus = null; this.clearFeedback(); this.onInterrupt();
+    this.focus = null; this.onInterrupt();
   }
 
   private releaseOwned() {
@@ -79,26 +77,17 @@ export class InputCoordinator {
     this.focus = null;
   }
 
-  clearFeedback() {
-    this.pauses.clear(); this.scene.setRotationPaused(false);
-  }
-
-  pause(reason: string, paused: boolean) {
-    if (paused) this.pauses.add(reason); else this.pauses.delete(reason);
-    this.scene.setRotationPaused(this.pauses.size > 0);
-  }
-
   focusPhoto(id: string, session: number, now: number) {
     if (!this.allowsGesture(now) || !this.scene.canBrowse || this.scene.state.transitioning || !this.scene.getPhoto(id)) return false;
     this.scene.focusPhoto(id);
     if (this.scene.state.focusId !== id || this.scene.state.photoMode !== 'FOCUS') return false;
-    this.focus = { session, id }; this.clearFeedback(); return true;
+    this.focus = { session, id }; return true;
   }
 
   returnPhoto(session: number, id: string) {
     const focus = this.gestureFocus;
     if (!focus || focus.session !== session || focus.id !== id) return false;
-    this.focus = null; this.scene.returnPhoto(); this.clearFeedback(); return true;
+    this.focus = null; this.scene.returnPhoto(); return true;
   }
 
   layout(layout: LayoutMode, now: number) {

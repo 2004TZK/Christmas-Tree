@@ -89,7 +89,9 @@ test('local import sorts naturally, handles EXIF/alpha, upgrades focus and bound
   expect(low.particles).toBe(2500); expect(low.snow).toBe(300);
   expect(low.canvas).toEqual({ width: 960, height: 540 });
   expect(low.thumbWidths.every((width: number) => width <= 256)).toBe(true);
-  await page.getByRole('button', { name: '返回相册' }).click();
+  await expect(page.locator('#focus-caption, #focus-title, #focus-counter')).toHaveCount(0);
+  await page.mouse.click(70, 350);
+  await expect(page.locator('#app')).toHaveAttribute('data-focus-id', '');
   await expect(page.locator('#app')).toHaveAttribute('data-photo-animating', 'false');
   await page.locator('#restore-examples').click();
   await imported(page, 12);
