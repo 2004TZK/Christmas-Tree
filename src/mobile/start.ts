@@ -204,14 +204,15 @@ export function start() {
   function begin() {
     copy = edit(work);
     remember.checked = !!work && work === saved;
-    message.value = copy.greeting;
-    greeting();
     get('progress').textContent = '';
     rows();
     show('editor');
     get('add').focus();
   }
-  get('make').onclick = begin;
+  get('make').onclick = () => {
+    begin();
+    files.click();
+  };
   get('edit').onclick = () => {
     if (demo) { demo = false; work = null; update(); }
     else begin();
@@ -267,7 +268,6 @@ export function start() {
     if (signal.aborted || !editor.open || job || !copy.photos.length || storing) return;
     if (remember.checked && readable && exists && !confirm('确定用这棵树覆盖本机草稿？')) return;
     const clear = !remember.checked && !!work && saved === work && confirm('不再记住这棵树。是否同时清除已有草稿？');
-    copy.greeting = message.value;
     work = commit(copy);
     dirty = true;
     cancel();
@@ -385,7 +385,29 @@ export function start() {
   get('shot').onclick = () => preview.classList.add('shot');
   card.onclick = () => preview.classList.remove('shot');
 
-  get('settings').onclick = () => show('options');
+  get('settings').onclick = () => {
+    get('editGreeting').hidden = !work || demo || storing;
+    show('options');
+  };
+  get('editGreeting').onclick = () => {
+    if (!work || demo || storing) return;
+    message.value = work.greeting;
+    greeting();
+    close('options');
+    show('greetingEditor');
+  };
+  get('cancelGreeting').onclick = () => close('greetingEditor');
+  get('applyGreeting').onclick = () => {
+    if (!work || demo || storing) return;
+    close('greetingEditor');
+    const next = commit({ ...work, greeting: message.value });
+    if (next.greeting === work.greeting) return;
+    const remembered = work === saved;
+    work = next;
+    dirty = true;
+    get('greeting').textContent = work.greeting;
+    if (remembered) void save(work);
+  };
   get('back').onclick = () => close('options');
   get('clear').onclick = async () => {
     if (storing || !confirm('确定清除本机草稿？当前页面仍可继续欣赏。')) return;
@@ -405,7 +427,8 @@ export function start() {
   };
   get('suggest').onclick = () => mount(true);
   const exits: Record<string, () => void> = {
-    options: () => close('options'), editor: cancel, focus: leaveFocus, gallery: leaveList,
+    options: () => close('options'), editor: cancel, greetingEditor: () => close('greetingEditor'),
+    focus: leaveFocus, gallery: leaveList,
     preview: leaveCard, loading: cancel,
   };
   root.querySelectorAll('dialog').forEach(d => {
@@ -418,8 +441,9 @@ export function start() {
   function fit() {
     const viewport = window.visualViewport;
     if (!viewport || viewport.scale !== 1) return;
-    editor.style.maxHeight = viewport.height*0.8 + 'px';
-    editor.style.bottom = Math.max(0,innerHeight-viewport.height-viewport.offsetTop) + 'px';
+    const panel = dialog('greetingEditor');
+    panel.style.maxHeight = viewport.height*0.8 + 'px';
+    panel.style.bottom = Math.max(0,innerHeight-viewport.height-viewport.offsetTop) + 'px';
     if (document.activeElement === message) message.scrollIntoView({ block: 'nearest' });
   }
   window.visualViewport?.addEventListener('resize', fit, { signal });

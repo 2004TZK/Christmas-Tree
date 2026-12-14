@@ -8,9 +8,14 @@ async function add(page:Page, photos:string[]) {
   await page.locator('#files').setInputFiles(photos);
   await expect(page.locator('#cancel')).toHaveText('取消');
 }
-async function make(page:Page) {
+async function chooseFirstBatch(page:Page, photos:string[]) {
+  const picker = page.waitForEvent('filechooser');
   await page.locator('#make').click();
-  await add(page,[a,b]);
+  await (await picker).setFiles(photos);
+  await expect(page.locator('#cancel')).toHaveText('取消');
+}
+async function make(page:Page) {
+  await chooseFirstBatch(page,[a,b]);
   await page.locator('#done').click();
   await expect(page.locator('#view')).toBeVisible();
 }
@@ -25,14 +30,21 @@ test('touch entry stays private through edits, rotation, draft, focus and postca
   });
   await page.goto('/?renderer=2d');
   await expect(page.locator('#app')).toHaveAttribute('data-renderer','2d');
-  await page.locator('#make').click();
-  await add(page,[a,b,bad]);
+  await chooseFirstBatch(page,[a,b,bad]);
+  await expect(page.locator('#editor')).not.toContainText('祝福');
+  await expect(page.locator('#editor').getByRole('textbox')).toHaveCount(0);
   await expect(page.locator('#progress')).toContainText('成功 2，失败 1');
   await page.locator('#rows .row').last().getByText('设封面').click();
-  await page.locator('#message').fill('祝你圣诞快乐🎄'.repeat(8));
   await page.locator('#remember').check();
   await page.locator('#done').click();
   await expect(page.locator('#status')).toHaveText('已保存在本机');
+  await expect(page.locator('#greeting')).toHaveText('愿所有美好如期而至');
+  await page.locator('#settings').click();
+  await page.locator('#editGreeting').click();
+  await page.locator('#message').fill('祝你圣诞快乐🎄'.repeat(8));
+  await page.locator('#applyGreeting').click();
+  const greeting = '祝你圣诞快乐🎄'.repeat(5) + '祝';
+  await expect(page.locator('#greeting')).toHaveText(greeting);
   await page.setViewportSize({width:800,height:360});
   await page.locator('#layout').click();
   await expect(page.locator('#layout')).toHaveText('聚合');
@@ -54,6 +66,7 @@ test('touch entry stays private through edits, rotation, draft, focus and postca
   await page.reload();
   await expect(page.locator('img[src]')).toHaveCount(0);
   await page.locator('#restore').click();
+  await expect(page.locator('#greeting')).toHaveText(greeting);
   await page.locator('#edit').click();
   await expect(page.locator('#count')).toHaveText('已选 2/12');
   await page.locator('#cancel').click();
@@ -79,8 +92,7 @@ test('unsupported WebGL keeps batches atomic and counts successful files before 
   });
   await page.goto('/');
   await expect(page.locator('#app')).toHaveAttribute('data-renderer','2d');
-  await page.locator('#make').click();
-  await add(page,Array(10).fill(a));
+  await chooseFirstBatch(page,Array(10).fill(a));
   await add(page,[bad,b,a,a]);
   await expect(page.locator('#progress')).toContainText('成功 2，失败 1，超量 1');
   await expect(page.locator('#count')).toHaveText('已选 12/12');
@@ -113,8 +125,7 @@ test('cancel discards a partial batch and denied storage leaves export available
     IDBObjectStore.prototype.put = () => { throw new DOMException('full','QuotaExceededError'); };
   });
   await page.goto('/?renderer=2d');
-  await page.locator('#make').click();
-  await add(page,[a]);
+  await chooseFirstBatch(page,[a]);
   await page.locator('#files').setInputFiles([a,b,b,a]);
   await expect(page.locator('#progress')).toContainText('2/4');
   await page.locator('#cancel').click();
@@ -133,8 +144,7 @@ test('cancel discards a partial batch and denied storage leaves export available
 
 test('pinch ending on a photo suppresses the tap and the next single tap opens it',async({page})=>{
   await page.goto('/?renderer=2d');
-  await page.locator('#make').click();
-  await add(page,[a]);
+  await chooseFirstBatch(page,[a]);
   await page.locator('#done').click();
   await expect(page.locator('#view')).toBeVisible();
   const box = (await page.locator('canvas').boundingBox())!;
@@ -154,8 +164,7 @@ test('pinch ending on a photo suppresses the tap and the next single tap opens i
 
 test('demo loads on demand and never replaces the saved work', async({page})=>{
   await page.goto('/?renderer=2d');
-  await page.locator('#make').click();
-  await add(page,[a]);
+  await chooseFirstBatch(page,[a]);
   await page.locator('#remember').check();
   await page.locator('#done').click();
   await expect(page.locator('#status')).toHaveText('已保存在本机');
@@ -173,8 +182,7 @@ test('demo loads on demand and never replaces the saved work', async({page})=>{
 
 test('mobile JPEG orientation, transparent PNG, WebP and postcard cover survive compression', async({page}) => {
   await page.goto('/?renderer=2d');
-  await page.locator('#make').click();
-  await add(page,['photo5-large.jpg','photo3-exif6.jpg','animated.png','photo4-alpha.png','photo10-square.webp','animated.webp']
+  await chooseFirstBatch(page,['photo5-large.jpg','photo3-exif6.jpg','animated.png','photo4-alpha.png','photo10-square.webp','animated.webp']
     .map(name=>'tests/fixtures/'+name));
   await expect(page.locator('#progress')).toContainText('成功 4，失败 2');
   const rows = page.locator('#rows .row');

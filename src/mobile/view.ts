@@ -21,12 +21,11 @@ export const markup = `
   </div>
 </footer>
 <dialog id="editor">
-  <h2>装点圣诞树</h2>
+  <h2>添加照片</h2>
   <section class="scroll">
-    <label>写一句祝福 <span id="length"></span><input id="message" placeholder="愿所有美好如期而至"></label>
     <input type="file" id="files" accept=".jpg,.jpeg,.png,.webp,.heic,.heif" multiple hidden>
     <button id="add">＋ 添加照片</button> <span id="count"></span>
-    <small>照片仅在本机处理，贺卡包含封面照片和祝福</small>
+    <small>照片仅在本机处理，可分批添加，最多 12 张。</small>
     <p id="progress" role="status"></p>
     <div id="rows"></div>
     <label class="check"><input type="checkbox" id="remember">记住这棵树</label>
@@ -39,10 +38,15 @@ export const markup = `
   <section class="scroll">
     <label class="check"><input id="power" type="checkbox">省电模式</label>
     <button id="switch"></button>
+    <button id="editGreeting" hidden>修改祝福语</button>
     <button id="clear">清除本机作品</button>
     <button id="desktop">切换到桌面版</button>
   </section>
   <button class="primary" id="back">返回</button>
+</dialog>
+<dialog id="greetingEditor">
+  <label>祝福语 <span id="length"></span><input id="message" placeholder="愿所有美好如期而至"></label>
+  <div class="actions"><button id="cancelGreeting">取消</button><button class="primary" id="applyGreeting">确定</button></div>
 </dialog>
 <dialog id="gallery"><h2>照片列表</h2><section class="scroll" id="grid"></section><button id="closeList">返回</button></dialog>
 <dialog id="focus" class="full">
