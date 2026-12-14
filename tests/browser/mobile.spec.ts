@@ -170,3 +170,79 @@ test('demo loads on demand and never replaces the saved work', async({page})=>{
   await page.locator('#list').click();
   await expect(page.locator('#grid img')).toHaveCount(1);
 });
+
+test('mobile JPEG orientation, transparent PNG, WebP and postcard cover survive compression', async({page}) => {
+  await page.goto('/?renderer=2d');
+  await page.locator('#make').click();
+  await add(page,['photo5-large.jpg','photo3-exif6.jpg','animated.png','photo4-alpha.png','photo10-square.webp','animated.webp']
+    .map(name=>'tests/fixtures/'+name));
+  await expect(page.locator('#progress')).toContainText('成功 4，失败 2');
+  const rows = page.locator('#rows .row');
+  await rows.nth(1).getByText('设封面').click();
+  await rows.nth(1).getByText('上移').click();
+  await page.locator('#remember').check();
+  await page.locator('#done').click();
+  await expect(page.locator('#status')).toHaveText('已保存在本机');
+  const sizes = await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve,reject)=>{
+      const open = indexedDB.open('christmas-tree-mobile');
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = reject;
+    });
+    const value = await new Promise<any>((resolve,reject)=>{
+      const read = db.transaction('drafts').objectStore('drafts').get('current');
+      read.onsuccess = () => resolve(read.result);
+      read.onerror = reject;
+    });
+    db.close();
+    const result = [];
+    for (const photo of value.photos) {
+      const image = await createImageBitmap(photo.display);
+      const thumb = await createImageBitmap(photo.preview);
+      result.push([image.width,image.height,Math.max(thumb.width,thumb.height),photo.id===value.coverId]);
+      image.close();
+      thumb.close();
+    }
+    return result;
+  });
+  expect(sizes).toEqual([[683,1024,256,true],[1024,768,256,false],[400,300,256,false],[900,900,256,false]]);
+  for (let i=0;i<2;i++) {
+    await page.locator('#export').click();
+    await expect(page.locator('#preview')).toBeVisible();
+    const corner = await page.locator('#preview img').evaluate(async (image:HTMLImageElement)=>{
+      await image.decode();
+      const c = document.createElement('canvas').getContext('2d')!;
+      c.drawImage(image,242,500,1,1,0,0,1,1);
+      return Array.from(c.getImageData(0,0,1,1).data);
+    });
+    expect(corner[1]).toBeGreaterThan(corner[0]);
+    await page.locator('#closeCard').click();
+    await expect(page.locator('#preview img')).not.toHaveAttribute('src',/^blob:/);
+  }
+});
+
+test('mobile cold start skips demos and gesture assets and resizes a single canvas', async({page})=>{
+  const resources:string[]=[];
+  page.on('request',r=>resources.push(new URL(r.url()).pathname));
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>{
+      document.documentElement.dataset.camera='requested';
+      throw Error('unexpected camera access');
+    }});
+  });
+  await page.goto('/');
+  await expect(page.locator('#app')).toHaveAttribute('data-renderer','3d',{timeout:15000});
+  for (const [width,height] of [[320,568],[390,844],[430,932],[800,360],[360,800]]) {
+    await page.setViewportSize({width,height});
+    await expect(page.locator('#make')).toBeInViewport({ratio:1});
+    await expect(page.locator('canvas')).toHaveCount(1);
+    await expect.poll(()=>page.locator('canvas').evaluate((el:HTMLCanvasElement)=>
+      el.height>0 && Math.abs(el.width - el.clientWidth*0.75)<1)).toBe(true);
+  }
+  expect(resources.filter(path=>/\/photos\/|mediapipe|models\/|wasm|landmarker/.test(path))).toEqual([]);
+  await expect(page.locator('html')).not.toHaveAttribute('data-camera','requested');
+  await page.locator('#settings').click();
+  await page.locator('#power').check();
+  await page.locator('#back').click();
+  await expect.poll(()=>page.locator('canvas').evaluate((el:HTMLCanvasElement)=>el.width)).toBe(216);
+});

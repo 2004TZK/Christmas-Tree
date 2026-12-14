@@ -15,7 +15,8 @@ export function start() {
   const button = (id: string) => get<HTMLButtonElement>(id);
   const input = (id: string) => get<HTMLInputElement>(id);
   const dialog = (id: string) => get<HTMLDialogElement>(id);
-  const notice = (message: string) => { get('status').textContent = message; };
+  const status = get('status');
+  const notice = (message: string) => { status.textContent = message; };
   const life = new AbortController();
   const { signal } = life;
   const stage = get('stage');
@@ -156,8 +157,10 @@ export function start() {
       notice(next ? '本机空间不足或存储不可用，请先保存贺卡。' : '清除失败，请重试。');
     } finally {
       storing = false;
-      button('layout').disabled = button('edit').disabled = button('clear').disabled = false;
-      if (editor.open) rows();
+      if (!signal.aborted) {
+        button('layout').disabled = button('edit').disabled = button('clear').disabled = false;
+        if (editor.open) rows();
+      }
     }
   }
 
@@ -261,7 +264,7 @@ export function start() {
   get('demo').onclick = () => load(examples(),true);
   get('done').onclick = async () => {
     if (remember.checked) await ready;
-    if (!editor.open || job || !copy.photos.length || storing) return;
+    if (signal.aborted || !editor.open || job || !copy.photos.length || storing) return;
     if (remember.checked && readable && exists && !confirm('确定用这棵树覆盖本机草稿？')) return;
     const clear = !remember.checked && !!work && saved === work && confirm('不再记住这棵树。是否同时清除已有草稿？');
     copy.greeting = message.value;
@@ -367,8 +370,10 @@ export function start() {
     } catch { notice('生成失败，请缩短祝福或换一张封面后重试。'); }
     finally {
       job = undefined;
-      if (dialog('loading').open) close('loading');
-      pause();
+      if (!signal.aborted) {
+        if (dialog('loading').open) close('loading');
+        pause();
+      }
     }
   };
   function leaveCard() {
@@ -420,14 +425,22 @@ export function start() {
   window.visualViewport?.addEventListener('resize', fit, { signal });
   update();
   root.dataset.ready = 'true';
-  void mount(new URLSearchParams(location.search).get('renderer') === '2d');
+  const flatOnly = new URLSearchParams(location.search).get('renderer') === '2d';
+  // Give the editor a chance to paint before the browser allocates WebGL.
+  const startup = requestAnimationFrame(() => {
+    setTimeout(() => {
+      if (!signal.aborted && !stage.childElementCount) void mount(flatOnly);
+    }, 0);
+  });
 
   function dispose() {
     if (signal.aborted) return;
     life.abort();
+    cancelAnimationFrame(startup);
     job?.abort();
     surface.abort();
     renderer?.dispose();
+    renderer = undefined;
     wipe(root);
     root.classList.remove('mobile');
     delete root.dataset.ready;

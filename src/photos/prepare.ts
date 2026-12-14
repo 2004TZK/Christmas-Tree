@@ -2,14 +2,34 @@ import type { PhotoSource } from '../types';
 
 export interface ImageSource extends PhotoSource { blob?: Blob }
 
-export async function decodeCanvas(source: ImageSource, maxEdge: number) {
+// Read only a small header for the mobile decode hint. Leave orientation and
+// unfamiliar containers to the native decoder, including JPEGs with EXIF.
+export async function decodeHint(file: Blob, edge: number): Promise<ImageBitmapOptions> {
+  const bytes = new DataView(await file.slice(0, 65536).arrayBuffer());
+  if (bytes.byteLength < 24 || bytes.getUint16(0) !== 0xffd8) return {};
+  for (let pos = 2; pos + 9 < bytes.byteLength;) {
+    const marker = bytes.getUint16(pos);
+    if (marker === 0xffe1 || marker === 0xffda || marker < 0xff00) break;
+    const size = bytes.getUint16(pos + 2);
+    if (size < 2) break;
+    if (marker === 0xffc0 || marker === 0xffc2) {
+      const width = bytes.getUint16(pos + 7), height = bytes.getUint16(pos + 5);
+      if (!width || !height || Math.max(width, height) <= edge) break;
+      return width >= height ? { resizeWidth: edge } : { resizeHeight: edge };
+    }
+    pos += 2 + size;
+  }
+  return {};
+}
+
+export async function decodeCanvas(source: ImageSource, maxEdge: number, hint: ImageBitmapOptions = {}) {
   let bitmap: ImageBitmap | undefined;
   let image: HTMLImageElement | undefined;
   let objectUrl: string | undefined;
   try {
     if (source.blob && typeof createImageBitmap === 'function') {
       // Browser decoding applies EXIF exactly once. Canvas receives oriented pixels.
-      try { bitmap = await createImageBitmap(source.blob, { imageOrientation: 'from-image' }); }
+      try { bitmap = await createImageBitmap(source.blob, { ...hint, imageOrientation: 'from-image' }); }
       catch { /* Some system codecs are only available through HTMLImageElement. */ }
     }
     if (!bitmap) {

@@ -1,4 +1,4 @@
-import { decodeCanvas, validateImage } from '../photos/prepare';
+import { decodeCanvas, decodeHint, validateImage } from '../photos/prepare';
 import catalog from '../photos/catalog.json';
 import { assetUrl } from '../config';
 import type { MobilePhoto } from './model';
@@ -13,9 +13,10 @@ let serial = 0;
 
 async function prepare(file: File | string, signal: AbortSignal): Promise<MobilePhoto> {
   if (typeof file !== 'string' && !/\.hei[cf]$/i.test(file.name)) await validateImage(file);
+  const hint = typeof file !== 'string' && /\.jpe?g$/i.test(file.name) ? await decodeHint(file,1024) : {};
   signal.throwIfAborted();
   const { canvas } = await decodeCanvas({ id: '', title: '', filename: '',
-    ...(typeof file === 'string' ? { url: file } : { url: '', blob: file }) }, 1024);
+    ...(typeof file === 'string' ? { url: file } : { url: '', blob: file }) }, 1024, hint);
   const thumb = document.createElement('canvas');
   try {
     signal.throwIfAborted();

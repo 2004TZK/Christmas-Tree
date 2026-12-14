@@ -38,19 +38,33 @@ export function lights(c: Pen, width: number, height: number, tree = true) {
     const size = Math.min(width / 0.8, height);
     c.translate(width/2, (height-size)/2);
     c.scale(size / 500, size / 500);
-    c.shadowColor = '#ffb635';
-    c.shadowBlur = size / 70;
+    // Reuse a small halo instead of running a separate blur for every light.
+    const halo = document.createElement('canvas');
+    halo.width = halo.height = 40;
+    const glow = halo.getContext('2d')!;
+    const gold = glow.createRadialGradient(20,20,0,20,20,20);
+    gold.addColorStop(0,'#ffb63588');
+    gold.addColorStop(1,'#ffb63500');
+    glow.fillStyle = gold;
+    glow.fillRect(0,0,40,40);
     for (let i = 0; i < 1150; i++) {
       const t = Math.sqrt(random());
-      dot((random() - 0.5)*350*t, 60+395*t, i%23 ? random()*2 : 5,
+      const x = (random() - 0.5)*350*t, y = 60+395*t;
+      if (i%3 === 0) c.drawImage(halo,x-8,y-8,16,16);
+      dot(x, y, i%23 ? random()*2 : 5,
         i%23 ? (i%3 ? '#ffc364af' : '#ffefb2') : '#ce3545');
     }
     for (let row = 1; row <= 5; row++) {
       for (let i = -30; i <= 30; i++) {
         const x = i/30;
-        dot(x*row*34, 55+row*74+row*(1-x*x)*8, 1.9, '#fff3bc');
+        const y = 55+row*74+row*(1-x*x)*8;
+        c.drawImage(halo,x*row*34-7,y-7,14,14);
+        dot(x*row*34, y, 1.9, '#fff3bc');
       }
     }
+    halo.width = 0;
+    c.shadowColor = '#ffb635';
+    c.shadowBlur = size / 70;
     c.beginPath();
     for (let i=0; i<10; i++) {
       const angle = Math.PI*i/5, radius = i%2 ? 12 : 26;

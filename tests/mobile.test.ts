@@ -5,6 +5,16 @@ import { characters, commit, defaultGreeting, edit, validDraft } from '../src/mo
 import { FrameMonitor } from '../src/mobile/quality';
 import { pinch } from '../src/mobile/touch';
 import { wrap } from '../src/mobile/art';
+import { readFileSync } from 'node:fs';
+import { decodeHint } from '../src/photos/prepare';
+
+test('large JPEGs request bounded decoding without resizing EXIF-rotated images twice', async () => {
+  const hint = (name: string) => decodeHint(new Blob([readFileSync('tests/fixtures/'+name+'.jpg')]), 1024);
+  assert.deepEqual(await hint('photo5-large'), { resizeWidth: 1024 });
+  assert.deepEqual(await hint('photo2-portrait'), { resizeHeight: 1024 });
+  assert.deepEqual(await hint('photo3-exif6'), {});
+  assert.deepEqual(await hint('broken'), {});
+});
 
 test('mobile routing requires touch and respects explicit overrides', () => {
   assert.equal(useMobile(null,480,false,0,true),false);
