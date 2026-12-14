@@ -7,8 +7,7 @@ import { createAnchors, seededRandom } from './layouts';
 export class TreeParticles {
   readonly points: Points<BufferGeometry, ShaderMaterial>;
 
-  constructor() {
-    const count = CONFIG.particles.count;
+  constructor(count: number = CONFIG.particles.count) {
     const anchors = createAnchors(count, CONFIG.particles.seed, 'light');
     const random = seededRandom(CONFIG.particles.seed + 1);
     const tree = new Float32Array(count * 3);

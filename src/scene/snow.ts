@@ -5,8 +5,8 @@ import { seededRandom } from './layouts';
 export class Snowfall {
   readonly points: Points<BufferGeometry, ShaderMaterial>;
 
-  constructor() {
-    const { count, width, height, depth, seed } = CONFIG.snow;
+  constructor(count: number = CONFIG.snow.count) {
+    const { width, height, depth, seed } = CONFIG.snow;
     const random = seededRandom(seed);
     const positions = new Float32Array(count * 3);
     const params = new Float32Array(count * 3);
