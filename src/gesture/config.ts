@@ -7,6 +7,8 @@ export const GESTURE_CONFIG = {
   maxHands: 2,
   profiles: { STANDARD: { longEdge: 640, hz: 24 }, LOW: { longEdge: 480, hz: 15 } },
   camera: { width: 640, height: 480, fps: 30 },
+  mobileCamera: { width: 480, height: 360, fps: 20 },
+  mobileProfiles: { STANDARD: { longEdge: 480, hz: 15 }, LOW: { longEdge: 360, hz: 12 } },
   activeArea: { left: 0.10, right: 0.90, top: 0.10, bottom: 0.90 },
   minPalmPixels: 22,
   geometry: { minCoordinate: -0.25, maxCoordinate: 1.25, palmMargin: 0.015, maxPalmFraction: 0.95,
@@ -46,5 +48,6 @@ export const GESTURE_CONFIG = {
   radiansPerWidth: Math.PI / 2 / 0.4,
   gpuStartupTimeoutMs: 5000,
   startupTimeoutMs: 15000,
+  mobileStartupTimeoutMs: 60000,
   frameTimeoutMs: 5000,
 } as const;

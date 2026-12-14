@@ -8,7 +8,17 @@ body:has(#app.mobile) { margin:0; background:#041328 }
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 .mobile header { position:relative; padding:clamp(16px,4vh,44px) 14px 0 }
-.mobile #settings { position:absolute; right:6px; top:2px; border:0; background:none; font-size:13px; color:#e7cca1 }
+.mobile #settings,.mobile #gestureMenu { position:absolute; right:6px; top:2px; border:0; background:none; font-size:13px; color:#e7cca1 }
+.mobile #gestureMenu { left:6px; right:auto }
+.mobile #gestureMenu[aria-pressed=true] { color:#a3f3ca }
+.mobile #cameraPreview { position:absolute; left:10px; top:calc(16% + env(safe-area-inset-top)); width:clamp(65px,20vw,94px); pointer-events:none; border:1px solid #eac371; border-radius:10px; overflow:hidden; background:#041328 }
+.mobile #cameraPreview::after { content:""; position:absolute; inset:10%; border:1px dashed #fff9 }
+.mobile #gesture-video { display:block; width:100%; transform:scaleX(-1) }
+.mobile #gesture-status,.mobile #gestureSupport { color:#ffdf9b; font-size:13px }
+.mobile #gesture-status { min-height:3em; display:grid; align-items:center }
+.mobile #gesture-status:not([hidden]) + #status { display:none }
+.mobile #stopFocusGesture { align-self:center }
+.mobile[data-gesture-state="RUNNING"] .kicker,.mobile[data-gesture-state="STARTING"] .kicker { visibility:hidden }
 .mobile .kicker { font:10px Georgia,serif; letter-spacing:2px; color:#ebc888 }
 .mobile h1 { margin:12px 0 4px; font:italic clamp(32px,10vw,58px)/1.2 Georgia,serif; color:#ffdf9b; text-shadow:0 0 24px #ffbc543d }
 .mobile p { margin:6px 0; overflow-wrap:anywhere }

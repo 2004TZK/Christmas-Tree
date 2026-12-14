@@ -1,9 +1,11 @@
 import { frame, imageOf, lights } from './art';
 import { renderRatio } from './quality';
 import type { TreeWork } from './model';
+import type { LayoutMode } from '../config';
 
 export interface Renderer {
-  apply(work: TreeWork | null): Promise<void>;
+  apply(work: TreeWork | null, layout: LayoutMode): Promise<void>;
+  readonly transitioning?: boolean;
   hit(x: number, y: number): number;
   rotate?(x: number, y: number): void;
   zoom?(delta: number): void;
@@ -64,13 +66,13 @@ export function flat(canvas: HTMLCanvasElement): Renderer {
   const observer = new ResizeObserver(draw);
   observer.observe(canvas);
   return {
-    async apply(work) {
+    async apply(work, layout) {
       const token = ++version;
       const next = await Promise.all((work?.photos ?? []).map(photo => imageOf(photo.preview)));
       if (token !== version) return;
       images = next;
-      if (scatter !== (work?.layout === 'SCATTER')) background.width = 0;
-      scatter = work?.layout === 'SCATTER';
+      if (scatter !== (layout === 'SCATTER')) background.width = 0;
+      scatter = layout === 'SCATTER';
       draw();
     },
     hit(x, y) {

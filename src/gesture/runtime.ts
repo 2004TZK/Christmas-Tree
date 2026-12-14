@@ -9,9 +9,12 @@ import type { CameraState, WorkerRequest, WorkerResponse } from './types';
 interface Timing { session: number; frame: number; width: number; height: number;
   ageMs: number; inferenceMs: number; toWorkerMs: number; fromWorkerMs: number; sampleIntervalMs: number | null }
 
+type GestureDisplay = Pick<GestureView, 'video' | 'state' | 'feedback' | 'frame' | 'dispose'>;
+
 export class GestureRuntime {
   readonly controller: GestureController;
-  readonly view: GestureView;
+  readonly view: GestureDisplay;
+  private readonly mobile: boolean;
   private readonly camera: GestureCamera;
   private readonly abort = new AbortController();
   private worker?: Worker;
@@ -43,8 +46,10 @@ export class GestureRuntime {
   private commands: { name: string; at: number; sampledAt: number; detail?: string }[] = [];
 
   constructor(root: HTMLElement, private readonly coordinator: InputCoordinator,
-    canvas: HTMLCanvasElement, private readonly quality: () => QualityMode) {
-    this.view = new GestureView(root, () => this.toggle(), () => this.saveDiagnostics());
+    canvas: HTMLCanvasElement, private readonly quality: () => QualityMode, mobileView?: GestureDisplay) {
+    this.mobile = !!mobileView;
+    if (this.mobile) this.delegate = 'CPU';
+    this.view = mobileView ?? new GestureView(root, () => this.toggle(), () => this.saveDiagnostics());
     this.controller = new GestureController(coordinator, {
       feedback: (value) => { if (this.state === 'RUNNING') this.view.feedback(value); },
       command: (name, sampledAt, detail) => {
@@ -58,6 +63,8 @@ export class GestureRuntime {
     window.addEventListener('blur', () => this.coordinator.setBlocked('window-blur', true), options);
     window.addEventListener('focus', () => this.coordinator.setBlocked('window-blur', false), options);
     window.addEventListener('pagehide', () => this.stop(), options);
+    // The mobile adapter owns pointer handoff, dialogs and canvas replacement.
+    if (this.mobile) return;
     canvas.addEventListener('webglcontextlost', () => {
       this.coordinator.setBlocked('graphics', true); this.stop('PAUSED', '图形连接中断，摄像头已关闭；请先刷新恢复场景。');
     }, options);
@@ -84,6 +91,7 @@ export class GestureRuntime {
   }
 
   private syncFormBlock() {
+    if (this.mobile) return;
     // Range, switch and closed select focus is retained for keyboard access.
     // Only active editing blocks indefinitely; normal settings use the manual
     // pause, pointer hold and neutral handover instead of trapping that focus.
@@ -104,11 +112,11 @@ export class GestureRuntime {
     this.activationAt = performance.now();
     this.state = 'STARTING'; this.view.state(this.state, '等待摄像头授权，可随时取消启动');
     try {
-      if (!await this.camera.start() || this.session !== session) return;
+      if (!await this.camera.start(this.mobile) || this.session !== session) return;
       this.cameraReadyAt = performance.now();
       this.view.state('STARTING', '摄像头已就绪，正在启动本地识别 Worker');
       this.initializeWorker(session, this.delegate);
-    } catch (error) { if (session === this.session) this.fail(cameraError(error)); }
+    } catch (error) { if (session === this.session) this.fail(cameraError(error, this.mobile)); }
   }
 
   private initializeWorker(session: number, delegate: 'CPU' | 'GPU') {
@@ -125,14 +133,17 @@ export class GestureRuntime {
         try { this.initializeWorker(session, 'CPU'); } catch (error) { this.fail(cameraError(error)); }
       } else this.fail(message);
     };
-    this.startupTimer = window.setTimeout(() => failed('本地模型加载超时。请确认 models 和 mediapipe 资源完整，再点击重试。'),
-      delegate === 'GPU' ? C.gpuStartupTimeoutMs : C.startupTimeoutMs);
+    const timeout = this.mobile ? C.mobileStartupTimeoutMs :
+      delegate === 'GPU' ? C.gpuStartupTimeoutMs : C.startupTimeoutMs;
+    this.startupTimer = window.setTimeout(() => failed(this.mobile
+      ? '手势模型加载超时，请检查网络后重试。'
+      : '本地模型加载超时。请确认 models 和 mediapipe 资源完整，再点击重试。'), timeout);
     worker.onerror = (event) => failed(`识别 Worker 加载失败：${event.message}。请刷新或检查本地资源。`);
     worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
       if (this.worker === worker) this.message(event.data, session);
     };
     const baseUrl = new URL(import.meta.env.BASE_URL, location.href).href;
-    this.post({ type: 'init', session, baseUrl, delegate });
+    this.post({ type: 'init', session, baseUrl, delegate, singleHand: this.mobile });
   }
 
   private post(message: WorkerRequest, transfer: Transferable[] = []) { this.worker?.postMessage(message, transfer); }
@@ -192,7 +203,7 @@ export class GestureRuntime {
     if (this.state !== 'RUNNING' || video.readyState < 2 || this.lastVideoTime === video.currentTime) return;
     this.lastVideoFrameAt = now;
     if (this.busy) { this.skipped++; return; }
-    const profile = C.profiles[this.quality()];
+    const profile = this.profile;
     const remaining = 1000 / profile.hz - (now - this.lastSample);
     if (remaining > 0) {
       // A 30fps camera otherwise rounds a 24Hz limit down to 15Hz. Wake at the
@@ -256,11 +267,13 @@ export class GestureRuntime {
     anchor.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  private get profile() { return (this.mobile ? C.mobileProfiles : C.profiles)[this.quality()]; }
+
   getDiagnostics() {
     const ordered = this.timings.map((entry) => entry.ageMs).sort((a, b) => a - b);
     return { state: this.state, session: this.session, config: C.version, delegate: this.delegate,
       input: this.coordinator.getDiagnostics(performance.now()), tracking: this.controller.getDiagnostics(performance.now()),
-      quality: this.quality(), profile: C.profiles[this.quality()],
+      quality: this.quality(), profile: this.profile,
       initializationMs: this.initializationMs, camera: this.camera.settings, busy: this.busy,
       startupAfterCameraMs: this.startupAfterCameraMs, enableTotalMs: this.enableTotalMs,
       frames: this.frameId, skipped: this.skipped, stale: this.stale,

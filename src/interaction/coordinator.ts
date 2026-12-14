@@ -3,7 +3,7 @@ import type { SceneState } from '../scene/christmas-scene';
 import type { LayoutMode } from '../config';
 
 export interface GestureScene {
-  readonly state: SceneState;
+  readonly state: Pick<SceneState, 'layout' | 'transitioning' | 'autoRotate' | 'focusId' | 'photoMode'>;
   readonly canBrowse: boolean;
   getPhoto(id: string): unknown;
   readonly photoIds: readonly string[];

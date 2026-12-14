@@ -1,12 +1,17 @@
 export const markup = `
 <header>
+  <button id="gestureMenu" aria-pressed="false" disabled>手势</button>
   <button id="settings" aria-label="设置">设置</button>
   <div class="kicker">✧　WINTER MEMORIES　✧</div>
   <h1>Merry Christmas</h1>
   <p id="greeting"></p>
 </header>
 <section id="stage" aria-label="圣诞相册"></section>
+<aside id="cameraPreview" hidden>
+  <video id="gesture-video" autoplay muted playsinline aria-label="前置摄像头镜像预览"></video>
+</aside>
 <footer>
+  <p id="gesture-status" role="status" hidden></p>
   <p id="status" role="status"></p>
   <button hidden id="suggest">切换流畅的平面模式</button>
   <div id="home">
@@ -20,6 +25,17 @@ export const markup = `
     <small id="share">转发网页让朋友也来做，分享贺卡让朋友看到你的作品</small>
   </div>
 </footer>
+<dialog id="gestureHelp">
+  <h2>隔空手势</h2>
+  <section class="scroll">
+    <p>把手机放稳，将一只手放入前置摄像头画面。</p>
+    <p>张开手掌散开，握拳聚合。<span id="rotateGuide">保持动作并移动手掌可旋转。</span></p>
+    <p>拇指和食指捏合查看照片，松开返回，再捏合看下一张。</p>
+    <small>仅在本机识别，不录制、不上传。触摸优先，切到后台会关闭摄像头。</small>
+    <p id="gestureSupport" role="status"></p>
+  </section>
+  <div class="actions"><button id="cancelGesture">返回</button><button class="primary" id="enableGesture" disabled>开启手势</button></div>
+</dialog>
 <dialog id="editor">
   <h2>添加照片</h2>
   <section class="scroll">
@@ -50,6 +66,7 @@ export const markup = `
 </dialog>
 <dialog id="gallery"><h2>照片列表</h2><section class="scroll" id="grid"></section><button id="closeList">返回</button></dialog>
 <dialog id="focus" class="full">
+  <button id="stopFocusGesture" hidden>关闭手势</button>
   <section id="viewer"><img alt="当前照片" draggable="false"></section>
   <div class="actions"><button id="prev">上一张</button><button id="return">返回</button><button id="next">下一张</button></div>
 </dialog>

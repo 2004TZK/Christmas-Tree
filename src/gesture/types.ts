@@ -24,7 +24,7 @@ export interface GestureFeedback {
   pose: Pose;
   message: string;
 }
-export type WorkerRequest = { type: 'init'; session: number; baseUrl: string; delegate: 'CPU' | 'GPU' }
+export type WorkerRequest = { type: 'init'; session: number; baseUrl: string; delegate: 'CPU' | 'GPU'; singleHand?: boolean }
   | { type: 'frame'; session: number; frame: number; sampledAt: number; bitmap: ImageBitmap }
   | { type: 'close'; session: number };
 export type WorkerResponse = { type: 'stage'; session: number; message: string }

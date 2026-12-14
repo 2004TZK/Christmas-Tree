@@ -30,7 +30,7 @@ worker.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       let delegate = request.delegate;
       const create = (chosen: 'CPU' | 'GPU') => HandLandmarker.createFromOptions(files, {
         baseOptions: { modelAssetPath: `${request.baseUrl}models/hand_landmarker-float16-v1.task`, delegate: chosen },
-        canvas: new OffscreenCanvas(1, 1), runningMode: 'VIDEO', numHands: C.maxHands,
+        canvas: new OffscreenCanvas(1, 1), runningMode: 'VIDEO', numHands: request.singleHand ? 1 : C.maxHands,
         minHandDetectionConfidence: C.detectionConfidence, minHandPresenceConfidence: C.presenceConfidence,
         minTrackingConfidence: C.trackingConfidence,
       });

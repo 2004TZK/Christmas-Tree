@@ -6,6 +6,9 @@ import { batch, examples } from './import';
 import { draft } from './storage';
 import { postcard, imageOf } from './art';
 import { touch } from './touch';
+import type { LayoutMode } from '../config';
+import type { mobileGestures } from './gestures';
+import type { GestureScene } from '../interaction/coordinator';
 
 export function start() {
   const root = document.querySelector<HTMLElement>('#app')!;
@@ -20,6 +23,7 @@ export function start() {
   const life = new AbortController();
   const { signal } = life;
   const stage = get('stage');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const editor = dialog('editor'), viewer = dialog('focus'), preview = dialog('preview');
   const remember = input('remember'), files = input('files'), message = input('message');
   const power = input('power');
@@ -28,11 +32,15 @@ export function start() {
   let job: AbortController | undefined, renderer: Renderer | undefined;
   let surface = new AbortController(), reset = () => {};
   let renderRevision = 0;
+  let gestures: ReturnType<typeof mobileGestures> | undefined;
+  let emptyLayout: LayoutMode = 'TREE';
+  const layout = () => work?.layout ?? emptyLayout;
 
   function pause() {
     renderer?.pause?.(document.hidden || !!root.querySelector('dialog[open]') || !!job);
   }
   function show(id: string) {
+    if (id !== 'focus' && gestures) gestures.stop();
     reset();
     dialog(id).showModal();
     pause();
@@ -47,7 +55,7 @@ export function start() {
   }
   async function apply() {
     const token = ++renderRevision;
-    try { await renderer?.apply(work); }
+    try { await renderer?.apply(work, layout()); }
     catch {
       if (signal.aborted || token !== renderRevision) return;
       if (renderer?.zoom) void mount(true);
@@ -55,6 +63,9 @@ export function start() {
     }
   }
   async function mount(useFlat: boolean) {
+    gestures?.dispose();
+    gestures = undefined;
+    button('gestureMenu').disabled = true;
     surface.abort();
     surface = new AbortController();
     const lifetime = surface.signal;
@@ -96,6 +107,7 @@ export function start() {
         renderer.economy?.(power.checked);
       }
       root.dataset.renderer = useFlat ? '2d' : '3d';
+      button('gestureMenu').disabled = false;
       power.disabled = useFlat;
       reset = touch(canvas, renderer, focus, lifetime);
       pause();
@@ -214,7 +226,7 @@ export function start() {
     files.click();
   };
   get('edit').onclick = () => {
-    if (demo) { demo = false; work = null; update(); }
+    if (demo) { gestures?.stop(); demo = false; work = null; update(); }
     else begin();
   };
   get('add').onclick = () => files.click();
@@ -301,16 +313,22 @@ export function start() {
     work = saved = next;
     update();
   };
-  get('layout').onclick = () => {
-    if (!work) return;
-    const remembered = work === saved && !storing;
-    work = { ...work, layout: work.layout === 'TREE' ? 'SCATTER' : 'TREE' };
+  function setLayout(next: LayoutMode) {
+    if (storing || layout() === next) return;
+    if (!work) {
+      emptyLayout = next;
+      void apply();
+      return;
+    }
+    const remembered = work === saved;
+    work = { ...work, layout: next };
     if (remembered) {
       dirty = true;
       void save(work);
     }
     update();
-  };
+  }
+  get('layout').onclick = () => setLayout(layout() === 'TREE' ? 'SCATTER' : 'TREE');
 
   let index = 0;
   const large = viewer.querySelector('img')!, card = preview.querySelector('img')!;
@@ -327,6 +345,54 @@ export function start() {
     if (count > 1) focus((index+direction+count)%count);
   }
   function leaveFocus() { release(large); close('focus'); }
+  const help = dialog('gestureHelp');
+  get('gestureMenu').onclick = async () => {
+    if (gestures?.active) { gestures.stop(); return; }
+    const support = get('gestureSupport');
+    const enable = button('enableGesture');
+    enable.disabled = true;
+    get('rotateGuide').hidden = !renderer?.rotate;
+    show('gestureHelp');
+    if (!window.isSecureContext) {
+      support.textContent = '手机摄像头需要 HTTPS 链接。当前 HTTP 页面可继续触摸操作。';
+      return;
+    }
+    if (!navigator.mediaDevices || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined'
+      || typeof createImageBitmap === 'undefined') {
+      support.textContent = '当前环境不支持手势识别，请使用系统浏览器打开或继续触摸操作。';
+      return;
+    }
+    const lifetime = surface.signal;
+    support.textContent = '正在准备手势控制…';
+    try {
+      const { mobileGestures } = await import('./gestures');
+      if (lifetime.aborted || !help.open) return;
+      gestures ??= mobileGestures(root, {
+        get state(): GestureScene['state'] {
+          return { layout: layout(), autoRotate: !!renderer?.rotate && !reducedMotion.matches,
+            transitioning: !!renderer?.transitioning, photoMode: viewer.open ? 'FOCUS' : 'BROWSE',
+            focusId: viewer.open ? work?.photos[index]?.id ?? null : null };
+        },
+        get canBrowse() { return !storing && !job && !root.querySelector('dialog[open]'); },
+        get photoIds() { return work?.photos.map(p => p.id) ?? []; },
+        getPhoto: id => work?.photos.find(p => p.id === id),
+        focusPhoto: id => focus(work?.photos.findIndex(p => p.id === id) ?? -1),
+        returnPhoto: leaveFocus,
+        setLayout,
+        rotate: (x,y) => renderer?.rotate?.(x,y),
+      }, () => power.checked || !renderer?.rotate);
+      enable.disabled = false;
+      support.textContent = '首次开启需加载约 19 MB 识别资源，建议使用 Wi-Fi。';
+    } catch {
+      support.textContent = '手势组件加载失败，请返回后重试。';
+    }
+  };
+  get('cancelGesture').onclick = () => close('gestureHelp');
+  get('enableGesture').onclick = () => {
+    close('gestureHelp');
+    gestures?.start();
+  };
+  get('stopFocusGesture').onclick = () => gestures?.stop();
   get('prev').onclick = () => next(-1);
   get('next').onclick = () => next(1);
   get('return').onclick = leaveFocus;
@@ -427,6 +493,7 @@ export function start() {
   };
   get('suggest').onclick = () => mount(true);
   const exits: Record<string, () => void> = {
+    gestureHelp: () => close('gestureHelp'),
     options: () => close('options'), editor: cancel, greetingEditor: () => close('greetingEditor'),
     focus: leaveFocus, gallery: leaveList,
     preview: leaveCard, loading: cancel,
@@ -462,6 +529,7 @@ export function start() {
     life.abort();
     cancelAnimationFrame(startup);
     job?.abort();
+    gestures?.dispose();
     surface.abort();
     renderer?.dispose();
     renderer = undefined;

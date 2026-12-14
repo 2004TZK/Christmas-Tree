@@ -71,9 +71,10 @@ export function create3D(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
   observer.observe(canvas);
   resize();
   return {
-    async apply(work) {
+    get transitioning() { return target !== progress; },
+    async apply(work, layout) {
       const token = ++version;
-      target = work?.layout === 'SCATTER' ? 1 : 0;
+      target = layout === 'SCATTER' ? 1 : 0;
       const photos = work?.photos ?? [];
       if (photos.length === cards.cards.length && photos.every((p,i) => cards.cards[i].id === p.id)) return;
       const loaded: LoadedPhoto[] = [];
